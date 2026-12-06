@@ -1,0 +1,40 @@
+apps/desktop/package.json
+  h_f0766e80fd3864 24
+apps/desktop/src/layouts/document.tsx
+  h_f0766e80fd3864 7,53,58-78
+apps/web/package.json
+  h_f0766e80fd3864 26
+apps/web/src/layouts/document.tsx
+  h_f0766e80fd3864 7-9,11-17,27,29,34-44
+apps/web/src/routes/__root.tsx
+  h_f0766e80fd3864 9,13-16,37,40
+apps/web/src/theme.ts
+  h_f0766e80fd3864 1-12
+apps/web/test/build-output.test.ts
+  h_f0766e80fd3864 463-480
+bun.lock
+  h_f0766e80fd3864 64,150,215,441,2947-2948
+package.json
+  h_f0766e80fd3864 51
+packages/blocks/package.json
+  h_f0766e80fd3864 33
+packages/blocks/src/console/account-menu.tsx
+  h_f0766e80fd3864 17,23,92
+packages/blocks/src/console/appearance.tsx
+  h_f0766e80fd3864 4-7,15-16,19-27,31
+packages/blocks/src/store/console-prefs.ts
+  h_f0766e80fd3864 23,26
+packages/ui/package.json
+  h_f0766e80fd3864 11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "7e25a76c12bf7ebd766238619cd0a5923bdcc4c7",
+  "prompts": {},
+  "humans": {
+    "h_f0766e80fd3864": {
+      "author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
