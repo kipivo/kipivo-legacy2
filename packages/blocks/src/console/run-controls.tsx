@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as messages from "@kipivo/i18n/messages";
+import { useTranslations, useI18n } from "@kipivo/i18n";
 import { m, easeOut, useReducedMotion } from "@kipivo/ui/motion";
 import { supportsRunInput, type RpcOutput } from "@kipivo/protocol";
 import { Button, Textarea, useToast } from "@kipivo/ui";
@@ -23,7 +22,7 @@ export function RunControls({ workspaceId, run }: { workspaceId: string; run?: R
 
 function RunInputForm({ workspaceId, run }: { workspaceId: string; run: Run }) {
   const { client } = useConsole();
-  const { locale, t } = useLocale();
+  const { locale, t } = useI18n("app");
   const toast = useToast();
   const reduced = useReducedMotion();
   const id = useId();
@@ -45,12 +44,12 @@ function RunInputForm({ workspaceId, run }: { workspaceId: string; run: Run }) {
       });
       setText("");
       toast({
-        title: t(kind === "steer" ? messages.runFlowSteerSent : messages.runFlowQueueSent),
+        title: t(kind === "steer" ? "runFlowSteerSent" : "runFlowQueueSent"),
       });
     } catch (error) {
       toast({
         kind: "error",
-        title: t(messages.runFlowInputFailed),
+        title: t("runFlowInputFailed"),
         description: actionErrorMessage(error, locale),
       });
     } finally {
@@ -65,7 +64,7 @@ function RunInputForm({ workspaceId, run }: { workspaceId: string; run: Run }) {
       className="grid min-w-0 gap-2 rounded-panel border border-info/25 bg-info-soft/45 p-3 sm:p-4"
     >
       <label htmlFor={id} className="text-sm font-medium">
-        {t(messages.runFlowInput)}
+        {t("runFlowInput")}
       </label>
       <Textarea
         id={id}
@@ -83,12 +82,12 @@ function RunInputForm({ workspaceId, run }: { workspaceId: string; run: Run }) {
             disabled={busy || !text.trim()}
             onClick={() => void send("steer")}
           >
-            {t(messages.runFlowSteer)}
+            {t("runFlowSteer")}
           </Button>
         )}
         {queue && (
           <Button size="sm" disabled={busy || !text.trim()} onClick={() => void send("queue")}>
-            {t(messages.runFlowQueue)}
+            {t("runFlowQueue")}
           </Button>
         )}
       </div>
@@ -105,7 +104,7 @@ export function OpenWorktree({
   compact?: boolean;
 }) {
   const { openLocalPath } = useHost();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const toast = useToast();
   const [busy, setBusy] = useState(false);
   const branch =
@@ -128,13 +127,13 @@ export function OpenWorktree({
         try {
           await openLocalPath({ projectId, runId: run.id, branch });
         } catch {
-          toast({ kind: "error", title: t(messages.runFlowOpenFailed) });
+          toast({ kind: "error", title: t("runFlowOpenFailed") });
         } finally {
           setBusy(false);
         }
       }}
     >
-      {t(messages.runFlowOpenWorktree)}
+      {t("runFlowOpenWorktree")}
     </Button>
   );
 }

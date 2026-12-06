@@ -1,6 +1,6 @@
 import { useRun } from "@kipivo/client/react";
-import { useLocale, type Locale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { getAppTranslator } from "@kipivo/i18n/sync";
+import { useLocale, type Locale, useI18n } from "@kipivo/i18n";
 import { id, isTerminal } from "@kipivo/protocol";
 import Constants from "expo-constants";
 import { requireOptionalNativeModule } from "expo";
@@ -40,9 +40,10 @@ function denied(error: unknown) {
 }
 function content(run: ActivityRun, locale: Locale, synced: number) {
   const time = new Date(synced).toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
+  const t = getAppTranslator(locale);
   return {
-    status: statusLabels[run.status]({}, { locale }),
-    synced: `${m.mobileLastSynced({}, { locale })} ${time}`,
+    status: t(statusLabels[run.status]),
+    synced: `${t("mobileLastSynced")} ${time}`,
     started: Date.parse(run.startedAt ?? run.createdAt),
   };
 }
@@ -92,7 +93,7 @@ function Tracked({ client, binding }: Pick<MonitorProps, "client"> & { binding: 
   return null;
 }
 export function TrackRun({ accountId, workspaceId, run, syncedAt }: TrackProps) {
-  const { locale, t } = useLocale();
+  const { locale, t } = useI18n("app");
   const binding = useTrackedRun();
   const [failed, setFailed] = useState(false);
   const active = binding?.accountId === accountId && binding.runId === run.id;
@@ -102,7 +103,7 @@ export function TrackRun({ accountId, workspaceId, run, syncedAt }: TrackProps) 
       <Action
         kind="secondary"
         disabled={active}
-        label={t(active ? m.mobileTrackingRun : m.mobileTrackRun)}
+        label={t(active ? "mobileTrackingRun" : "mobileTrackRun")}
         onPress={() => {
           setFailed(false);
           void activity
@@ -110,7 +111,7 @@ export function TrackRun({ accountId, workspaceId, run, syncedAt }: TrackProps) 
             .catch(() => setFailed(true));
         }}
       />
-      {failed && <Body tone="danger">{t(m.mobileActivityUnavailable)}</Body>}
+      {failed && <Body tone="danger">{t("mobileActivityUnavailable")}</Body>}
     </>
   );
 }

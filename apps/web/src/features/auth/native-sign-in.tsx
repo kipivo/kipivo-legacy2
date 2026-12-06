@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { Button, Notice } from "@kipivo/ui";
 import { Icon, LaptopIcon, SmartPhone01Icon } from "@kipivo/ui/icons";
 import { z } from "zod";
@@ -19,11 +18,11 @@ function NativeClientIcon({ client }: { client: NativeClient }) {
 }
 
 function NativeSignInError({ client }: { client: NativeClient }) {
-  const { t } = useLocale();
-  const message = client === "desktop" ? m.publicStartDesktopSignIn : m.publicStartMobileSignIn;
+  const t = useTranslations("public");
+  const message = client === "desktop" ? "publicStartDesktopSignIn" : "publicStartMobileSignIn";
   return (
     <>
-      <AuthHeading icon={<NativeClientIcon client={client} />}>{t(m.publicSignIn)}</AuthHeading>
+      <AuthHeading icon={<NativeClientIcon client={client} />}>{t("publicSignIn")}</AuthHeading>
       <Notice>{t(message)}</Notice>
     </>
   );
@@ -36,7 +35,7 @@ export function NativeSignIn({
   client: NativeClient;
   search: z.infer<typeof authorization>;
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("public");
   const session = useBrowserSession();
   if (!search.code_challenge || !search.state) return <NativeSignInError client={client} />;
   if (session !== "signed-in") {
@@ -46,10 +45,10 @@ export function NativeSignIn({
     });
     return <BrowserAuth search={{ returnTo: `/${client}-sign-in?${params}` }} />;
   }
-  const title = client === "desktop" ? m.publicConnectDesktop : m.publicConnectMobile;
+  const title = client === "desktop" ? "publicConnectDesktop" : "publicConnectMobile";
   const instructions =
-    client === "desktop" ? m.publicDesktopInstructions : m.publicMobileInstructions;
-  const action = client === "desktop" ? m.publicOpenDesktop : m.publicOpenMobile;
+    client === "desktop" ? "publicDesktopInstructions" : "publicMobileInstructions";
+  const action = client === "desktop" ? "publicOpenDesktop" : "publicOpenMobile";
   return (
     <>
       <AuthHeading icon={<NativeClientIcon client={client} />}>{t(title)}</AuthHeading>

@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { keys } from "@kipivo/client/react";
 import { useProjectReviews, type KipivoClient } from "@kipivo/client/react";
@@ -21,7 +20,7 @@ export function WorkspaceCommand({
   navigate: (path: string) => Promise<void>;
   dispatch: (onDispatched: () => void) => ReactNode;
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const toast = useToast();
   const mode = useConsoleUi((state) => state.commandMode);
   const returnFocusTarget = useConsoleUi((state) => state.commandReturnFocus);
@@ -80,7 +79,7 @@ export function WorkspaceCommand({
             } else {
               close();
               void navigate(id).catch(() =>
-                toast({ title: t(m.paletteNavigationFailed), kind: "error" }),
+                toast({ title: t("paletteNavigationFailed"), kind: "error" }),
               );
             }
           }}
@@ -89,7 +88,7 @@ export function WorkspaceCommand({
       {mode === "dispatch" && (
         <Dialog
           open
-          title={t(m.paletteDispatch)}
+          title={t("paletteDispatch")}
           returnFocus={previousFocus}
           onOpenChange={(open) => {
             if (!open) close();
@@ -97,7 +96,7 @@ export function WorkspaceCommand({
         >
           {dispatch(close)}
           <div className="mt-3 flex justify-end">
-            <Button onClick={close}>{t(m.reviewCancel)}</Button>
+            <Button onClick={close}>{t("reviewCancel")}</Button>
           </div>
         </Dialog>
       )}
@@ -118,7 +117,7 @@ function Palette({
   close: () => void;
   onSelect: (id: string) => void;
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const { projects, reviews, pending, error } = useProjectReviews(client, workspaceId);
   const [input, setInput] = useState("");
   const [q, setQuery] = useState("");
@@ -132,10 +131,10 @@ function Palette({
     enabled: !!q,
   });
   const kindLabel = {
-    message: m.searchMessage,
-    task: m.searchTask,
-    run: m.searchRun,
-    memory: m.searchMemory,
+    message: "searchMessage",
+    task: "searchTask",
+    run: "searchRun",
+    memory: "searchMemory",
   } as const;
   const pendingReviews: CommandItem[] = reviews.map(({ run, task, projectName }) => ({
     id: consolePaths.run(workspaceId, task.projectId, task.id, run.id),
@@ -144,9 +143,9 @@ function Palette({
   }));
   const status =
     error || results.isError
-      ? t(m.paletteLoadFailed)
+      ? t("paletteLoadFailed")
       : pending || (input.trim() && (input.trim().slice(0, 120) !== q || results.isFetching))
-        ? t(m.paletteLoading)
+        ? t("paletteLoading")
         : undefined;
   return (
     <Command
@@ -154,16 +153,16 @@ function Palette({
       onOpenChange={(open) => {
         if (!open) close();
       }}
-      title={t(m.paletteTitle)}
-      placeholder={t(m.paletteSearch)}
-      empty={t(m.paletteEmpty)}
-      closeLabel={t(m.paletteClose)}
+      title={t("paletteTitle")}
+      placeholder={t("paletteSearch")}
+      empty={t("paletteEmpty")}
+      closeLabel={t("paletteClose")}
       status={status}
       returnFocus={returnFocus}
       onQuery={setInput}
       groups={[
         {
-          label: t(m.searchHistory),
+          label: t("searchHistory"),
           items:
             input.trim().slice(0, 120) === q && results.data
               ? results.data.map((hit) => ({
@@ -176,17 +175,17 @@ function Palette({
               : [],
         },
         {
-          label: t(m.paletteActions),
-          items: [{ id: dispatchId, label: t(m.paletteDispatch) }],
+          label: t("paletteActions"),
+          items: [{ id: dispatchId, label: t("paletteDispatch") }],
         },
         {
-          label: t(m.paletteProjects),
+          label: t("paletteProjects"),
           items: projects.map((project) => ({
             id: consolePaths.project(workspaceId, project.id),
             label: project.name,
           })),
         },
-        { label: t(m.paletteReviews), items: pendingReviews },
+        { label: t("paletteReviews"), items: pendingReviews },
       ].filter((group) => group.items.length)}
       onSelect={(item) => onSelect(item.target ?? item.id)}
     />

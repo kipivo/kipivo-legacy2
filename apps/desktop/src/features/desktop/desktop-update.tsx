@@ -1,10 +1,9 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { Button } from "@kipivo/ui";
 import { useEffect, useState } from "react";
 
 export function DesktopUpdate() {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const [version, setVersion] = useState<string>();
   const [installing, setInstalling] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -26,7 +25,7 @@ export function DesktopUpdate() {
   return (
     <div className="flex flex-wrap items-center justify-center gap-3 border-b border-border bg-accent px-4 py-2 text-sm">
       <p role="status">
-        {failed ? t(m.desktopUpdateFailed) : t(m.desktopUpdateAvailable, { version })}
+        {failed ? t("desktopUpdateFailed") : t("desktopUpdateAvailable", { version })}
       </p>
       <Button
         type="button"
@@ -45,7 +44,7 @@ export function DesktopUpdate() {
           }
         }}
       >
-        {t(m.desktopUpdateInstall)}
+        {t("desktopUpdateInstall")}
       </Button>
     </div>
   );

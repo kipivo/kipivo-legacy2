@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { Button } from "@kipivo/ui";
 import { ClipboardIcon, Icon, Tick02Icon } from "@kipivo/ui/icons";
 import { useRef, useState } from "react";
@@ -15,7 +14,7 @@ export function CopyTextButton({
   iconOnly?: boolean;
 }) {
   const { copyText } = useRenderHost();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const lock = useRef(false);
   const [busy, setBusy] = useState(false);
   const [result, setResult] = useState<{ text: string; status: "copied" | "failed" }>();
@@ -23,7 +22,7 @@ export function CopyTextButton({
   const copied = !busy && result?.text === text && result.status === "copied";
   const feedback =
     !busy && result?.text === text
-      ? t(result.status === "copied" ? m.copySucceeded : m.copyFailed)
+      ? t(result.status === "copied" ? "copySucceeded" : "copyFailed")
       : "";
   return (
     <span

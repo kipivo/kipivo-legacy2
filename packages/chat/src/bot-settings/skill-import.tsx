@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { Button, Input } from "@kipivo/ui";
 import { useRef, useState, type FormEvent } from "react";
 import { useAction } from "@kipivo/diff/shared";
@@ -14,7 +13,7 @@ export function SkillImport({
   onImported: () => void;
 }) {
   const { client } = useConsole();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const disclosure = useRef<HTMLDetailsElement>(null);
   const summary = useRef<HTMLElement>(null);
   const [imported, setImported] = useState(false);
@@ -43,11 +42,11 @@ export function SkillImport({
           ref={summary}
           className="cursor-pointer rounded-control px-3 py-2 text-sm font-semibold focus-visible:outline focus-visible:outline-primary"
         >
-          {t(m.skillImportTitle)}
+          {t("skillImportTitle")}
         </summary>
         <form onSubmit={submit} className="border-t border-border p-3">
           <fieldset disabled={action.pending} className="grid min-w-0 gap-3">
-            <p className="text-sm text-muted-foreground">{t(m.skillImportHint)}</p>
+            <p className="text-sm text-muted-foreground">{t("skillImportHint")}</p>
             <SettingsField label="skill.importSource">
               {(props) => (
                 <Input
@@ -62,13 +61,13 @@ export function SkillImport({
             </SettingsField>
             <SettingsError error={action.error} />
             <Button type="submit" className="justify-self-end">
-              {t(action.pending ? m.skillImportPending : m.skillImportAction)}
+              {t(action.pending ? "skillImportPending" : "skillImportAction")}
             </Button>
           </fieldset>
         </form>
       </details>
       <div role="status" className={imported ? "text-sm text-success" : "sr-only"}>
-        {imported ? t(m.skillImportSuccess) : ""}
+        {imported ? t("skillImportSuccess") : ""}
       </div>
     </div>
   );

@@ -1,4 +1,5 @@
 import { and, asc, eq, gt, gte, inArray, isNotNull, isNull, or } from "drizzle-orm";
+import { getAppTranslator } from "@kipivo/i18n/sync";
 import { exportBotTemplate, redactExportText } from "@kipivo/protocol";
 import type { Db } from "@kipivo/db/factory";
 import {
@@ -10,7 +11,6 @@ import {
   usageLedger,
   workspaces,
 } from "@kipivo/db/schema";
-import { backupDisclosure } from "@kipivo/i18n/messages";
 
 const pageSize = 100;
 async function* pages<T extends { id: string }>(load: (cursor?: string) => PromiseLike<T[]>) {
@@ -57,7 +57,7 @@ async function* archive(
       schemaVersion: 1,
       workspaceName: redactExportText(workspace.name),
       exportedAt: new Date().toISOString(),
-      disclosure: backupDisclosure({}, { locale }),
+      disclosure: getAppTranslator(locale)("backupDisclosure"),
     }) +
     ',"bots":'
   );

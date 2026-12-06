@@ -1,6 +1,5 @@
 import type { useArtifacts } from "@kipivo/client/react";
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { parseChecks, type RpcOutput, type UnifiedDiffFile } from "@kipivo/protocol";
 import type { ReactNode } from "react";
 import { AnswerMarkdown } from "../../answer-markdown";
@@ -26,7 +25,7 @@ export function RunDetailEvidence({
   onComment?: (file: UnifiedDiffFile) => void;
   children: ReactNode;
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const checks = artifacts.data?.find(({ kind }) => kind === "checks");
   const preview = artifacts.data?.find(
     ({ kind, truncated }) => kind === "visual_preview" && !truncated,
@@ -40,12 +39,12 @@ export function RunDetailEvidence({
       <RunDelivery run={run} />
       {!!run.summary &&
         (run.status === "completed" ? (
-          <Section title={t(m.reviewAnswer)}>
+          <Section title={t("reviewAnswer")}>
             <AnswerMarkdown content={run.summary} />
-            <CopyTextAction label={t(m.copyMessage)} text={run.summary} />
+            <CopyTextAction label={t("copyMessage")} text={run.summary} />
           </Section>
         ) : (
-          <Section title={t(m.mobileSummary)}>
+          <Section title={t("mobileSummary")}>
             <Body>{run.summary}</Body>
           </Section>
         ))}
@@ -65,7 +64,7 @@ export function RunDetailEvidence({
           />
           {hasDiffContent && diff ? (
             <>
-              {diff.truncated && <Body>{t(m.reviewTruncatedBody)}</Body>}
+              {diff.truncated && <Body>{t("reviewTruncatedBody")}</Body>}
               <Diff
                 key={run.headSha ?? run.id}
                 content={diff.content}
@@ -74,7 +73,7 @@ export function RunDetailEvidence({
               />
             </>
           ) : run.status === "completed" && run.summary ? null : (
-            <Body tone="muted">{t(m.reviewEmpty)}</Body>
+            <Body tone="muted">{t("reviewEmpty")}</Body>
           )}
           {children}
         </>
@@ -84,15 +83,15 @@ export function RunDetailEvidence({
 }
 
 function Checks({ content }: { content?: string }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const checks = content === undefined ? undefined : parseChecks(content);
   const messages = {
-    passed: m.mobileCheckPassed,
-    failed: m.mobileCheckFailed,
-    timeout: m.mobileCheckTimeout,
+    passed: "mobileCheckPassed",
+    failed: "mobileCheckFailed",
+    timeout: "mobileCheckTimeout",
   } as const;
   return (
-    <Section title={t(m.reviewChecks)}>
+    <Section title={t("reviewChecks")}>
       {checks?.length ? (
         checks.map((check, index) => (
           <Row
@@ -117,10 +116,10 @@ function Checks({ content }: { content?: string }) {
         <Body tone="muted">
           {t(
             checks
-              ? m.reviewNoChecks
+              ? "reviewNoChecks"
               : content === undefined
-                ? m.reviewPendingChecks
-                : m.reviewInvalidChecks,
+                ? "reviewPendingChecks"
+                : "reviewInvalidChecks",
           )}
         </Body>
       )}

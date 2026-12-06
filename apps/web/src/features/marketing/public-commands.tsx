@@ -1,5 +1,5 @@
-import * as m from "@kipivo/i18n/messages";
 import type { Locale } from "@kipivo/i18n/runtime";
+import { getPublicTranslator } from "@kipivo/i18n";
 import { Button } from "@kipivo/ui";
 import { ClipboardIcon, CommandLineIcon, Icon } from "@kipivo/ui/icons";
 import { useState } from "react";
@@ -13,6 +13,7 @@ export function PublicCommands({
   locale: Locale;
   origin?: string;
 }) {
+  const t = getPublicTranslator(locale);
   const [mode, setMode] = useState<CommandMode>("runner");
   const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
 
@@ -35,17 +36,17 @@ export function PublicCommands({
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-2 text-sm font-semibold">
             <Icon icon={CommandLineIcon} size={18} aria-hidden />
-            {m.publicTerminalLabel({}, { locale })}
+            {t("publicTerminalLabel")}
           </span>
           <div
             role="tablist"
-            aria-label={m.publicTerminalLabel({}, { locale })}
+            aria-label={t("publicTerminalLabel")}
             className="inline-flex rounded-control border border-border bg-background p-0.5 text-xs"
           >
             {(
               [
-                ["runner", m.publicCommandsRunnerTab],
-                ["cli", m.publicCommandsCliTab],
+                ["runner", "publicCommandsRunnerTab"],
+                ["cli", "publicCommandsCliTab"],
               ] as const
             ).map(([id, label]) => (
               <button
@@ -63,14 +64,14 @@ export function PublicCommands({
                     : "text-muted-foreground hover:text-foreground"
                 }`}
               >
-                {label({}, { locale })}
+                {t(label)}
               </button>
             ))}
           </div>
         </div>
         <Button size="sm" variant="secondary" onClick={() => void copy()}>
           <Icon icon={ClipboardIcon} size={16} aria-hidden />
-          {m.publicCopyCommands({}, { locale })}
+          {t("publicCopyCommands")}
         </Button>
       </div>
       <pre className="overflow-x-auto px-4 py-5 font-mono text-xs leading-7 sm:text-sm">
@@ -78,10 +79,7 @@ export function PublicCommands({
       </pre>
       {status !== "idle" && (
         <p role="status" className="px-4 pb-3 text-xs text-muted-foreground">
-          {(status === "copied" ? m.publicCommandsCopied : m.publicCommandsCopyFailed)(
-            {},
-            { locale },
-          )}
+          {t(status === "copied" ? "publicCommandsCopied" : "publicCommandsCopyFailed")}
         </p>
       )}
     </div>

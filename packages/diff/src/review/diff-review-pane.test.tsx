@@ -1,5 +1,5 @@
-import { LocaleProvider } from "@kipivo/i18n";
 import type { RpcOutput } from "@kipivo/protocol";
+import { LocaleProvider } from "@kipivo/i18n/sync";
 import { expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { RenderHostProvider } from "../render-host";

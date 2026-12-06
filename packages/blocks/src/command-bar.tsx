@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useI18n } from "@kipivo/i18n";
 import { RunnerLabelsInput, parseLabelInput } from "./runner-labels";
 import { useHost } from "./host";
 import { SnippetChoices } from "./console/snippets";
@@ -57,7 +56,7 @@ export function CommandBar({
   createPromptLink?: KipivoClient["rpc"]["projects"]["createPromptLink"];
   fileTarget?: { files: KipivoClient["files"]; workspaceId: string };
 }) {
-  const { locale, t } = useLocale();
+  const { locale, t } = useI18n("app");
   const host = useHost();
   const id = useId();
   const [projectId, setProjectId] = useState<string | null>(null);
@@ -144,7 +143,7 @@ export function CommandBar({
     >
       <div className="grid gap-1.5">
         <label htmlFor={`${id}-prompt`} className="text-xs font-semibold text-muted-foreground">
-          {t(m.commandPrompt)}
+          {t("commandPrompt")}
         </label>
         <Textarea
           id={`${id}-prompt`}
@@ -154,7 +153,7 @@ export function CommandBar({
             setCopiedLink(false);
             copyAction.clearError();
           }}
-          placeholder={t(m.commandPlaceholder)}
+          placeholder={t("commandPlaceholder")}
           className="min-h-28 resize-y bg-card leading-relaxed"
           aria-invalid={promptTooLong || undefined}
           aria-describedby={promptTooLong ? `${id}-prompt-length` : undefined}
@@ -163,17 +162,17 @@ export function CommandBar({
         />
         {promptTooLong && (
           <p id={`${id}-prompt-length`} className="text-sm text-destructive" role="alert">
-            {t(m.promptLinkTooLong)}
+            {t("promptLinkTooLong")}
           </p>
         )}
       </div>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,10rem),1fr))] gap-3">
         <Select
           id={`${id}-project`}
-          label={t(m.commandProject)}
+          label={t("commandProject")}
           items={projects.map((item) => ({ value: item.id, label: item.name }))}
           value={project?.id ?? null}
-          placeholder={t(m.commandSelectProject)}
+          placeholder={t("commandSelectProject")}
           disabled={action.pending || !projects.length}
           onValueChange={(value) => {
             setProjectId(value);
@@ -184,10 +183,10 @@ export function CommandBar({
         />
         <Select
           id={`${id}-executor`}
-          label={t(m.commandExecutor)}
+          label={t("commandExecutor")}
           items={executors.map((item) => ({ value: item.name, label: item.name }))}
           value={selected?.name ?? null}
-          placeholder={t(m.commandSelectExecutor)}
+          placeholder={t("commandSelectExecutor")}
           disabled={action.pending || !executors.length}
           onValueChange={(value) => {
             setExecutor(value);
@@ -197,9 +196,9 @@ export function CommandBar({
         />
         <Select
           id={`${id}-model`}
-          label={t(m.commandModel)}
+          label={t("commandModel")}
           items={[
-            { value: "", label: t(m.commandDefaultModel) },
+            { value: "", label: t("commandDefaultModel") },
             ...models.map((name) => ({ value: name, label: name })),
           ]}
           value={currentModel ?? ""}
@@ -216,7 +215,7 @@ export function CommandBar({
       </div>
       <details className="text-sm">
         <summary className="cursor-pointer text-muted-foreground">
-          {t(m.routingRequiredLabels)}
+          {t("routingRequiredLabels")}
         </summary>
         <div className="pt-2">
           <RunnerLabelsInput value={labelText} onChange={setLabelText} disabled={action.pending} />
@@ -240,7 +239,7 @@ export function CommandBar({
                 })
               }
             >
-              {t(m.spotlightClipboard)}
+              {t("spotlightClipboard")}
             </Button>
           )}
           {host.captureDispatchScreenshot && (
@@ -254,7 +253,7 @@ export function CommandBar({
                 })
               }
             >
-              {t(m.spotlightScreenshot)}
+              {t("spotlightScreenshot")}
             </Button>
           )}
         </div>
@@ -267,16 +266,16 @@ export function CommandBar({
           disabled={copyAction.pending}
           onClick={() => void copyPromptLink()}
         >
-          {t(copiedLink ? m.promptLinkCopied : m.promptLinkCopy)}
+          {t(copiedLink ? "promptLinkCopied" : "promptLinkCopy")}
         </Button>
       )}
-      {copyAction.error !== null && <p role="alert">{t(m.promptLinkCopyFailed)}</p>}
+      {copyAction.error !== null && <p role="alert">{t("promptLinkCopyFailed")}</p>}
       {fileTarget && <FilePicker selection={attachments} disabled={action.pending} />}
       {!projects.length && (
-        <p className="text-sm text-muted-foreground">{t(m.commandNoProjects)}</p>
+        <p className="text-sm text-muted-foreground">{t("commandNoProjects")}</p>
       )}
       {project && !executors.length && (
-        <p className="text-sm text-muted-foreground">{t(m.commandNoExecutors)}</p>
+        <p className="text-sm text-muted-foreground">{t("commandNoExecutors")}</p>
       )}
       {action.error !== null && (
         <p role="alert" className="text-sm text-destructive">
@@ -296,7 +295,7 @@ export function CommandBar({
           !parsedPrompt.success
         }
       >
-        {t(action.pending ? m.commandDispatching : m.commandDispatch)}
+        {t(action.pending ? "commandDispatching" : "commandDispatch")}
       </Button>
     </form>
   );
@@ -305,7 +304,7 @@ export function CommandBar({
   ) : (
     <Card>
       <h2 className="border-b border-border p-4 text-base font-semibold tracking-tight">
-        {t(m.commandTitle)}
+        {t("commandTitle")}
       </h2>
       {form}
     </Card>

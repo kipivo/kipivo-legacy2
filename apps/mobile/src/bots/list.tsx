@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { Add01Icon, BotIcon, Cancel01Icon, PinIcon, Search01Icon } from "@kipivo/icons";
 import { MobileIcon } from "../icons";
 import { useQuery } from "@tanstack/react-query";
@@ -19,7 +18,7 @@ export function BotsScreen() {
   const projects = useQuery(client.queries.projects(workspaceId));
   const activity = useQuery(client.queries.botActivity(workspaceId));
   const router = useRouter();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const theme = useTheme();
   const [creating, setCreating] = useState(false);
   const [search, setSearch] = useState("");
@@ -46,17 +45,17 @@ export function BotsScreen() {
   const sections: { key: string; title: string; items: MobileBot[] }[] = [
     {
       key: "working",
-      title: `${t(m.botWorking)} (${groups.working.length})`,
+      title: `${t("botWorking")} (${groups.working.length})`,
       items: groups.working,
     },
     {
       key: "settled",
-      title: `${t(m.botSettled)} (${groups.settled.length})`,
+      title: `${t("botSettled")} (${groups.settled.length})`,
       items: groups.settled,
     },
     {
       key: "snoozed",
-      title: `${t(m.botSnoozed)} (${groups.snoozed.length})`,
+      title: `${t("botSnoozed")} (${groups.snoozed.length})`,
       items: groups.snoozed,
     },
   ];
@@ -68,8 +67,8 @@ export function BotsScreen() {
         <View style={[styles.searchBox, { backgroundColor: theme.panel, borderColor: theme.line }]}>
           <MobileIcon icon={Search01Icon} size={17} color={theme.muted} />
           <TextInput
-            accessibilityLabel={t(m.botSearch)}
-            placeholder={t(m.botSearch)}
+            accessibilityLabel={t("botSearch")}
+            placeholder={t("botSearch")}
             placeholderTextColor={theme.muted}
             value={search}
             onChangeText={setSearch}
@@ -79,7 +78,7 @@ export function BotsScreen() {
           {search.length > 0 && (
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={t(m.mobileClose)}
+              accessibilityLabel={t("mobileClose")}
               onPress={() => setSearch("")}
               style={styles.clearButton}
             >
@@ -89,7 +88,7 @@ export function BotsScreen() {
         </View>
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={t(m.botNew)}
+          accessibilityLabel={t("botNew")}
           onPress={() => setCreating(true)}
           style={({ pressed }) => [
             styles.newButton,
@@ -106,8 +105,8 @@ export function BotsScreen() {
         <LoadError retry={bots.refetch} />
       ) : !hasAny ? (
         <EmptyState
-          title={t(search.trim() ? m.botNoMatches : m.botTitle)}
-          detail={search.trim() ? undefined : t(m.botCreateHint)}
+          title={t(search.trim() ? "botNoMatches" : "botTitle")}
+          detail={search.trim() ? undefined : t("botCreateHint")}
         />
       ) : (
         sections.map(
@@ -118,7 +117,7 @@ export function BotsScreen() {
                   const project = projectNames.get(bot.defaultProjectId ?? "");
                   const runtime =
                     bot.runtimeMode === "cloud_pi"
-                      ? t(m.botRuntimeCloud)
+                      ? t("botRuntimeCloud")
                       : [bot.defaultExecutor, bot.defaultModel].filter(Boolean).join(" · ");
                   const detail = [project, runtime].filter(Boolean).join(" · ");
                   const run = activeRunByBot.get(bot.id);
@@ -133,7 +132,7 @@ export function BotsScreen() {
                       last={index === items.length - 1}
                       accessory={
                         hasPending ? (
-                          <Badge label={t(m.approvalStatusPending)} tone="warning" />
+                          <Badge label={t("approvalStatusPending")} tone="warning" />
                         ) : run ? (
                           <RunStatus status={run.status} />
                         ) : undefined

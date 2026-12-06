@@ -1,5 +1,4 @@
-import * as m from "@kipivo/i18n/messages";
-import { useLocale } from "@kipivo/i18n";
+import { useTranslations } from "@kipivo/i18n";
 import { BubbleChatIcon, LaptopPhoneSyncIcon, SentIcon } from "@kipivo/icons";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { Modal, ScrollView, StyleSheet, View } from "react-native";
@@ -12,14 +11,14 @@ import { Action, Body, Heading, NativeIcon } from "./ui";
 const steps = [
   {
     icon: BubbleChatIcon,
-    title: m.mobileOnboardingWelcome,
-    detail: m.mobileOnboardingWelcomeDetail,
+    title: "mobileOnboardingWelcome",
+    detail: "mobileOnboardingWelcomeDetail",
   },
-  { icon: SentIcon, title: m.mobileOnboardingDispatch, detail: m.mobileOnboardingDispatchDetail },
+  { icon: SentIcon, title: "mobileOnboardingDispatch", detail: "mobileOnboardingDispatchDetail" },
   {
     icon: LaptopPhoneSyncIcon,
-    title: m.mobileOnboardingReview,
-    detail: m.mobileOnboardingReviewDetail,
+    title: "mobileOnboardingReview",
+    detail: "mobileOnboardingReviewDetail",
   },
 ] as const;
 
@@ -29,7 +28,7 @@ export const useReplayOnboarding = () => useContext(ReplayContext);
 export function OnboardingProvider({ children }: { children: ReactNode }) {
   const [step, setStep] = useState<number | null>(null);
   const { preferences, loaded, update } = usePreferences();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const theme = useTheme();
 
   useEffect(() => {
@@ -51,7 +50,7 @@ export function OnboardingProvider({ children }: { children: ReactNode }) {
           <SafeAreaView style={{ flex: 1, backgroundColor: theme.canvas }}>
             <View style={styles.toolbar}>
               <Action
-                label={t(m.mobileOnboardingSkip)}
+                label={t("mobileOnboardingSkip")}
                 kind="secondary"
                 onPress={() => advance("skip")}
               />
@@ -65,11 +64,11 @@ export function OnboardingProvider({ children }: { children: ReactNode }) {
             </ScrollView>
             <View style={styles.footer}>
               <Body tone="muted">
-                {t(m.mobileOnboardingStep, { step: step + 1, total: onboardingSteps })}
+                {t("mobileOnboardingStep", { step: step + 1, total: onboardingSteps })}
               </Body>
               <Action
                 label={t(
-                  step + 1 === onboardingSteps ? m.mobileOnboardingStart : m.mobileOnboardingNext,
+                  step + 1 === onboardingSteps ? "mobileOnboardingStart" : "mobileOnboardingNext",
                 )}
                 onPress={() => advance("next")}
               />

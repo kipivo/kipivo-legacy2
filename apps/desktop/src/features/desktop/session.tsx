@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations, useI18n } from "@kipivo/i18n";
 import type { HostCapabilities, ConsoleHost } from "@kipivo/blocks";
 import { Button } from "@kipivo/ui";
 import { useNavigate } from "@tanstack/react-router";
@@ -224,7 +223,7 @@ function useSessionState() {
 }
 
 export function DesktopTitlebar() {
-  const { locale, t } = useLocale();
+  const { locale, t } = useI18n("app");
   const { host, runner, canRelayTerminal } = useDesktopSession();
   const { away, changing, failed, toggle } = useAway(canRelayTerminal, runner);
   const status = runner ? runnerStatusLabel(runner, locale) : undefined;
@@ -260,12 +259,12 @@ export function DesktopTitlebar() {
             disabled={changing}
             onClick={() => void toggle(!away)}
           >
-            {away ? t(m.approvalAwayOn) : t(m.approvalAwayOff)}
+            {away ? t("approvalAwayOn") : t("approvalAwayOff")}
           </button>
         )}
         {failed && (
           <span role="alert" className="text-destructive">
-            {t(m.approvalAwayFailed)}
+            {t("approvalAwayFailed")}
           </span>
         )}
       </span>
@@ -324,12 +323,12 @@ function useAway(enabled: boolean, runner: string | undefined) {
 }
 
 export function DesktopSignIn() {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const { error, waiting, signIn, ready } = useDesktopSession();
   return (
     <div className="mx-auto grid max-w-lg gap-4 px-6 py-16">
-      <h1 className="text-3xl font-semibold tracking-tight">{t(m.publicSignIn)}</h1>
-      <p className="text-muted-foreground">{t(m.desktopBrowserHelp)}</p>
+      <h1 className="text-3xl font-semibold tracking-tight">{t("publicSignIn")}</h1>
+      <p className="text-muted-foreground">{t("desktopBrowserHelp")}</p>
       {error && (
         <p role="alert" className="text-destructive">
           {error}
@@ -337,7 +336,7 @@ export function DesktopSignIn() {
       )}
       {waiting && (
         <p role="status" className="text-muted-foreground">
-          {t(m.desktopFinishSignIn)}
+          {t("desktopFinishSignIn")}
         </p>
       )}
       <Button
@@ -346,7 +345,7 @@ export function DesktopSignIn() {
         onClick={() => void signIn()}
         disabled={!ready && !error}
       >
-        {waiting ? t(m.desktopNewSignIn) : t(m.desktopContinue)}
+        {waiting ? t("desktopNewSignIn") : t("desktopContinue")}
       </Button>
     </div>
   );

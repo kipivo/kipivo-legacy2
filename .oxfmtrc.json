@@ -7,7 +7,6 @@
     "**/.turbo/**",
     "**/bun.lock",
     "**/Cargo.lock",
-    "packages/i18n/generated/**",
     "docs/.source/**",
     "docs/.output/**",
     "**/routeTree.gen.ts"

@@ -1,24 +1,23 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { aiReview } from "@kipivo/protocol";
 import { Badge } from "@kipivo/ui";
 
 const tone = { low: "positive", medium: "warning", high: "danger" } as const;
-const riskLabels = { low: m.settingsLow, medium: m.settingsMedium, high: m.settingsHigh };
+const riskLabels = { low: "settingsLow", medium: "settingsMedium", high: "settingsHigh" } as const;
 const sections = [
-  ["security", m.reviewSecurityFindings],
-  ["missingTests", m.reviewMissingTests],
-  ["breakingChanges", m.reviewBreakingChanges],
+  ["security", "reviewSecurityFindings"],
+  ["missingTests", "reviewMissingTests"],
+  ["breakingChanges", "reviewBreakingChanges"],
 ] as const;
 
 export function AiReview({ content }: { content?: string }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const review = readReview(content);
   if (!review) return null;
   return (
     <section className="grid gap-2 rounded-panel border border-border bg-card p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-sm font-semibold">{t(m.reviewAiReview)}</h3>
+        <h3 className="text-sm font-semibold">{t("reviewAiReview")}</h3>
         <Badge tone={tone[review.risk]}>{t(riskLabels[review.risk])}</Badge>
       </div>
       <p className="text-sm leading-relaxed wrap-anywhere whitespace-pre-wrap">{review.summary}</p>

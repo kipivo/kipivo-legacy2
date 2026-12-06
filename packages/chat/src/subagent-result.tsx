@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { subagentResult } from "@kipivo/protocol";
 import { Button, Disclosure } from "@kipivo/ui";
 import { ArrowRight01Icon, BotIcon, Icon } from "@kipivo/ui/icons";
@@ -13,14 +12,14 @@ export function SubagentResult({
   content: string;
   openRun?: (title: string, trigger: HTMLButtonElement) => void;
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const result = readResult(content);
   if (!result) return null;
   const title = [result.label, result.title].filter(Boolean).join(" · ");
   return (
     <article
       className="grid min-w-0 gap-1 rounded-control border border-border px-2.5 py-2"
-      aria-label={t(m.botSubagentResult)}
+      aria-label={t("botSubagentResult")}
     >
       <div className="flex min-w-0 items-center gap-2">
         <Icon icon={BotIcon} size={17} aria-hidden className="shrink-0 text-muted-foreground" />
@@ -37,8 +36,8 @@ export function SubagentResult({
             variant="ghost"
             className="size-8 px-0 text-muted-foreground hover:text-foreground"
             aria-haspopup="dialog"
-            aria-label={t(m.botRunDetails)}
-            title={t(m.botRunDetails)}
+            aria-label={t("botRunDetails")}
+            title={t("botRunDetails")}
             onClick={(event) => openRun(result.title, event.currentTarget)}
           >
             <Icon icon={ArrowRight01Icon} size={16} aria-hidden />
@@ -47,7 +46,7 @@ export function SubagentResult({
       </div>
       {result.summary && (
         <Disclosure
-          summary={t(m.botSubagentSummary)}
+          summary={t("botSubagentSummary")}
           summaryClassName="w-fit px-1 py-1 text-xs text-muted-foreground hover:bg-muted"
           className="ms-5"
         >

@@ -1,7 +1,6 @@
-import * as m from "@kipivo/i18n/messages";
 import { keys } from "@kipivo/client/react";
 import { actionErrorMessage } from "@kipivo/i18n/errors";
-import { useLocale } from "@kipivo/i18n";
+import { useTranslations, useI18n, type AppStaticMessageKey } from "@kipivo/i18n";
 import { useIsMutating, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import * as Haptics from "expo-haptics";
 import { useRouter } from "expo-router";
@@ -20,31 +19,31 @@ import { AnswerApproval, ApprovalEvidence } from "./approval-interaction";
 import { approvalDecision, type Approval, type ApprovalChoice, type Decision } from "./decision";
 const SandboxRoom = lazy(() => import("./sandbox-room"));
 const kindLabels = {
-  merge_diff: m.approvalKindMergeDiff,
-  shell_command: m.approvalKindShellCommand,
-  external_action: m.approvalKindExternalAction,
-  human_takeover: m.approvalKindHumanTakeover,
-  agent_question: m.approvalKindAgentQuestion,
-  plan_review: m.approvalKindPlanReview,
-} satisfies Record<Approval["kind"], typeof m.approvalKindMergeDiff>;
+  merge_diff: "approvalKindMergeDiff",
+  shell_command: "approvalKindShellCommand",
+  external_action: "approvalKindExternalAction",
+  human_takeover: "approvalKindHumanTakeover",
+  agent_question: "approvalKindAgentQuestion",
+  plan_review: "approvalKindPlanReview",
+} satisfies Record<Approval["kind"], AppStaticMessageKey>;
 const statusLabels = {
-  pending: m.approvalStatusPending,
-  approved: m.approvalStatusApproved,
-  rejected: m.approvalStatusRejected,
-  expired: m.approvalStatusExpired,
-  resolved_locally: m.approvalStatusResolvedLocally,
-} satisfies Record<Approval["status"], typeof m.approvalStatusPending>;
+  pending: "approvalStatusPending",
+  approved: "approvalStatusApproved",
+  rejected: "approvalStatusRejected",
+  expired: "approvalStatusExpired",
+  resolved_locally: "approvalStatusResolvedLocally",
+} satisfies Record<Approval["status"], AppStaticMessageKey>;
 const targetLabels = {
-  tool: m.approvalTargetTool,
-  command: m.approvalTargetCommand,
-  domain: m.approvalTargetDomain,
-};
+  tool: "approvalTargetTool",
+  command: "approvalTargetCommand",
+  domain: "approvalTargetDomain",
+} as const;
 const takeoverReasonLabels = {
-  login: m.computerReasonLogin,
-  captcha: m.computerReasonCaptcha,
-  passkey: m.computerReasonPasskey,
-  payment: m.computerReasonPayment,
-};
+  login: "computerReasonLogin",
+  captcha: "computerReasonCaptcha",
+  passkey: "computerReasonPasskey",
+  payment: "computerReasonPayment",
+} as const;
 const statusTone = {
   pending: "warning",
   approved: "positive",
@@ -67,7 +66,7 @@ export function BotApprovalCard({
   inlineComments?: ReviewComment[];
 }) {
   const { client, workspaceId } = useSession();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const approval = useQuery(client.queries.approval(workspaceId, approvalId));
   if (approval.isPending) return <Pending />;
   if (!approval.data) {
@@ -75,7 +74,7 @@ export function BotApprovalCard({
       approval.error &&
       "code" in approval.error &&
       approval.error.code === "NOT_FOUND" ? (
-      <Body tone="muted">{t(m.approvalUnavailable)}</Body>
+      <Body tone="muted">{t("approvalUnavailable")}</Body>
     ) : (
       <LoadError retry={approval.refetch} />
     );
@@ -84,7 +83,7 @@ export function BotApprovalCard({
     (botId !== undefined && approval.data.botId !== botId) ||
     approval.data.workspaceId !== workspaceId
   ) {
-    return <Body tone="muted">{t(m.approvalUnavailable)}</Body>;
+    return <Body tone="muted">{t("approvalUnavailable")}</Body>;
   }
   return (
     <ApprovalCard
@@ -111,7 +110,7 @@ function ApprovalCard({
   const {
     preferences: { haptics },
   } = usePreferences();
-  const { locale, t } = useLocale();
+  const { locale, t } = useI18n("app");
   const theme = useTheme();
   const router = useRouter();
   const cache = useQueryClient();
@@ -223,7 +222,7 @@ function ApprovalCard({
       {approval.source === "terminal_hook" && (
         <Body tone="muted">
           {[
-            t(m.approvalTerminalSource),
+            t("approvalTerminalSource"),
             approval.terminalMeta?.agent,
             approval.terminalMeta?.projectName,
           ]
@@ -234,23 +233,23 @@ function ApprovalCard({
       <ApprovalEvidence approval={approval} />
       {!!headSha && (
         <Body tone="muted">
-          {t(m.reviewHead)} · {headSha.slice(0, 12)}
+          {t("reviewHead")} · {headSha.slice(0, 12)}
         </Body>
       )}
       {pending && approval.expiresAt && (
         <Body tone="muted">
-          {t(m.approvalExpires)} · {new Date(approval.expiresAt).toLocaleString(locale)}
+          {t("approvalExpires")} · {new Date(approval.expiresAt).toLocaleString(locale)}
         </Body>
       )}
       {runId && !hideRunLink && (
         <Action
           kind="secondary"
-          label={t(m.botReviewRun)}
+          label={t("botReviewRun")}
           onPress={() => router.push({ pathname: "/runs/[runId]", params: { runId, workspaceId } })}
         />
       )}
       {takeover && !!computerId && pending && (
-        <Action label={t(m.computerOpenRoom)} onPress={() => setRoomOpen(true)} />
+        <Action label={t("computerOpenRoom")} onPress={() => setRoomOpen(true)} />
       )}
       {roomOpen && (
         <Suspense fallback={<Pending />}>
@@ -259,7 +258,7 @@ function ApprovalCard({
       )}
       {pending && !takeover && (
         <View style={[styles.controls, { borderColor: theme.line }]}>
-          {truncated && confirming !== "reject" && <Body>{t(m.reviewTruncatedBody)}</Body>}
+          {truncated && confirming !== "reject" && <Body>{t("reviewTruncatedBody")}</Body>}
           {answer ? (
             <AnswerApproval
               approval={approval}
@@ -274,18 +273,18 @@ function ApprovalCard({
                 <Action
                   kind={issueConfirmed ? "primary" : "secondary"}
                   label={
-                    t(m.issuesConfirmTransition) + " · " + approval.payload.issueTransition.target
+                    t("issuesConfirmTransition") + " · " + approval.payload.issueTransition.target
                   }
                   onPress={() => setIssueConfirmed((value) => !value)}
                 />
               )}
               {!!draft.persisted && (
-                <Body tone="muted">{t(online ? m.offlineReady : m.offlineDraft)}</Body>
+                <Body tone="muted">{t(online ? "offlineReady" : "offlineDraft")}</Body>
               )}
               {confirming === "reject" ? (
                 (merge || approval.payload.acceptsNote) && (
                   <Field
-                    label={t(merge ? m.approvalFeedback : m.approvalNote)}
+                    label={t(merge ? "approvalFeedback" : "approvalNote")}
                     maxLength={merge ? 32_000 : 4096}
                     multiline
                     value={feedback}
@@ -293,12 +292,12 @@ function ApprovalCard({
                   />
                 )
               ) : confirming === "allow" ? (
-                <Body>{t(m.approvalAllowHint)}</Body>
+                <Body>{t("approvalAllowHint")}</Body>
               ) : null}
               <View style={styles.actions}>
                 <Action
                   kind="secondary"
-                  label={t(m.approvalCancel)}
+                  label={t("approvalCancel")}
                   disabled={busy}
                   onPress={() => {
                     setConfirming(undefined);
@@ -308,12 +307,12 @@ function ApprovalCard({
                 <Action
                   label={t(
                     confirming === "reject"
-                      ? m.approvalConfirmReject
+                      ? "approvalConfirmReject"
                       : confirming === "allow"
-                        ? m.approvalConfirmAllow
+                        ? "approvalConfirmAllow"
                         : confirming === "keep_branch"
-                          ? m.reviewKeepBranch
-                          : m.reviewConfirm,
+                          ? "reviewKeepBranch"
+                          : "reviewConfirm",
                   )}
                   disabled={busy}
                   onPress={confirm}
@@ -323,27 +322,27 @@ function ApprovalCard({
           ) : (
             <View style={styles.actions}>
               <NativeApprove
-                label={t(merge ? m.reviewApprove : m.approvalApprove)}
+                label={t(merge ? "reviewApprove" : "approvalApprove")}
                 disabled={busy || !canApprove}
                 onPress={() => startApproval()}
               />
               {merge && (
                 <Action
                   kind="secondary"
-                  label={t(m.reviewKeepBranch)}
+                  label={t("reviewKeepBranch")}
                   disabled={busy || !canApprove}
                   onPress={() => startApproval("keep_branch")}
                 />
               )}
               <Action
                 kind="secondary"
-                label={t(merge ? m.reviewReject : m.approvalReject)}
+                label={t(merge ? "reviewReject" : "approvalReject")}
                 disabled={busy}
                 onPress={() => setConfirming("reject")}
               />
               <Action
                 kind="secondary"
-                label={t(m.approvalAllow)}
+                label={t("approvalAllow")}
                 disabled={busy || !canApprove}
                 onPress={() => setConfirming("allow")}
               />

@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { renderMarkup, stripMarkup } from "./markup";
+import { renderMarkup, stripMarkup } from "@voidmix/intl";
 
 test("renders nested and self-closing tags and retains the contents of unknown tags", () => {
   const text = "Read <link>the <strong>guide</strong></link><break/> <unknown>today</unknown>.";

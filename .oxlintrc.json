@@ -7,7 +7,6 @@
     ".turbo/",
     "bun.lock",
     "Cargo.lock",
-    "packages/i18n/generated/**",
     "docs/.source/**",
     "docs/.output/**",
     "**/routeTree.gen.ts"
@@ -455,8 +454,8 @@
                 "message": "Mobile 使用原生 UI，只复用 protocol、client 和 i18n。"
               },
               {
-                "group": ["@kipivo/i18n/vite", "@kipivo/i18n/server"],
-                "message": "Mobile 使用预编译的 i18n 文案和平台无关入口。"
+                "group": ["@kipivo/i18n/server"],
+                "message": "Mobile 使用平台无关的 i18n 入口。"
               },
               {
                 "group": ["@kipivo/db", "@kipivo/db/**"],

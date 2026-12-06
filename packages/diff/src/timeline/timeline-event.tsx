@@ -1,5 +1,4 @@
-import * as m from "@kipivo/i18n/messages";
-import { type RunTimelineEntry, useLocale } from "@kipivo/i18n";
+import { type RunTimelineEntry, useTranslations } from "@kipivo/i18n";
 import { Badge } from "@kipivo/ui";
 import { ToolCallCard, type ToolCallStatus } from "@kipivo/ui/components/agent";
 import { File01Icon, Icon } from "@kipivo/ui/icons";
@@ -7,10 +6,10 @@ import { useState, type ComponentPropsWithRef } from "react";
 import { BotMarkdown } from "../markdown";
 
 const checkLabels = {
-  passed: m.checkPassed,
-  failed: m.checkFailed,
-  timeout: m.checkTimeout,
-};
+  passed: "checkPassed",
+  failed: "checkFailed",
+  timeout: "checkTimeout",
+} as const;
 
 const marker = {
   agent: "bg-primary",
@@ -63,7 +62,7 @@ export function TimelineEvent({
   row?: TimelineRowProps;
   expansion?: Map<number, boolean>;
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const { label, detail, output, category, status, check } = event;
   const title = label ?? event.kind;
   const visibleOutput = output && !hideOutput ? output : undefined;
@@ -186,7 +185,7 @@ function CollapsedMarkdownOutput({
   seq: number;
   expansion?: Map<number, boolean>;
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const [initialOpen] = useState(() => expansion?.get(seq));
   const lines = value.split("\n", 5);
   if (value.length <= 280 && lines.length <= 4)
@@ -208,8 +207,8 @@ function CollapsedMarkdownOutput({
       }}
     >
       <summary className="cursor-pointer rounded-control py-1 text-xs font-semibold text-accent-foreground focus-visible:outline focus-visible:outline-primary">
-        <span className="group-open:hidden">{t(m.timelineShowOutput)}</span>
-        <span className="hidden group-open:inline">{t(m.timelineHideOutput)}</span>
+        <span className="group-open:hidden">{t("timelineShowOutput")}</span>
+        <span className="hidden group-open:inline">{t("timelineHideOutput")}</span>
         {excerpt && (
           <span className="ml-2 font-normal text-muted-foreground group-open:hidden">
             {excerpt}
@@ -233,7 +232,7 @@ function EventOutput({
   seq: number;
   expansion?: Map<number, boolean>;
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const [initialOpen] = useState(() => expansion?.get(seq));
   const className = "mt-1 text-sm wrap-anywhere whitespace-pre-wrap text-muted-foreground";
   const lines = value.split("\n", 7);
@@ -248,8 +247,8 @@ function EventOutput({
       }}
     >
       <summary className="cursor-pointer rounded-control py-1 text-xs font-semibold text-accent-foreground focus-visible:outline focus-visible:outline-primary">
-        <span className="group-open:hidden">{t(m.timelineShowOutput)}</span>
-        <span className="hidden group-open:inline">{t(m.timelineHideOutput)}</span>
+        <span className="group-open:hidden">{t("timelineShowOutput")}</span>
+        <span className="hidden group-open:inline">{t("timelineHideOutput")}</span>
         <span className={`${className} block font-normal group-open:hidden`}>{excerpt}…</span>
       </summary>
       <p className={className}>{value}</p>

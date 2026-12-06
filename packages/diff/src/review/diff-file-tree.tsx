@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import type { UnifiedDiffFile } from "@kipivo/protocol";
 import { useMemo } from "react";
 
@@ -30,14 +29,14 @@ function buildTree(files: readonly UnifiedDiffFile[], unnamed: string) {
 }
 
 function DiffStats({ file }: { file: UnifiedDiffFile }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   return (
     <span className="flex shrink-0 gap-1.5 font-mono text-xs tabular-nums">
       <span className="text-success">
-        <span className="sr-only">{t(m.reviewAdditions)} </span>+{file.additions}
+        <span className="sr-only">{t("reviewAdditions")} </span>+{file.additions}
       </span>
       <span className="text-destructive">
-        <span className="sr-only">{t(m.reviewDeletions)} </span>−{file.deletions}
+        <span className="sr-only">{t("reviewDeletions")} </span>−{file.deletions}
       </span>
     </span>
   );
@@ -52,18 +51,18 @@ export function DiffFileTree({
   selected: number;
   onSelect: (index: number) => void;
 }) {
-  const { t } = useLocale();
-  const unnamed = t(m.reviewDiff);
+  const t = useTranslations("app");
+  const unnamed = t("reviewDiff");
   const tree = useMemo(() => buildTree(files, unnamed), [files, unnamed]);
   const selectedPath = files[selected]?.newPath ?? files[selected]?.oldPath ?? unnamed;
   return (
     <nav
-      aria-label={t(m.mobileChangedFiles)}
+      aria-label={t("mobileChangedFiles")}
       className="min-w-0 bg-sidebar text-sidebar-foreground"
     >
       <details open>
         <summary className="cursor-pointer px-3 py-3 text-xs font-semibold focus-visible:outline focus-visible:-outline-offset-2 focus-visible:outline-primary">
-          {t(m.mobileChangedFiles)}{" "}
+          {t("mobileChangedFiles")}{" "}
           <span className="font-mono text-muted-foreground">{files.length}</span>
         </summary>
         <div className="max-h-44 overflow-auto px-2 pb-2 lg:max-h-[27rem]">

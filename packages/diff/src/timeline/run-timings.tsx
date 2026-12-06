@@ -1,18 +1,17 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useI18n, type AppStaticMessageKey } from "@kipivo/i18n";
 import type { RpcOutput } from "@kipivo/protocol";
 import { TraceBar } from "@kipivo/ui/components/agent";
 
 type Timings = NonNullable<RpcOutput["runs"]["get"]["timings"]>;
 
 const phases = [
-  ["queuedMs", m.timelineQueuedTime],
-  ["worktreeMs", m.timelineWorktreeTime],
-  ["executorMs", m.timelineExecutorTime],
-] as const satisfies readonly [keyof Timings, typeof m.timelineQueuedTime][];
+  ["queuedMs", "timelineQueuedTime"],
+  ["worktreeMs", "timelineWorktreeTime"],
+  ["executorMs", "timelineExecutorTime"],
+] as const satisfies readonly [keyof Timings, AppStaticMessageKey][];
 
 export function RunTimings({ timings }: { timings: Timings }) {
-  const { locale, t } = useLocale();
+  const { locale, t } = useI18n("app");
   const stages: { name: string; durationMs: number; ok: boolean }[] = phases.flatMap(
     ([field, label]) =>
       timings[field] === undefined
@@ -22,7 +21,7 @@ export function RunTimings({ timings }: { timings: Timings }) {
   stages.push(...(timings.checks ?? []));
   if (timings.mergeMs !== undefined)
     stages.push({
-      name: t(m.timelineMergeTime),
+      name: t("timelineMergeTime"),
       durationMs: timings.mergeMs,
       ok: true,
     });
@@ -50,9 +49,9 @@ export function RunTimings({ timings }: { timings: Timings }) {
   return (
     <section className="grid gap-3 rounded-panel border border-border bg-card p-3">
       <div className="flex items-center justify-between gap-2">
-        <h3 className="text-xs font-semibold text-muted-foreground">{t(m.timelineTimings)}</h3>
+        <h3 className="text-xs font-semibold text-muted-foreground">{t("timelineTimings")}</h3>
         <span className="font-mono text-xs tabular-nums text-muted-foreground">
-          {t(m.timelineTotalTime)} · {totalFormatted}
+          {t("timelineTotalTime")} · {totalFormatted}
         </span>
       </div>
       <dl className="grid gap-2">
@@ -72,7 +71,7 @@ export function RunTimings({ timings }: { timings: Timings }) {
               className={`font-mono text-right tabular-nums ${ok ? "text-muted-foreground" : "text-destructive"}`}
             >
               {durationMs < 1000 ? ms.format(durationMs) : seconds.format(durationMs / 1000)}
-              {!ok && <span className="sr-only"> {t(m.checkFailed)}</span>}
+              {!ok && <span className="sr-only"> {t("checkFailed")}</span>}
             </dd>
           </div>
         ))}

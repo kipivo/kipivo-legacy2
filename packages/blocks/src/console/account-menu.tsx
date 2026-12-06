@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import {
   Avatar,
   DropdownMenu,
@@ -19,11 +18,11 @@ import { SidebarIcon } from "./sidebar-icon";
 
 export function AccountMenu({ compact = false }: { compact?: boolean }) {
   const { account, signOut } = useHost();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const { theme, setTheme } = useAppearanceTheme();
   const [signingOut, setSigningOut] = useState(false);
   const [signOutError, setSignOutError] = useState(false);
-  const name = account?.name || account?.email || t(m.consoleAccount);
+  const name = account?.name || account?.email || t("consoleAccount");
   const email = account?.email && account.email !== name ? account.email : undefined;
   const avatar = account ? Array.from(name)[0]?.toUpperCase() : <SidebarIcon name="account" />;
 
@@ -46,7 +45,7 @@ export function AccountMenu({ compact = false }: { compact?: boolean }) {
     <>
       <DropdownMenu>
         <DropdownMenuTrigger
-          aria-label={t(m.consoleAccount)}
+          aria-label={t("consoleAccount")}
           title={compact ? name : undefined}
           className={`flex min-w-0 items-center rounded-[10px] border border-border bg-card text-left shadow-xs transition-[background-color,border-color,box-shadow] duration-150 hover:bg-muted/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
             compact ? "mx-auto size-9 justify-center p-0" : "w-full gap-2.5 px-2 py-1.5"
@@ -88,7 +87,7 @@ export function AccountMenu({ compact = false }: { compact?: boolean }) {
           </div>
           <DropdownMenuSeparator className="my-1" />
           <DropdownMenuGroup>
-            <DropdownMenuLabel>{t(m.appearance)}</DropdownMenuLabel>
+            <DropdownMenuLabel>{t("appearance")}</DropdownMenuLabel>
             <DropdownMenuRadioGroup value={theme} onValueChange={setTheme}>
               {appearanceThemes.map((value) => (
                 <DropdownMenuRadioItem key={value} value={value} closeOnClick>
@@ -106,7 +105,7 @@ export function AccountMenu({ compact = false }: { compact?: boolean }) {
                 onClick={handleSignOut}
               >
                 <SidebarIcon name="logout" />
-                <span>{t(m.consoleSignOut)}</span>
+                <span>{t("consoleSignOut")}</span>
               </DropdownMenuItem>
             </>
           )}
@@ -114,7 +113,7 @@ export function AccountMenu({ compact = false }: { compact?: boolean }) {
       </DropdownMenu>
       {signOutError && (
         <p role="alert" className="px-1 text-xs wrap-anywhere text-destructive">
-          {t(m.consoleSignOutFailed)}
+          {t("consoleSignOutFailed")}
         </p>
       )}
     </>

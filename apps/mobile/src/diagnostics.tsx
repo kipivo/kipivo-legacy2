@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { diagnosticFrames } from "@kipivo/protocol";
 import Constants from "expo-constants";
 import * as SecureStore from "expo-secure-store";
@@ -57,7 +56,7 @@ export function MobileDiagnostics() {
 }
 
 export function MobileDiagnosticsSetting() {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const [enabled, setEnabled] = useState(false);
   useEffect(() => {
     void SecureStore.getItemAsync(key)
@@ -66,10 +65,10 @@ export function MobileDiagnosticsSetting() {
   }, []);
   return (
     <GroupedRow
-      title={t(m.usageDiagnostics)}
+      title={t("usageDiagnostics")}
       accessory={
         <Switch
-          accessibilityLabel={t(m.usageDiagnostics)}
+          accessibilityLabel={t("usageDiagnostics")}
           value={enabled}
           onValueChange={(value) => {
             consent = value;

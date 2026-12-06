@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import {
   useKipivoClient,
   useRealtime,
@@ -93,7 +92,7 @@ function WorkspaceSession({
   client: KipivoClient;
   workspaces: ReturnType<typeof useWorkspaces>;
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const network = useNetworkState();
   const offline = network.isConnected === false || network.isInternetReachable === false;
   const stored = useMemo(
@@ -124,7 +123,7 @@ function WorkspaceSession({
   if (!workspaceId || !available)
     return (
       <Screen>
-        <Body>{t(m.mobileNoWorkspace)}</Body>
+        <Body>{t("mobileNoWorkspace")}</Body>
       </Screen>
     );
   return (

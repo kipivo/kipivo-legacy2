@@ -1,18 +1,13 @@
-import {
-  baseLocale,
-  getLocale,
-  isLocale,
-  locales,
-  setLocale as setDefaultLocale,
-  type Locale,
-} from "../generated/runtime.js";
+import { matchLocale } from "@voidmix/intl/core";
 
-export { baseLocale, getLocale, isLocale, locales, type Locale };
+export const locales = ["en", "zh"] as const;
+export type Locale = (typeof locales)[number];
+export const baseLocale: Locale = "en";
 
-export function setLocale(locale: Locale) {
-  return setDefaultLocale(locale, { reload: false });
+export function isLocale(value: unknown): value is Locale {
+  return value === "en" || value === "zh";
 }
 
 export function localeForLanguageTag(languageTag?: string): Locale {
-  return languageTag?.toLowerCase().split("-")[0] === "zh" ? "zh" : baseLocale;
+  return matchLocale(languageTag, locales) ?? baseLocale;
 }

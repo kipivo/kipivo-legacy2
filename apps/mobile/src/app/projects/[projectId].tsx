@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { GitBranchIcon, TaskDone01Icon } from "@kipivo/icons";
 import { useProjects, useTasks } from "@kipivo/client/react";
 import { useCachedEvidence, useConnectionAvailable } from "../../offline-store";
@@ -30,7 +29,7 @@ function Tasks({ projectId }: { projectId: string }) {
   const { client, workspaceId } = useSession();
   const projects = useProjects(client, workspaceId);
   const tasks = useTasks(client, workspaceId, projectId);
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const router = useRouter();
   const online = useConnectionAvailable();
   const [tab, setTab] = useState<"tasks" | "settings">("tasks");
@@ -49,8 +48,8 @@ function Tasks({ projectId }: { projectId: string }) {
       {project && <Stack.Screen options={{ title: project.name }} />}
       {showSettings && (
         <SegmentedControl
-          label={project?.name ?? t(m.commandProject)}
-          values={[t(m.projectTasks), t(m.projectSettings)]}
+          label={project?.name ?? t("commandProject")}
+          values={[t("projectTasks"), t("projectSettings")]}
           selectedIndex={activeTab === "settings" ? 1 : 0}
           onSelect={(index) => setTab(index === 1 ? "settings" : "tasks")}
         />
@@ -60,8 +59,8 @@ function Tasks({ projectId }: { projectId: string }) {
           <GroupedCard>
             <GroupedRow
               icon={GitBranchIcon}
-              title={t(m.botBranch)}
-              value={project.defaultBranch ?? t(m.projectKindDirectory)}
+              title={t("botBranch")}
+              value={project.defaultBranch ?? t("projectKindDirectory")}
               last
             />
           </GroupedCard>
@@ -76,12 +75,12 @@ function Tasks({ projectId }: { projectId: string }) {
         <>
           <Action
             onPress={() => router.push({ pathname: "/dispatch", params: { projectId } })}
-            label={t(m.mobileDispatch)}
+            label={t("mobileDispatch")}
           />
           {!taskRows.length ? (
-            <EmptyState title={t(m.projectTasksEmpty)} detail={t(m.mobileEmptyTasks)} />
+            <EmptyState title={t("projectTasksEmpty")} detail={t("mobileEmptyTasks")} />
           ) : (
-            <GroupedCard title={`${t(m.projectTasks)} (${taskRows.length})`}>
+            <GroupedCard title={`${t("projectTasks")} (${taskRows.length})`}>
               {taskRows.map((task, index) => (
                 <GroupedRow
                   key={task.id}

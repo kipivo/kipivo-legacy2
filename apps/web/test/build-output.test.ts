@@ -167,8 +167,12 @@ test("signed-out home links to dedicated auth pages without an inline sign-in fo
   );
 });
 
-test("public documents do not preload the console or the client transport", async () => {
-  const markers = ["Missing ConsoleProvider", "X-Kipivo-Filename"];
+test("public documents do not preload the console, client transport, or app message catalogs", async () => {
+  const markers = [
+    "Missing ConsoleProvider",
+    "X-Kipivo-Filename",
+    "Imports one SKILL.md into this workspace.",
+  ];
   const assets = await Promise.all(
     Array.from(new Bun.Glob("assets/*.js").scanSync(clientDirectory), async (path) => ({
       path: `/${path}`,

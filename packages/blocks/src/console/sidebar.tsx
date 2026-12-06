@@ -1,6 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
-import { consoleOnline, consolePending, workspacesTitle } from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import type { MouseEvent, ReactNode } from "react";
 import { consolePaths } from "../console-paths";
 import { AccountMenu } from "./account-menu";
@@ -55,34 +53,34 @@ export function WorkspaceSidebar({
   const {
     navigation: { Link },
   } = useConsole();
-  const { t } = useLocale();
+  const t = useTranslations("app");
 
   const hub: Destination[] = [
     {
       icon: "workspaces",
-      label: t(workspacesTitle),
+      label: t("workspacesTitle"),
       href: consolePaths.home,
       exact: true,
     },
   ];
   const core: Destination[] = workspaceId
     ? [
-        { icon: "bots", label: t(m.botTitle), href: consolePaths.bots(workspaceId) },
+        { icon: "bots", label: t("botTitle"), href: consolePaths.bots(workspaceId) },
         {
           icon: "activity",
-          label: t(m.activityTitle),
+          label: t("activityTitle"),
           href: consolePaths.activity(workspaceId),
           count: pending || undefined,
-          description: pending ? t(consolePending, { count: pending }) : undefined,
+          description: pending ? t("consolePending", { count: pending }) : undefined,
         },
         {
           icon: "routines",
-          label: t(m.routinesTitle),
+          label: t("routinesTitle"),
           href: consolePaths.routines(workspaceId),
         },
         {
           icon: "projects",
-          label: t(m.workspaceProjects),
+          label: t("workspaceProjects"),
           href: consolePaths.workspace(workspaceId),
           exact: true,
         },
@@ -92,24 +90,24 @@ export function WorkspaceSidebar({
     ? [
         {
           icon: "files",
-          label: t(m.fileLibraryTitle),
+          label: t("fileLibraryTitle"),
           href: consolePaths.files(workspaceId),
         },
         {
           icon: "runners",
-          label: t(m.workspaceRunners),
+          label: t("workspaceRunners"),
           href: consolePaths.runners(workspaceId),
           count: online || undefined,
-          description: t(consoleOnline, { count: online }),
+          description: t("consoleOnline", { count: online }),
         },
         {
           icon: "plugins",
-          label: t(m.pluginsTitle),
+          label: t("pluginsTitle"),
           href: consolePaths.plugins(workspaceId),
         },
         {
           icon: "integrations",
-          label: t(m.mcpTitle),
+          label: t("mcpTitle"),
           href: consolePaths.integrations(workspaceId),
         },
       ]
@@ -117,7 +115,7 @@ export function WorkspaceSidebar({
   const settings: Destination | undefined = workspaceId
     ? {
         icon: "settings",
-        label: t(m.settingsTitle),
+        label: t("settingsTitle"),
         href: consolePaths.settings(workspaceId),
       }
     : undefined;
@@ -160,7 +158,7 @@ export function WorkspaceSidebar({
 
   return (
     <nav
-      aria-label={t(m.consoleWorkspace)}
+      aria-label={t("consoleWorkspace")}
       className={`flex h-full min-h-0 flex-col bg-sidebar text-sidebar-foreground select-none ${compact ? "px-2 py-3" : "px-3.5 py-3"}`}
     >
       <div className={compact ? "grid place-items-center gap-2" : "grid gap-2.5"}>

@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { useMutation } from "@tanstack/react-query";
 import { saveDownloadedFile } from "@kipivo/diff/attachments";
 import { useConsole } from "@kipivo/blocks";
@@ -16,18 +15,18 @@ import { BotChannelSettings } from "./channels";
 import type { Bot } from "@kipivo/blocks/chat-support";
 
 const sections = [
-  ["routines", m.botSettingsRoutines, BotRoutineSettings],
-  ["runtime", m.botSettingsRuntime, BotRuntimeSettings],
-  ["computer", m.botSettingsComputer, BotComputerSettings],
-  ["memory", m.botSettingsMemory, BotMemorySettings],
-  ["skills", m.botSettingsSkills, WorkspaceSkillSettings],
-  ["mcp", m.mcpTitle, BotIntegrationSettings],
-  ["channels", m.botSettingsChannels, BotChannelSettings],
-  ["webhooks", m.webhookTitle, BotWebhookSettings],
+  ["routines", "botSettingsRoutines", BotRoutineSettings],
+  ["runtime", "botSettingsRuntime", BotRuntimeSettings],
+  ["computer", "botSettingsComputer", BotComputerSettings],
+  ["memory", "botSettingsMemory", BotMemorySettings],
+  ["skills", "botSettingsSkills", WorkspaceSkillSettings],
+  ["mcp", "mcpTitle", BotIntegrationSettings],
+  ["channels", "botSettingsChannels", BotChannelSettings],
+  ["webhooks", "webhookTitle", BotWebhookSettings],
 ] as const;
 
 export function BotSettings({ bot }: { bot: Bot }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const sectionId = useId();
   const [selected, setSelected] = useState(0);
   const [, , Section] = sections[selected]!;
@@ -50,11 +49,11 @@ export function BotSettings({ bot }: { bot: Bot }) {
           disabled={download.isPending}
           onClick={() => download.mutate()}
         >
-          {t(m.templateExport)}
+          {t("templateExport")}
         </Button>
         {download.isError && (
           <p role="alert" className="text-sm text-destructive">
-            {t(m.settingsFailed)}
+            {t("settingsFailed")}
           </p>
         )}
         {sections.map(([key, title], index) => (

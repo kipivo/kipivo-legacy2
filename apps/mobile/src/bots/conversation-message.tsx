@@ -1,6 +1,5 @@
-import { describeCheckpointRestore, useLocale } from "@kipivo/i18n";
+import { describeCheckpointRestore, useTranslations, useI18n } from "@kipivo/i18n";
 import { botLimitMessage } from "@kipivo/i18n/errors";
-import * as m from "@kipivo/i18n/messages";
 import { BotIcon } from "@kipivo/icons";
 import { subagentResult } from "@kipivo/protocol";
 import { useRouter } from "expo-router";
@@ -16,7 +15,7 @@ import type { BotMessage } from "./messages";
 import { BotRunCard } from "./run-card";
 
 export function MessageRow({ message }: { message: BotMessage }) {
-  const { locale, t } = useLocale();
+  const { locale, t } = useI18n("app");
   const theme = useTheme();
   if (message.kind === "subagent_result") return <SubagentResult message={message} />;
   if (message.kind === "run_card" && message.runId) {
@@ -42,7 +41,7 @@ export function MessageRow({ message }: { message: BotMessage }) {
     ? botLimitMessage(message.failureCode, locale)
     : message.kind === "checkpoint_restore"
       ? describeCheckpointRestore(message.content, locale)
-      : message.content || (message.kind === "approval_card" ? t(m.approvalUnavailable) : "");
+      : message.content || (message.kind === "approval_card" ? t("approvalUnavailable") : "");
 
   return (
     <View
@@ -57,7 +56,7 @@ export function MessageRow({ message }: { message: BotMessage }) {
     >
       {message.kind === "external_question" && (
         <Body tone="muted">
-          {t(message.role === "assistant" ? m.channelsExternalReply : m.channelsExternalQuestion)}
+          {t(message.role === "assistant" ? "channelsExternalReply" : "channelsExternalQuestion")}
         </Body>
       )}
       {markdown ? (
@@ -78,7 +77,7 @@ export function MessageRow({ message }: { message: BotMessage }) {
 }
 
 function SubagentResult({ message }: { message: BotMessage }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const { workspaceId } = useSession();
   const router = useRouter();
   const result = readResult(message.content);
@@ -92,7 +91,7 @@ function SubagentResult({ message }: { message: BotMessage }) {
         <GroupedRow
           icon={BotIcon}
           title={title}
-          detail={runtime || t(m.botSubagentResult)}
+          detail={runtime || t("botSubagentResult")}
           accessory={<RunStatus status={result.status} />}
           onPress={
             runId

@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import type { RpcOutput } from "@kipivo/protocol";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef } from "react";
@@ -27,14 +26,14 @@ export function useWorkspaceApprovalActions(
 ) {
   const { client, navigation } = useConsole();
   const { terminalApprovalNotification } = useHost();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const cache = useQueryClient();
   const activeApproval = useRef(false);
   const seen = useRef(new Map<string, string>());
   const inbox = consolePaths.activity(workspaceId);
-  const title = t(m.approvalNotificationTitle);
-  const body = t(m.approvalNotificationTerminal);
-  const allowLabel = t(m.approvalQuickAllow);
+  const title = t("approvalNotificationTitle");
+  const body = t("approvalNotificationTerminal");
+  const allowLabel = t("approvalQuickAllow");
 
   useEffect(() => {
     const decide = async (approvalId: string) => {

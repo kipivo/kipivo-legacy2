@@ -1,10 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import {
-  workspaceListEmpty,
-  workspaceListFailed,
-  workspaceListLoading,
-  workspacesTitle,
-} from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import type { RpcOutput } from "@kipivo/protocol";
 import { Avatar } from "@kipivo/ui";
 import { ArrowRight01Icon, Icon } from "@kipivo/ui/icons";
@@ -31,7 +25,7 @@ export function WorkspaceIndex({
     client,
     navigation: { Link, navigate },
   } = useConsole();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const [failedTarget, setFailedTarget] = useState<string | null>(null);
   const workspaces = useQuery({
     ...client.queries.workspaces(),
@@ -56,11 +50,11 @@ export function WorkspaceIndex({
 
   return (
     <section className="grid gap-5">
-      <Title>{t(workspacesTitle)}</Title>
+      <Title>{t("workspacesTitle")}</Title>
       {workspaces.isPending || redirecting ? (
-        <Notice>{t(workspaceListLoading)}</Notice>
+        <Notice>{t("workspaceListLoading")}</Notice>
       ) : workspaces.isError ? (
-        <Notice retry={() => void workspaces.refetch()}>{t(workspaceListFailed)}</Notice>
+        <Notice retry={() => void workspaces.refetch()}>{t("workspaceListFailed")}</Notice>
       ) : workspaces.data.length ? (
         <ul className="grid max-w-4xl gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {workspaces.data.map((workspace) => (
@@ -88,7 +82,7 @@ export function WorkspaceIndex({
           ))}
         </ul>
       ) : (
-        <Notice>{t(workspaceListEmpty)}</Notice>
+        <Notice>{t("workspaceListEmpty")}</Notice>
       )}
     </section>
   );

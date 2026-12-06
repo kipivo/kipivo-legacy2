@@ -1,4 +1,3 @@
-import * as m from "@kipivo/i18n/messages";
 import { Cancel01Icon } from "@kipivo/icons";
 import { MobileIcon } from "../icons";
 import { SnippetChoices } from "../snippet-choices";
@@ -11,7 +10,7 @@ import {
   prompt,
   type RunFlowMode,
 } from "@kipivo/protocol";
-import { useLocale } from "@kipivo/i18n";
+import { useTranslations, useI18n, type AppStaticMessageKey } from "@kipivo/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { useState, type ComponentRef, type RefObject } from "react";
 import { Pressable, StyleSheet, Text, TextInput, View } from "react-native";
@@ -65,7 +64,7 @@ export function BotComposer({
   onOpenSettings?: () => void;
   send: (message: Omit<OutboxMessage, "id" | "error">) => void;
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const { client, workspaceId } = useSession();
   const theme = useTheme();
   const [voiceBusy, setVoiceBusy] = useState(false);
@@ -111,10 +110,10 @@ export function BotComposer({
   const attachments = useAttachments();
   const disabled = !draft.trim() || attachments.busy || voiceBusy;
   const willDispatch = canDispatch && dispatch;
-  const flowLabels: Record<RunFlowMode, typeof m.runFlowRun> = {
-    run: m.runFlowRun,
-    analyze_then_do: m.runFlowAnalyzeThenDo,
-    wait_for_go: m.runFlowWaitForGo,
+  const flowLabels: Record<RunFlowMode, AppStaticMessageKey> = {
+    run: "runFlowRun",
+    analyze_then_do: "runFlowAnalyzeThenDo",
+    wait_for_go: "runFlowWaitForGo",
   };
   const runtimeSummary = [
     !cloud && modes.length > 1 ? t(flowLabels[flow.value]) : undefined,
@@ -163,7 +162,7 @@ export function BotComposer({
               </>
             )}
             <Field
-              label={t(m.commandExecutor)}
+              label={t("commandExecutor")}
               placeholder={defaultExecutor}
               maxLength={80}
               value={executor}
@@ -173,8 +172,8 @@ export function BotComposer({
               }}
             />
             <Field
-              label={t(m.commandModel)}
-              placeholder={defaultModel ?? t(m.commandDefaultModel)}
+              label={t("commandModel")}
+              placeholder={defaultModel ?? t("commandDefaultModel")}
               maxLength={200}
               value={model}
               onChangeText={setModel}
@@ -188,7 +187,7 @@ export function BotComposer({
                 <Pressable
                   key={file.id}
                   accessibilityRole="button"
-                  accessibilityLabel={t(m.attachmentRemove, { name: file.filename })}
+                  accessibilityLabel={t("attachmentRemove", { name: file.filename })}
                   onPress={() => attachments.remove(file.id)}
                   style={[styles.chip, { backgroundColor: theme.sunken, borderColor: theme.line }]}
                 >
@@ -198,14 +197,14 @@ export function BotComposer({
                   <MobileIcon icon={Cancel01Icon} size={14} color={theme.muted} />
                 </Pressable>
               ))}
-              {attachments.busy && <Body tone="muted">{t(m.attachmentUploading)}</Body>}
+              {attachments.busy && <Body tone="muted">{t("attachmentUploading")}</Body>}
               {attachments.error && <Body tone="danger">{attachments.error}</Body>}
             </View>
           )}
         <TextInput
           ref={inputRef}
-          accessibilityLabel={t(m.botMessageTo, { name: botName })}
-          placeholder={t(m.botMessageToPlaceholder, { name: botName })}
+          accessibilityLabel={t("botMessageTo", { name: botName })}
+          placeholder={t("botMessageToPlaceholder", { name: botName })}
           placeholderTextColor={theme.muted}
           selectionColor={theme.accent}
           multiline
@@ -259,7 +258,7 @@ export function OutboxRow({
   retry: () => void;
   dismiss: () => void;
 }) {
-  const { locale, t } = useLocale();
+  const { locale, t } = useI18n("app");
   const theme = useTheme();
   return (
     <View style={[styles.outbox, { backgroundColor: theme.badge.accent, borderColor: theme.line }]}>
@@ -271,16 +270,16 @@ export function OutboxRow({
       {message.error ? (
         <>
           <View accessibilityLiveRegion="polite">
-            <Body tone="danger">{t(m.botSendFailed)}</Body>
+            <Body tone="danger">{t("botSendFailed")}</Body>
             <Body tone="muted">{actionErrorMessage(message.error.cause, locale)}</Body>
           </View>
           <View style={styles.outboxActions}>
-            <Action kind="secondary" label={t(m.mobileDismiss)} onPress={dismiss} />
-            <Action kind="secondary" label={t(m.mobileRetry)} onPress={retry} />
+            <Action kind="secondary" label={t("mobileDismiss")} onPress={dismiss} />
+            <Action kind="secondary" label={t("mobileRetry")} onPress={retry} />
           </View>
         </>
       ) : (
-        <Body tone="muted">{t(m.botSending)}</Body>
+        <Body tone="muted">{t("botSending")}</Body>
       )}
     </View>
   );

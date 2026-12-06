@@ -1,5 +1,5 @@
 import { CopyTextButton } from "@kipivo/diff/copy-text-button";
-import { LocaleProvider } from "@kipivo/i18n";
+import { LocaleProvider } from "@kipivo/i18n/sync";
 import { expect, test } from "bun:test";
 import { renderToStaticMarkup } from "react-dom/server";
 import { HostProvider, type HostCapabilities } from "./host";

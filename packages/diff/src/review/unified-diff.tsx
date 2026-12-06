@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { parseUnifiedDiff, type UnifiedDiffFile } from "@kipivo/protocol";
 import { Button } from "@kipivo/ui";
 import { useEffect, useId, useMemo, useState, useSyncExternalStore } from "react";
@@ -30,7 +29,7 @@ export function UnifiedDiff({
   selectedFile?: number;
   onSelectFile?: (index: number) => void;
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const files = useMemo(() => parseUnifiedDiff(content), [content]);
   const [selected, setSelected] = useState(0);
   const [preferSplit, setPreferSplit] = useState(false);
@@ -39,7 +38,7 @@ export function UnifiedDiff({
   const requested = selectedFile ?? selected;
   const index = files[requested] ? requested : 0;
   const file = files[index];
-  if (!file) return <p className="p-4 text-sm text-muted-foreground">{t(m.reviewNoChanges)}</p>;
+  if (!file) return <p className="p-4 text-sm text-muted-foreground">{t("reviewNoChanges")}</p>;
   const path = file.newPath ?? file.oldPath;
   const fileKey = path ?? String(index);
   const expanded = !collapsedPaths.has(fileKey);
@@ -48,7 +47,7 @@ export function UnifiedDiff({
       {wide && (
         <div
           role="group"
-          aria-label={t(m.reviewDiffView)}
+          aria-label={t("reviewDiffView")}
           className="flex flex-wrap justify-end gap-2 border-b border-border bg-card px-3 py-2"
         >
           <Button
@@ -57,7 +56,7 @@ export function UnifiedDiff({
             aria-pressed={!preferSplit}
             onClick={() => setPreferSplit(false)}
           >
-            {t(m.reviewUnified)}
+            {t("reviewUnified")}
           </Button>
           <Button
             size="sm"
@@ -65,7 +64,7 @@ export function UnifiedDiff({
             aria-pressed={preferSplit}
             onClick={() => setPreferSplit(true)}
           >
-            {t(m.reviewSplit)}
+            {t("reviewSplit")}
           </Button>
         </div>
       )}
@@ -104,10 +103,10 @@ function DiffFile({
   onToggle: () => void;
   onSelectLine?: SelectLine;
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const contentId = useId();
   const path = file.newPath ?? file.oldPath;
-  const fileName = path ?? t(m.reviewDiff);
+  const fileName = path ?? t("reviewDiff");
   const [highlightModule, setHighlightModule] = useState<typeof import("./diff-highlight")>();
   useEffect(() => {
     let active = true;
@@ -134,7 +133,7 @@ function DiffFile({
             : fileName}
         </h4>
         <div className="flex flex-wrap items-center gap-1">
-          {path && <CopyTextButton text={path} label={t(m.copyFilePath)} />}
+          {path && <CopyTextButton text={path} label={t("copyFilePath")} />}
           <Button
             size="sm"
             variant="ghost"
@@ -142,7 +141,7 @@ function DiffFile({
             aria-expanded={expanded}
             onClick={onToggle}
           >
-            {t(expanded ? m.reviewCollapseFile : m.reviewExpandFile)}
+            {t(expanded ? "reviewCollapseFile" : "reviewExpandFile")}
           </Button>
         </div>
       </div>

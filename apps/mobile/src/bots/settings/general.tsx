@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { Folder01Icon } from "@kipivo/icons";
 import { keys, useProjects } from "@kipivo/client/react";
 import { botFields, type RpcInput, type RpcOutput } from "@kipivo/protocol";
@@ -28,7 +27,7 @@ export function GeneralSettings({
 }: BotSettingsProps & {
   bot: RpcOutput["bots"]["get"];
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const cache = useQueryClient();
   const projects = useProjects(client, workspaceId);
   const [name, setName] = useState(bot.name);
@@ -74,32 +73,32 @@ export function GeneralSettings({
   return (
     <Section>
       <Field
-        label={t(m.botName)}
+        label={t("botName")}
         value={name}
         onChangeText={setName}
         maxLength={botFields.shape.name.maxLength ?? 200}
         editable={!save.isPending}
       />
       <Field
-        label={t(m.botInstructions)}
+        label={t("botInstructions")}
         value={rolePrompt}
         onChangeText={setRolePrompt}
         maxLength={botFields.shape.rolePrompt.maxLength ?? 32_000}
         multiline
         editable={!save.isPending}
       />
-      <GroupedCard title={t(m.botDefaultProject)}>
+      <GroupedCard title={t("botDefaultProject")}>
         <GroupedRow
           icon={Folder01Icon}
-          title={t(m.botDefaultProject)}
-          value={project?.name ?? t(m.botNoDefaultProject)}
+          title={t("botDefaultProject")}
+          value={project?.name ?? t("botNoDefaultProject")}
           last={!projectsOpen}
           onPress={() => setProjectsOpen((open) => !open)}
         />
         {projectsOpen && (
           <>
             <GroupedRow
-              title={t(m.botNoDefaultProject)}
+              title={t("botNoDefaultProject")}
               selected={!projectId}
               last={!projects.data?.length && !projects.isPending && !projects.isError}
               onPress={() => {
@@ -116,7 +115,7 @@ export function GeneralSettings({
                 <GroupedRow
                   key={item.id}
                   title={item.name}
-                  detail={item.defaultBranch ?? t(m.projectKindDirectory)}
+                  detail={item.defaultBranch ?? t("projectKindDirectory")}
                   detailLines={1}
                   selected={projectId === item.id}
                   last={index === projects.data.length - 1}
@@ -131,16 +130,16 @@ export function GeneralSettings({
         )}
       </GroupedCard>
       {bot.runtimeMode === "runner_executor" && !projectId && (
-        <Body tone="muted">{t(m.botLocalNeedsProject)}</Body>
+        <Body tone="muted">{t("botLocalNeedsProject")}</Body>
       )}
       <SettingsError error={save.error} />
       {save.isSuccess && !changed && (
         <View accessibilityLiveRegion="polite">
-          <Body tone="muted">{t(m.botUpdated)}</Body>
+          <Body tone="muted">{t("botUpdated")}</Body>
         </View>
       )}
       <Action
-        label={t(save.isPending ? m.botSettingsSaving : m.botSettingsSave)}
+        label={t(save.isPending ? "botSettingsSaving" : "botSettingsSave")}
         disabled={!canSave || save.isPending}
         onPress={submit}
       />

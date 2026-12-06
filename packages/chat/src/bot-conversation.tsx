@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useI18n } from "@kipivo/i18n";
 import { keys } from "@kipivo/client/react";
 import { actionErrorMessage } from "@kipivo/i18n/errors";
 import type { RpcOutput } from "@kipivo/protocol";
@@ -36,7 +35,7 @@ export function BotConversation({ bot, focus }: { bot: Bot; focus?: string }) {
   const targetMessage = focusId(focus, "message");
   const targetMemory = focusId(focus, "memory");
   const { client } = useConsole();
-  const { locale, t } = useLocale();
+  const { locale, t } = useI18n("app");
   const toast = useToast();
   const cache = useQueryClient();
   const latestOptions = client.queries.botMessages(bot.workspaceId, bot.id);
@@ -166,7 +165,7 @@ export function BotConversation({ bot, focus }: { bot: Bot; focus?: string }) {
     onError: (error, target) =>
       toast({
         kind: "error",
-        title: t(target.kind === "turn" ? m.botStopTurn : m.timelineCancel),
+        title: t(target.kind === "turn" ? "botStopTurn" : "timelineCancel"),
         description: actionErrorMessage(error, locale),
       }),
   });
@@ -175,7 +174,7 @@ export function BotConversation({ bot, focus }: { bot: Bot; focus?: string }) {
     setRun({
       id,
       botId: bot.id,
-      title: title ?? activeRuns.get(id)?.title ?? t(m.botRunDetails),
+      title: title ?? activeRuns.get(id)?.title ?? t("botRunDetails"),
       trigger,
     });
   }
@@ -258,18 +257,18 @@ export function BotConversation({ bot, focus }: { bot: Bot; focus?: string }) {
           >
             <div ref={threadContent} className="mx-auto min-w-0 max-w-2xl">
               {latest.isError && (
-                <Notice retry={() => void latest.refetch()} retryLabel={t(m.commonTryAgain)}>
-                  {t(m.botLoadMessagesFailed)}
+                <Notice retry={() => void latest.refetch()} retryLabel={t("commonTryAgain")}>
+                  {t("botLoadMessagesFailed")}
                 </Notice>
               )}
               {approvals.isError && (
-                <Notice retry={() => void approvals.refetch()} retryLabel={t(m.commonTryAgain)}>
-                  {t(m.approvalLoadFailed)}
+                <Notice retry={() => void approvals.refetch()} retryLabel={t("commonTryAgain")}>
+                  {t("approvalLoadFailed")}
                 </Notice>
               )}
               {latest.isPending && (
                 <div className="py-2">
-                  <ThinkingLoader variant="pill" size="sm" label={t(m.botLoadingConversation)} />
+                  <ThinkingLoader variant="pill" size="sm" label={t("botLoadingConversation")} />
                 </div>
               )}
               {latest.isSuccess && !messages.length && (
@@ -295,11 +294,11 @@ export function BotConversation({ bot, focus }: { bot: Bot; focus?: string }) {
                     disabled={older.isPending}
                     onClick={() => older.mutate(first.id)}
                   >
-                    {older.isPending ? t(m.botLoadingOlder) : t(m.botLoadOlder)}
+                    {older.isPending ? t("botLoadingOlder") : t("botLoadOlder")}
                   </Button>
                   {older.isError && (
                     <p role="alert" className="text-sm text-destructive">
-                      {t(m.botLoadOlderFailed)}
+                      {t("botLoadOlderFailed")}
                     </p>
                   )}
                 </div>
@@ -322,20 +321,20 @@ export function BotConversation({ bot, focus }: { bot: Bot; focus?: string }) {
                 <ThinkingLoader
                   variant="plain"
                   size="sm"
-                  label={t(m.botLiveWork, { count: live.count })}
+                  label={t("botLiveWork", { count: live.count })}
                 />
                 {live.stop && (
                   <Button
                     size="sm"
                     variant="ghost"
                     className="gap-1 px-2 text-xs"
-                    aria-label={t(live.stop.kind === "turn" ? m.botStopTurn : m.timelineCancel)}
-                    title={live.stop.kind === "run" ? live.stop.title : t(m.botStopTurn)}
+                    aria-label={t(live.stop.kind === "turn" ? "botStopTurn" : "timelineCancel")}
+                    title={live.stop.kind === "run" ? live.stop.title : t("botStopTurn")}
                     disabled={stop.isPending}
                     onClick={() => live.stop && stop.mutate(live.stop)}
                   >
                     <Icon icon={StopIcon} size={13} aria-hidden />
-                    {t(m.botStop)}
+                    {t("botStop")}
                   </Button>
                 )}
               </div>
@@ -373,7 +372,7 @@ export function BotConversation({ bot, focus }: { bot: Bot; focus?: string }) {
         {showWideContext && (
           <aside
             id={wide ? contextId : undefined}
-            aria-label={t(m.botContext)}
+            aria-label={t("botContext")}
             className="my-3 me-3 hidden min-h-0 min-w-0 flex-col self-start overflow-hidden rounded-panel border border-border bg-card shadow-card max-h-[calc(100%-1.5rem)] xl:flex"
           >
             <BotContextInspector
@@ -392,7 +391,7 @@ export function BotConversation({ bot, focus }: { bot: Bot; focus?: string }) {
       {!wide && (
         <Sheet
           id={contextId}
-          title={t(m.botContext)}
+          title={t("botContext")}
           open={!settingsOpen && narrowContextOpen}
           onOpenChange={(open, details) => {
             // Escape belongs to the native evidence dialog while it is over this sheet.

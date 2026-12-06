@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useI18n } from "@kipivo/i18n";
 import { keys } from "@kipivo/client/react";
 import { actionErrorMessage } from "@kipivo/i18n/errors";
 import { botFields, botTemplate, type RpcInput, type RpcOutput } from "@kipivo/protocol";
@@ -12,11 +11,11 @@ import { FileInput } from "@kipivo/diff/attachments";
 
 const templates = ["review", "bug", "daily", "ui"] as const;
 const templateCopy = {
-  review: { label: m.templateReview, prompt: m.templateReviewPrompt },
-  bug: { label: m.templateBug, prompt: m.templateBugPrompt },
-  daily: { label: m.templateDaily, prompt: m.templateDailyPrompt },
-  ui: { label: m.templateUi, prompt: m.templateUiPrompt },
-};
+  review: { label: "templateReview", prompt: "templateReviewPrompt" },
+  bug: { label: "templateBug", prompt: "templateBugPrompt" },
+  daily: { label: "templateDaily", prompt: "templateDailyPrompt" },
+  ui: { label: "templateUi", prompt: "templateUiPrompt" },
+} as const;
 
 export function CreateBot({ workspaceId }: { workspaceId: string }) {
   const {
@@ -38,7 +37,7 @@ export function CreateBot({ workspaceId }: { workspaceId: string }) {
   const [selected, setSelected] = useState<(typeof templates)[number] | "">("");
   const trigger = useRef<HTMLButtonElement>(null);
   const formId = useId();
-  const { locale, t } = useLocale();
+  const { locale, t } = useI18n("app");
   const toast = useToast();
   const cache = useQueryClient();
   const projects = useQuery({ ...client.queries.projects(workspaceId), enabled: open });
@@ -73,7 +72,7 @@ export function CreateBot({ workspaceId }: { workspaceId: string }) {
         bot,
       ]);
       void cache.invalidateQueries({ queryKey: keys.workspace(workspaceId) });
-      toast({ title: t(m.botCreated) });
+      toast({ title: t("botCreated") });
       setOpen(false);
       void navigate(consolePaths.bot(workspaceId, bot.id));
     },
@@ -97,10 +96,10 @@ export function CreateBot({ workspaceId }: { workspaceId: string }) {
           setOpen(true);
         }}
       >
-        {t(m.botNew)}
+        {t("botNew")}
       </Button>
       <Dialog
-        title={t(m.botNew)}
+        title={t("botNew")}
         open={open}
         onOpenChange={(next) => {
           if (!create.isPending && !reading) setOpen(next);
@@ -129,11 +128,11 @@ export function CreateBot({ workspaceId }: { workspaceId: string }) {
           }}
         >
           <Select
-            label={t(m.templateTitle)}
+            label={t("templateTitle")}
             value={selected}
             disabled={reading}
             items={[
-              { value: "", label: t(m.templateBlank) },
+              { value: "", label: t("templateBlank") },
               ...templates.map((value) => ({
                 value,
                 label: t(templateCopy[value].label),
@@ -149,7 +148,7 @@ export function CreateBot({ workspaceId }: { workspaceId: string }) {
           />
           <div className="flex min-w-0 flex-wrap items-center gap-2">
             <FileInput
-              label={t(m.templateImport)}
+              label={t("templateImport")}
               accept=".json,application/json"
               disabled={reading}
               onChange={(event) => {
@@ -181,11 +180,11 @@ export function CreateBot({ workspaceId }: { workspaceId: string }) {
           </div>
           {fileError && (
             <p role="alert" className="text-sm text-destructive">
-              {t(m.templateInvalid)}
+              {t("templateInvalid")}
             </p>
           )}
           <label className="grid gap-1 text-sm font-medium">
-            {t(m.botName)}
+            {t("botName")}
             <Input
               name="name"
               value={name}
@@ -195,7 +194,7 @@ export function CreateBot({ workspaceId }: { workspaceId: string }) {
             />
           </label>
           <label className="grid gap-1 text-sm font-medium">
-            {t(m.botInstructions)}
+            {t("botInstructions")}
             <Textarea
               name="rolePrompt"
               value={instructions}
@@ -205,7 +204,7 @@ export function CreateBot({ workspaceId }: { workspaceId: string }) {
             />
           </label>
           <label className="grid gap-1 text-sm font-medium">
-            {t(m.commandExecutor)}
+            {t("commandExecutor")}
             <Input
               name="defaultExecutor"
               value={executor}
@@ -222,25 +221,25 @@ export function CreateBot({ workspaceId }: { workspaceId: string }) {
           </datalist>
           {cloudEnabled && !imported && (
             <Select
-              label={t(m.botSettingsRuntime)}
+              label={t("botSettingsRuntime")}
               value={activeRuntimeMode}
               onValueChange={(value) =>
                 setRuntimeMode(value === "cloud_pi" ? "cloud_pi" : "runner_executor")
               }
               items={[
-                { value: "runner_executor", label: t(m.botRuntimeLocal) },
-                { value: "cloud_pi", label: t(m.botRuntimeCloud) },
+                { value: "runner_executor", label: t("botRuntimeLocal") },
+                { value: "cloud_pi", label: t("botRuntimeCloud") },
               ]}
             />
           )}
           <div className="grid gap-1.5">
             <Select
-              label={t(m.botDefaultProject)}
+              label={t("botDefaultProject")}
               disabled={!!imported}
               value={projectId}
               onValueChange={setProjectId}
               items={[
-                { value: "", label: t(m.botNoDefaultProject) },
+                { value: "", label: t("botNoDefaultProject") },
                 ...(projects.data ?? []).map((project) => ({
                   value: project.id,
                   label: project.name,
@@ -248,7 +247,7 @@ export function CreateBot({ workspaceId }: { workspaceId: string }) {
               ]}
             />
             {!imported && activeRuntimeMode === "runner_executor" && !projectId && (
-              <p className="text-xs text-muted-foreground">{t(m.botLocalNeedsProject)}</p>
+              <p className="text-xs text-muted-foreground">{t("botLocalNeedsProject")}</p>
             )}
           </div>
           {create.error && (
@@ -258,10 +257,10 @@ export function CreateBot({ workspaceId }: { workspaceId: string }) {
           )}
           <div className="flex justify-end gap-2">
             <Button onClick={() => setOpen(false)} disabled={create.isPending || reading}>
-              {t(m.approvalCancel)}
+              {t("approvalCancel")}
             </Button>
             <Button type="submit" variant="primary" disabled={create.isPending || reading}>
-              {t(m.botCreate)}
+              {t("botCreate")}
             </Button>
           </div>
         </form>

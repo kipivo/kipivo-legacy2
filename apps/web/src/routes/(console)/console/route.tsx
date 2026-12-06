@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import { publicLoadingWorkspace } from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { Notice } from "@kipivo/ui";
 import { createFileRoute, redirect, useLocation } from "@tanstack/react-router";
 import { startTransition, Suspense, useEffect, useState } from "react";
@@ -13,6 +12,7 @@ import {
   preloadWorkspaceIndex,
   SignedInConsole,
 } from "../../../features/console/console-components";
+import { preloadAppMessages } from "../../../locale";
 
 export const Route = createFileRoute("/(console)/console")({
   loader: async ({ location }) => {
@@ -28,7 +28,7 @@ export const Route = createFileRoute("/(console)/console")({
           params: { workspaceId: target.id },
           headers: { "cache-control": "no-store" },
         });
-      await Promise.all([preloadConsole(), preloadWorkspaceIndex()]);
+      await Promise.all([preloadConsole(), preloadWorkspaceIndex(), preloadAppMessages()]);
     }
     return data;
   },
@@ -36,15 +36,16 @@ export const Route = createFileRoute("/(console)/console")({
 });
 
 function ConsoleLayout() {
+  const data = Route.useLoaderData();
   return (
-    <AppShell initialSession={Route.useLoaderData()?.session}>
+    <AppShell initialSession={data?.session}>
       <ConsoleSessionGate />
     </AppShell>
   );
 }
 
 function ConsoleSessionGate() {
-  const { t } = useLocale();
+  const t = useTranslations("public");
   const session = useBrowserSession();
   const { href, pathname } = useLocation();
   const isHome = pathname === "/console" || pathname === "/console/";
@@ -55,14 +56,14 @@ function ConsoleSessionGate() {
     if (!mounted && !isHome)
       return (
         <main id="main" tabIndex={-1}>
-          <Notice>{t(publicLoadingWorkspace)}</Notice>
+          <Notice>{t("publicLoadingWorkspace")}</Notice>
         </main>
       );
     return (
       <Suspense
         fallback={
           <main id="main" tabIndex={-1}>
-            <Notice>{t(publicLoadingWorkspace)}</Notice>
+            <Notice>{t("publicLoadingWorkspace")}</Notice>
           </main>
         }
       >

@@ -1,6 +1,5 @@
-import * as m from "@kipivo/i18n/messages";
 import { Clock01Icon, TaskDone01Icon } from "@kipivo/icons";
-import { useLocale } from "@kipivo/i18n";
+import { useI18n } from "@kipivo/i18n";
 import { useRunners, useWorkspaceRoutines } from "@kipivo/client/react";
 import type { RpcOutput } from "@kipivo/protocol";
 import { useQuery } from "@tanstack/react-query";
@@ -21,7 +20,7 @@ export function RoutinesScreen() {
   const [segment, setSegment] = useState(0);
   const { client, workspaceId } = useSession();
   const router = useRouter();
-  const { locale, t } = useLocale();
+  const { locale, t } = useI18n("app");
   const theme = useTheme();
   const filter = useDeviceFilter();
   const feed = useWorkspaceRoutines(client, workspaceId);
@@ -50,10 +49,10 @@ export function RoutinesScreen() {
   const filterError = filter !== "all" && (bots.isError || runners.isError);
 
   return (
-    <TabPage title={t(m.mobileRoutines)} leading={<DevicePicker />} scroll>
+    <TabPage title={t("mobileRoutines")} leading={<DevicePicker />} scroll>
       <SegmentedControl
-        values={[t(m.mobileTasks), t(m.mobileRoutineResults)]}
-        label={t(m.mobileRoutines)}
+        values={[t("mobileTasks"), t("mobileRoutineResults")]}
+        label={t("mobileRoutines")}
         selectedIndex={segment}
         onSelect={setSegment}
       />
@@ -76,7 +75,7 @@ export function RoutinesScreen() {
                     accessory={
                       <Switch
                         accessibilityLabel={routine.name}
-                        accessibilityHint={t(routine.enabled ? m.routinePause : m.routineEnable)}
+                        accessibilityHint={t(routine.enabled ? "routinePause" : "routineEnable")}
                         hitSlop={8}
                         trackColor={{ true: theme.accent, false: theme.line }}
                         value={routine.enabled}
@@ -97,7 +96,7 @@ export function RoutinesScreen() {
             </GroupedCard>
           ))
         ) : (
-          <EmptyState title={t(m.routineEmpty)} />
+          <EmptyState title={t("routineEmpty")} />
         )
       ) : reports.length > 0 ? (
         <GroupedCard>
@@ -123,7 +122,7 @@ export function RoutinesScreen() {
           ))}
         </GroupedCard>
       ) : (
-        <EmptyState title={t(m.mobileEmptyRoutineResults)} />
+        <EmptyState title={t("mobileEmptyRoutineResults")} />
       )}
     </TabPage>
   );

@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { quietHours } from "@kipivo/protocol";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
@@ -33,7 +32,7 @@ export default function QuietHours() {
 
 function Editor({ hours }: { hours: Quiet | null }) {
   const { client } = useSession();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const cache = useQueryClient();
   const [start, setStart] = useState(hours?.start ?? "22:00");
   const [end, setEnd] = useState(hours?.end ?? "07:00");
@@ -56,23 +55,23 @@ function Editor({ hours }: { hours: Quiet | null }) {
   }
   return (
     <Screen>
-      <Section title={t(m.inboxQuiet)}>
-        <Body tone="muted">{t(m.inboxQuietHint)}</Body>
-        <Field label={t(m.inboxQuietStart)} value={start} onChangeText={setStart} maxLength={5} />
-        <Field label={t(m.inboxQuietEnd)} value={end} onChangeText={setEnd} maxLength={5} />
+      <Section title={t("inboxQuiet")}>
+        <Body tone="muted">{t("inboxQuietHint")}</Body>
+        <Field label={t("inboxQuietStart")} value={start} onChangeText={setStart} maxLength={5} />
+        <Field label={t("inboxQuietEnd")} value={end} onChangeText={setEnd} maxLength={5} />
         <Field
-          label={t(m.inboxQuietTimezone)}
+          label={t("inboxQuietTimezone")}
           value={timezone}
           onChangeText={setTimezone}
           autoCapitalize="none"
           autoCorrect={false}
         />
-        {invalid && <Body tone="danger">{t(m.inboxQuietInvalid)}</Body>}
-        {save.isError && <Body tone="danger">{t(m.settingsFailed)}</Body>}
-        <Action label={t(m.botSettingsSave)} onPress={submit} disabled={save.isPending} />
+        {invalid && <Body tone="danger">{t("inboxQuietInvalid")}</Body>}
+        {save.isError && <Body tone="danger">{t("settingsFailed")}</Body>}
+        <Action label={t("botSettingsSave")} onPress={submit} disabled={save.isPending} />
         {hours && (
           <Action
-            label={t(m.inboxQuietOff)}
+            label={t("inboxQuietOff")}
             kind="secondary"
             onPress={() => save.mutate(null)}
             disabled={save.isPending}

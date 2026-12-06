@@ -1,5 +1,5 @@
-import { LocaleProvider } from "@kipivo/i18n";
 import type { RpcOutput } from "@kipivo/protocol";
+import { LocaleProvider } from "@kipivo/i18n/sync";
 import { Badge } from "@kipivo/ui";
 import { ThinkingLoader } from "@kipivo/ui/components/thinking-loader";
 import { ThinkingState } from "@kipivo/ui/components/thinking-state";

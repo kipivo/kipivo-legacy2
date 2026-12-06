@@ -1,8 +1,6 @@
-import * as m from "@kipivo/i18n/messages";
 import { keys } from "@kipivo/client/react";
-import { useLocale } from "@kipivo/i18n";
+import { useI18n } from "@kipivo/i18n";
 import { actionErrorMessage, errorMessage } from "@kipivo/i18n/errors";
-import { reviewRestoreResult } from "@kipivo/i18n/messages";
 import { isTerminal, prompt, type RpcOutput } from "@kipivo/protocol";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
@@ -28,7 +26,7 @@ export function RunDelivery({ run }: { run: Run }) {
 }
 
 function CompletedDelivery({ run }: { run: Run }) {
-  const { locale, t } = useLocale();
+  const { locale, t } = useI18n("app");
   const { client, workspaceId } = useSession();
   const cache = useQueryClient();
   const router = useRouter();
@@ -57,13 +55,13 @@ function CompletedDelivery({ run }: { run: Run }) {
           <Text selectable style={{ color: theme.ink, fontFamily: theme.mono }}>
             {branch}
           </Text>
-          {checkout && <CopyTextAction label={t(m.reviewCopyCheckout)} text={checkout} />}
+          {checkout && <CopyTextAction label={t("reviewCopyCheckout")} text={checkout} />}
         </View>
       )}
       {editing ? (
         <>
           <Field
-            label={t(m.reviewFeedback)}
+            label={t("reviewFeedback")}
             value={feedback}
             onChangeText={setFeedback}
             maxLength={32_000}
@@ -72,14 +70,14 @@ function CompletedDelivery({ run }: { run: Run }) {
             editable={!followUp.isPending}
           />
           <Action
-            label={t(m.reviewContinue)}
+            label={t("reviewContinue")}
             disabled={followUp.isPending || !validated.success}
             onPress={() => {
               if (validated.success) followUp.mutate(validated.data);
             }}
           />
           <Action
-            label={t(m.reviewCancel)}
+            label={t("reviewCancel")}
             kind="secondary"
             disabled={followUp.isPending}
             onPress={() => {
@@ -93,7 +91,7 @@ function CompletedDelivery({ run }: { run: Run }) {
         </>
       ) : (
         <Action
-          label={t(keepBranch ? m.reviewFollowUpBranch : m.reviewFollowUp)}
+          label={t(keepBranch ? "reviewFollowUpBranch" : "reviewFollowUp")}
           kind="secondary"
           onPress={() => setEditing(true)}
         />
@@ -103,7 +101,7 @@ function CompletedDelivery({ run }: { run: Run }) {
 }
 
 function RestoreCheckpoint({ run }: { run: Run }) {
-  const { locale, t } = useLocale();
+  const { locale, t } = useI18n("app");
   const { client, workspaceId } = useSession();
   const cache = useQueryClient();
   const restore = useMutation({
@@ -117,7 +115,7 @@ function RestoreCheckpoint({ run }: { run: Run }) {
   )
     return (
       <Body>
-        {t(reviewRestoreResult, { branch: run.checkpointRestoreBranch, sha: run.checkpointSha })}
+        {t("reviewRestoreResult", { branch: run.checkpointRestoreBranch, sha: run.checkpointSha })}
       </Body>
     );
 
@@ -125,13 +123,13 @@ function RestoreCheckpoint({ run }: { run: Run }) {
   return (
     <>
       <Action
-        label={t(pending ? m.reviewRestorePending : m.reviewRestoreCheckpoint)}
+        label={t(pending ? "reviewRestorePending" : "reviewRestoreCheckpoint")}
         kind="secondary"
         disabled={pending}
         onPress={() =>
-          Alert.alert(t(m.reviewRestoreCheckpoint), t(m.reviewRestoreConfirm), [
-            { text: t(m.reviewCancel), style: "cancel" },
-            { text: t(m.reviewRestoreCheckpoint), onPress: () => restore.mutate() },
+          Alert.alert(t("reviewRestoreCheckpoint"), t("reviewRestoreConfirm"), [
+            { text: t("reviewCancel"), style: "cancel" },
+            { text: t("reviewRestoreCheckpoint"), onPress: () => restore.mutate() },
           ])
         }
       />

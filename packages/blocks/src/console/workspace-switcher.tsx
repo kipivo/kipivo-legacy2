@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { Avatar, Select } from "@kipivo/ui";
 import { useState } from "react";
 import { consolePaths } from "../console-paths";
@@ -20,11 +19,11 @@ export function WorkspaceSwitcher({
   const {
     navigation: { navigate },
   } = useConsole();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const [switchError, setSwitchError] = useState(false);
   const currentName =
     (workspaceId ? workspaces.find(({ id }) => id === workspaceId)?.name : undefined) ??
-    t(m.consoleWorkspace);
+    t("consoleWorkspace");
   const workspaceInitial = Array.from(currentName)[0]?.toUpperCase() ?? "W";
   const showSelect = workspaceId ? workspaces.length > 1 : workspaces.length > 0;
 
@@ -34,9 +33,9 @@ export function WorkspaceSwitcher({
         {showSelect ? (
           <div className={compact ? "w-9" : "min-w-0 flex-1"}>
             <Select
-              aria-label={t(m.consoleWorkspace)}
+              aria-label={t("consoleWorkspace")}
               title={currentName}
-              placeholder={t(m.consoleWorkspace)}
+              placeholder={t("consoleWorkspace")}
               size="sm"
               className={
                 compact
@@ -75,7 +74,7 @@ export function WorkspaceSwitcher({
       </div>
       {switchError && (
         <p role="alert" className="text-xs text-destructive">
-          {t(m.paletteNavigationFailed)}
+          {t("paletteNavigationFailed")}
         </p>
       )}
     </>

@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { ArrowRight01Icon, CommandLineIcon, Folder01Icon, StopIcon } from "@kipivo/icons";
 import { useRouter } from "expo-router";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
@@ -85,18 +84,18 @@ export function ConversationLiveWork({
   stopping: boolean;
   onStop?: () => void;
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const theme = useTheme();
   return (
     <View style={[styles.liveBar, { borderTopColor: theme.line, backgroundColor: theme.canvas }]}>
       <View style={styles.liveLabel}>
         <View style={[styles.liveDot, { backgroundColor: theme.info }]} />
-        <Text style={[styles.liveText, { color: theme.muted }]}>{t(m.botLiveWork, { count })}</Text>
+        <Text style={[styles.liveText, { color: theme.muted }]}>{t("botLiveWork", { count })}</Text>
       </View>
       {onStop && (
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={t(m.botStop)}
+          accessibilityLabel={t("botStop")}
           disabled={stopping}
           onPress={onStop}
           style={({ pressed }) => [
@@ -105,7 +104,7 @@ export function ConversationLiveWork({
           ]}
         >
           <MobileIcon icon={StopIcon} size={14} color={theme.ink} />
-          <Text style={[styles.stopText, { color: theme.ink }]}>{t(m.botStop)}</Text>
+          <Text style={[styles.stopText, { color: theme.ink }]}>{t("botStop")}</Text>
         </Pressable>
       )}
     </View>

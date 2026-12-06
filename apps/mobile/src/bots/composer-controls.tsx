@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import {
   ArrowUp02Icon,
   Attachment01Icon,
@@ -41,17 +40,17 @@ export function ComposerControls({
   onSubmit: () => void;
   onOpenSettings?: () => void;
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const theme = useTheme();
   const willDispatch = canDispatch && dispatch;
-  const dispatchLabel = cloud ? m.botAllowCloudRun : m.botStartRun;
+  const dispatchLabel = cloud ? "botAllowCloudRun" : "botStartRun";
   return (
     <>
       <View style={styles.toolbar}>
         <View style={styles.controls}>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={t(m.attachmentChoose)}
+            accessibilityLabel={t("attachmentChoose")}
             accessibilityState={{ expanded: attachmentsOpen }}
             onPress={onToggleAttachments}
             style={({ pressed }) => [
@@ -103,7 +102,7 @@ export function ComposerControls({
           {willDispatch && (
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={t(m.botTurnRuntime)}
+              accessibilityLabel={t("botTurnRuntime")}
               accessibilityState={{ expanded: runtimeOpen }}
               onPress={onToggleRuntime}
               style={({ pressed }) => [
@@ -125,7 +124,7 @@ export function ComposerControls({
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={t(
-            willDispatch ? (cloud ? m.botSendAndAllowCloudRun : m.botSendAndRun) : m.botSend,
+            willDispatch ? (cloud ? "botSendAndAllowCloudRun" : "botSendAndRun") : "botSend",
           )}
           accessibilityState={{ disabled }}
           disabled={disabled}
@@ -147,17 +146,17 @@ export function ComposerControls({
       </View>
       {!canDispatch && (
         <View style={styles.hintRow}>
-          <Body tone="muted">{t(cloud ? m.botCloudNeedsProject : m.botLocalNeedsProject)}</Body>
+          <Body tone="muted">{t(cloud ? "botCloudNeedsProject" : "botLocalNeedsProject")}</Body>
           {!cloud && onOpenSettings && (
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={t(m.botSettingsTitle)}
+              accessibilityLabel={t("botSettingsTitle")}
               hitSlop={10}
               onPress={onOpenSettings}
               style={({ pressed }) => [styles.hintLinkButton, { opacity: pressed ? 0.65 : 1 }]}
             >
               <Text style={[styles.hintLink, { color: theme.accent }]}>
-                {t(m.botSettingsTitle)}
+                {t("botSettingsTitle")}
               </Text>
             </Pressable>
           )}

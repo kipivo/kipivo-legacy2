@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useLocale, useTranslations } from "@kipivo/i18n";
 import type { RpcOutput } from "@kipivo/protocol";
 
 export type WorkspaceRoutine = RpcOutput["routines"]["listWorkspace"]["routines"][number];
@@ -29,14 +28,14 @@ function RoutineTimestamp({ value, timeZone }: { value: string; timeZone: string
 }
 
 export function RoutineScheduleSummary({ routine }: { routine: WorkspaceRoutine }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   if (!routine.nextRunAt && !routine.lastRunAt && !routine.endsAt) return null;
 
   return (
     <dl className="grid gap-3 rounded-control border border-border bg-muted/30 px-4 py-3 text-xs sm:grid-cols-3">
       {routine.nextRunAt && (
         <div>
-          <dt className="text-muted-foreground">{t(m.routineNextRun)}</dt>
+          <dt className="text-muted-foreground">{t("routineNextRun")}</dt>
           <dd className="mt-0.5 font-medium text-foreground">
             <RoutineTimestamp value={routine.nextRunAt} timeZone={routine.timezone} />
           </dd>
@@ -44,7 +43,7 @@ export function RoutineScheduleSummary({ routine }: { routine: WorkspaceRoutine 
       )}
       {routine.lastRunAt && (
         <div>
-          <dt className="text-muted-foreground">{t(m.routineLastRun)}</dt>
+          <dt className="text-muted-foreground">{t("routineLastRun")}</dt>
           <dd className="mt-0.5 font-medium text-foreground">
             <RoutineTimestamp value={routine.lastRunAt} timeZone={routine.timezone} />
           </dd>
@@ -52,7 +51,7 @@ export function RoutineScheduleSummary({ routine }: { routine: WorkspaceRoutine 
       )}
       {routine.endsAt && (
         <div>
-          <dt className="text-muted-foreground">{t(m.routineEnds)}</dt>
+          <dt className="text-muted-foreground">{t("routineEnds")}</dt>
           <dd className="mt-0.5 font-medium text-foreground">
             <RoutineTimestamp value={routine.endsAt} timeZone={routine.timezone} />
           </dd>
@@ -69,14 +68,14 @@ export function RoutineRecentReports({
   routine: WorkspaceRoutine;
   reports: readonly WorkspaceRoutineReport[];
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const botReports = reports.filter((report) => report.botId === routine.botId);
   if (botReports.length === 0) return null;
 
   return (
     <section className="grid gap-2.5 border-t border-border pt-5">
       <h3 className="text-xs font-medium tracking-wide text-muted-foreground uppercase">
-        {t(m.routinesBotRecentReports, { name: routine.botName })}
+        {t("routinesBotRecentReports", { name: routine.botName })}
       </h3>
       <ul role="list" className="grid gap-2">
         {botReports.slice(0, 5).map((report) => (

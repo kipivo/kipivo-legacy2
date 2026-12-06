@@ -39,14 +39,8 @@
       "dependsOn": ["^transit", "^compile", "compile"]
     },
     "compile": {
-      "inputs": [
-        "messages/**",
-        "project.inlang/**",
-        "!project.inlang/cache/**",
-        "content/**",
-        "source.config.ts"
-      ],
-      "outputs": ["generated/**", ".source/**"]
+      "inputs": ["content/**", "source.config.ts"],
+      "outputs": [".source/**"]
     }
   }
 }

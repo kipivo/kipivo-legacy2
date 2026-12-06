@@ -1,21 +1,20 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations, type AppStaticMessageKey } from "@kipivo/i18n";
 import type { DeliveryMode, RunStatus as Status } from "@kipivo/protocol";
 import { Badge } from "./ui";
 
 export const statusLabels = {
-  queued: m.statusQueued,
-  dispatching: m.statusDispatching,
-  running: m.statusRunning,
-  cancelling: m.statusCancelling,
-  awaiting_review: m.statusAwaitingReview,
-  merging: m.statusMerging,
-  merged: m.statusMerged,
-  completed: m.statusCompleted,
-  rejected: m.statusRejected,
-  failed: m.statusFailed,
-  cancelled: m.statusCancelled,
-} satisfies Record<Status, typeof m.statusQueued>;
+  queued: "statusQueued",
+  dispatching: "statusDispatching",
+  running: "statusRunning",
+  cancelling: "statusCancelling",
+  awaiting_review: "statusAwaitingReview",
+  merging: "statusMerging",
+  merged: "statusMerged",
+  completed: "statusCompleted",
+  rejected: "statusRejected",
+  failed: "statusFailed",
+  cancelled: "statusCancelled",
+} satisfies Record<Status, AppStaticMessageKey>;
 
 export function RunStatus({
   status,
@@ -24,7 +23,7 @@ export function RunStatus({
   status: Status;
   deliveryMode?: DeliveryMode;
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const tone =
     status === "failed"
       ? "danger"
@@ -38,8 +37,8 @@ export function RunStatus({
   const label =
     status === "completed"
       ? deliveryMode === "keep_branch"
-        ? m.reviewBranchKept
-        : m.reviewNoChangesCompleted
+        ? "reviewBranchKept"
+        : "reviewNoChangesCompleted"
       : statusLabels[status];
   return <Badge label={t(label)} tone={tone} />;
 }

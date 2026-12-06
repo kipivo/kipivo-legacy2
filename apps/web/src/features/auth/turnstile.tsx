@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { useEffect, useRef, useState } from "react";
 
 type Turnstile = {
@@ -42,7 +41,7 @@ export function TurnstileWidget({
   onToken: (token: string) => void;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const { t } = useLocale();
+  const t = useTranslations("public");
   const [failed, setFailed] = useState(false);
   useEffect(() => {
     let active = true;
@@ -75,7 +74,7 @@ export function TurnstileWidget({
       <div ref={ref} />
       {failed && (
         <p className="text-sm text-destructive" role="alert">
-          {t(m.authCaptchaFailed)}
+          {t("authCaptchaFailed")}
         </p>
       )}
     </>

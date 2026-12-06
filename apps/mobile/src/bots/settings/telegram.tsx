@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useIsFocused } from "expo-router";
 import { useEffect, useState } from "react";
@@ -19,7 +18,7 @@ import {
 import { linkCommand, linkStatus, type PendingTelegramLink } from "./telegram-link";
 
 export function TelegramSettings({ client, workspaceId, botId }: BotSettingsProps) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const confirmRemove = useConfirmRemove();
   const isFocused = useIsFocused();
   const [pending, setPending] = useState<PendingTelegramLink>();
@@ -76,16 +75,16 @@ export function TelegramSettings({ client, workspaceId, botId }: BotSettingsProp
   return (
     <>
       <Section>
-        <Body tone="muted">{t(m.botSettingsTelegramHint)}</Body>
+        <Body tone="muted">{t("botSettingsTelegramHint")}</Body>
         {status === "waiting" && pending ? (
           <SettingsItem>
-            <Body>{t(m.telegramLinkHint)}</Body>
+            <Body>{t("telegramLinkHint")}</Body>
             <SelectableSetting monospace>{linkCommand(pending.code)}</SelectableSetting>
-            <Body tone="muted">{t(m.telegramCopyHint)}</Body>
-            <SettingsDate label={t(m.telegramExpires)} iso={pending.expiresAt} />
-            <Body tone="muted">{t(m.telegramWaiting)}</Body>
+            <Body tone="muted">{t("telegramCopyHint")}</Body>
+            <SettingsDate label={t("telegramExpires")} iso={pending.expiresAt} />
+            <Body tone="muted">{t("telegramWaiting")}</Body>
             <Action
-              label={t(m.botSettingsRefresh)}
+              label={t("botSettingsRefresh")}
               kind="secondary"
               disabled={query.isFetching}
               onPress={() => void query.refetch()}
@@ -94,11 +93,11 @@ export function TelegramSettings({ client, workspaceId, botId }: BotSettingsProp
         ) : (
           <>
             <View accessibilityLiveRegion="polite">
-              {status === "expired" && <Body>{t(m.telegramExpired)}</Body>}
-              {(linked || status === "linked") && <Body>{t(m.telegramLinked)}</Body>}
+              {status === "expired" && <Body>{t("telegramExpired")}</Body>}
+              {(linked || status === "linked") && <Body>{t("telegramLinked")}</Body>}
             </View>
             <Action
-              label={t(bind.isPending ? m.telegramGeneratingCode : m.telegramGenerateCode)}
+              label={t(bind.isPending ? "telegramGeneratingCode" : "telegramGenerateCode")}
               disabled={bind.isPending || unbind.isPending || !query.data || query.isError}
               onPress={startLink}
             />
@@ -106,24 +105,24 @@ export function TelegramSettings({ client, workspaceId, botId }: BotSettingsProp
         )}
         <SettingsError error={bind.error} />
       </Section>
-      <SettingsList query={query} empty={t(m.telegramEmpty)}>
+      <SettingsList query={query} empty={t("telegramEmpty")}>
         {(bindings) =>
           bindings.map((binding) => (
             <SettingsItem key={binding.id}>
-              <Heading>{binding.label || t(m.telegramChat)}</Heading>
+              <Heading>{binding.label || t("telegramChat")}</Heading>
               <Body tone="muted">{binding.chatId}</Body>
               <SettingsError error={unbind.variables === binding.id ? unbind.error : null} />
               <SettingsActions>
                 <Action
                   label={t(
                     unbind.isPending && unbind.variables === binding.id
-                      ? m.botSettingsRemoving
-                      : m.telegramUnlink,
+                      ? "botSettingsRemoving"
+                      : "telegramUnlink",
                   )}
                   kind="secondary"
                   disabled={unbind.isPending || bind.isPending}
                   onPress={() =>
-                    confirmRemove(t(m.telegramUnlink), t(m.telegramUnlinkHint), () =>
+                    confirmRemove(t("telegramUnlink"), t("telegramUnlinkHint"), () =>
                       unbind.mutate(binding.id),
                     )
                   }

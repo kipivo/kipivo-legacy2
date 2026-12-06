@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations, type AppStaticMessageKey } from "@kipivo/i18n";
 import { useProjects } from "@kipivo/client/react";
 import { useQuery } from "@tanstack/react-query";
 import { Stack, useRouter } from "expo-router";
@@ -35,22 +34,22 @@ const sections = [
 ] as const;
 type SettingsSection = (typeof sections)[number];
 const sectionCopy = {
-  general: { label: m.botEdit, hint: m.botDefaultProject, icon: PencilEdit02Icon },
+  general: { label: "botEdit", hint: "botDefaultProject", icon: PencilEdit02Icon },
   runtime: {
-    label: m.botSettingsRuntime,
-    hint: m.botSettingsRuntimeHint,
+    label: "botSettingsRuntime",
+    hint: "botSettingsRuntimeHint",
     icon: SlidersHorizontalIcon,
   },
-  routines: { label: m.botSettingsRoutines, hint: m.botSettingsRoutinesHint, icon: Clock01Icon },
-  computer: { label: m.botSettingsComputer, hint: m.botSettingsComputerHint, icon: LaptopIcon },
-  memory: { label: m.botSettingsMemory, hint: m.botSettingsMemoryHint, icon: AiBrain01Icon },
-  skills: { label: m.botSettingsSkills, hint: m.botSettingsSkillsHint, icon: PuzzleIcon },
-  telegram: { label: m.botSettingsTelegram, hint: m.botSettingsTelegramHint, icon: SentIcon },
+  routines: { label: "botSettingsRoutines", hint: "botSettingsRoutinesHint", icon: Clock01Icon },
+  computer: { label: "botSettingsComputer", hint: "botSettingsComputerHint", icon: LaptopIcon },
+  memory: { label: "botSettingsMemory", hint: "botSettingsMemoryHint", icon: AiBrain01Icon },
+  skills: { label: "botSettingsSkills", hint: "botSettingsSkillsHint", icon: PuzzleIcon },
+  telegram: { label: "botSettingsTelegram", hint: "botSettingsTelegramHint", icon: SentIcon },
 } satisfies Record<
   SettingsSection,
   {
-    label: typeof m.botSettingsRuntime;
-    hint: typeof m.botSettingsRuntimeHint;
+    label: AppStaticMessageKey;
+    hint: AppStaticMessageKey;
     icon: MobileIconData;
   }
 >;
@@ -64,7 +63,7 @@ export function BotSettings({ botId, section }: { botId: string; section?: Setti
   const bot = useQuery(client.queries.bot(workspaceId, botId));
   const projects = useProjects(client, workspaceId);
   const router = useRouter();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const props = { botId, workspaceId, client };
   const projectName = projects.data?.find(({ id }) => id === bot.data?.defaultProjectId)?.name;
 
@@ -72,7 +71,7 @@ export function BotSettings({ botId, section }: { botId: string; section?: Setti
     <Screen adjustForKeyboard>
       <Stack.Screen
         options={{
-          title: t(section ? sectionCopy[section].label : m.botSettingsTitle),
+          title: t(section ? sectionCopy[section].label : "botSettingsTitle"),
         }}
       />
       {bot.isPending ? (
@@ -106,16 +105,16 @@ export function BotSettings({ botId, section }: { botId: string; section?: Setti
               icon={BotIcon}
               title={bot.data.name}
               detail={[
-                projectName ?? t(m.botNoDefaultProject),
+                projectName ?? t("botNoDefaultProject"),
                 bot.data.runtimeMode === "cloud_pi"
-                  ? t(m.botRuntimeCloud)
+                  ? t("botRuntimeCloud")
                   : bot.data.defaultModel || bot.data.defaultExecutor,
               ].join(" · ")}
               detailLines={2}
               last
             />
           </GroupedCard>
-          <GroupedCard title={t(m.botSettingsTitle)}>
+          <GroupedCard title={t("botSettingsTitle")}>
             {sections.map((item, index) => (
               <GroupedRow
                 key={item}
@@ -123,7 +122,7 @@ export function BotSettings({ botId, section }: { botId: string; section?: Setti
                 title={t(sectionCopy[item].label)}
                 detail={
                   item === "general"
-                    ? [t(m.botName), t(m.botInstructions), t(m.botDefaultProject)].join(" · ")
+                    ? [t("botName"), t("botInstructions"), t("botDefaultProject")].join(" · ")
                     : t(sectionCopy[item].hint)
                 }
                 detailLines={2}

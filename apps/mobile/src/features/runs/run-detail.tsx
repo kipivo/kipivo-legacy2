@@ -1,7 +1,6 @@
 import { useArtifacts, useEvents, useRun } from "@kipivo/client/react";
-import { runTimelineCopy, useLocale, type RunTimelineEntry } from "@kipivo/i18n";
+import { runTimelineCopy, type RunTimelineEntry, useTranslations, useI18n } from "@kipivo/i18n";
 import { errorMessage } from "@kipivo/i18n/errors";
-import * as m from "@kipivo/i18n/messages";
 import { CommandLineIcon, GitBranchIcon, GitCommitIcon } from "@kipivo/icons";
 import type { RpcOutput, UnifiedDiffFile } from "@kipivo/protocol";
 import { FlashList, useRecyclingState, type ListRenderItem } from "@shopify/flash-list";
@@ -94,7 +93,7 @@ function RunContent({
   const [editing, setEditing] = useState<CommentSelection>();
   const nextKey = useRef(0);
   const canReview = run.status === "awaiting_review" && !!run.headSha;
-  const { locale, t } = useLocale();
+  const { locale, t } = useI18n("app");
   const entries = useMemo(() => runTimelineCopy(events.data ?? [], locale), [events.data, locale]);
   const online = useConnectionAvailable();
   const diff = useCachedEvidence(
@@ -155,7 +154,7 @@ function RunContent({
               {run.branch && (
                 <GroupedRow
                   icon={GitBranchIcon}
-                  title={t(m.botBranch)}
+                  title={t("botBranch")}
                   value={run.branch}
                   last={!commit}
                 />
@@ -163,7 +162,7 @@ function RunContent({
               {commit && (
                 <GroupedRow
                   icon={GitCommitIcon}
-                  title={t(m.botCommit)}
+                  title={t("botCommit")}
                   value={commit.slice(0, 8)}
                   last
                 />
@@ -186,11 +185,11 @@ function RunContent({
               .map((approval) => (
                 <BotApprovalCard key={approval.id} approvalId={approval.id} hideRunLink />
               ))}
-            {!online && <Body tone="muted">{t(m.offlineCachedEvidence)}</Body>}
+            {!online && <Body tone="muted">{t("offlineCachedEvidence")}</Body>}
             {online && run.status === "running" && <RunInput run={run} />}
             <SegmentedControl
-              label={t(m.reviewTitle)}
-              values={[t(m.reviewTitle), `${t(m.timelineTitle)} (${entries.length})`]}
+              label={t("reviewTitle")}
+              values={[t("reviewTitle"), `${t("timelineTitle")} (${entries.length})`]}
               selectedIndex={showTimeline ? 1 : 0}
               onSelect={(index) => setTab(index === 1 ? "timeline" : "review")}
             />
@@ -202,7 +201,7 @@ function RunContent({
           ) : events.isError ? (
             <LoadError retry={events.refetch} />
           ) : (
-            <Body tone="muted">{t(m.timelineWaiting)}</Body>
+            <Body tone="muted">{t("timelineWaiting")}</Body>
           )
         }
         ListFooterComponent={
@@ -292,13 +291,13 @@ function TimelineGap() {
 }
 
 const checkLabels = {
-  passed: m.checkPassed,
-  failed: m.checkFailed,
-  timeout: m.checkTimeout,
-};
+  passed: "checkPassed",
+  failed: "checkFailed",
+  timeout: "checkTimeout",
+} as const;
 
 function TimelineRow({ event }: { event: RunTimelineEntry }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const [expanded, setExpanded] = useRecyclingState(false, [event.seq]);
   const { label, detail, output, status, check } = event;
   const text = [detail, output].filter(Boolean).join("\n");

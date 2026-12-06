@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { parseUnifiedDiff, type UnifiedDiffFile } from "@kipivo/protocol";
 import { Component, memo, useCallback, useMemo, useState, type ReactNode } from "react";
 import { Modal, ScrollView, Text, View } from "react-native";
@@ -19,7 +18,7 @@ export function Diff({
   truncated?: boolean;
   onComment?: (file: UnifiedDiffFile) => void;
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const theme = useTheme();
   const files = useMemo(() => parseUnifiedDiff(content), [content]);
   const [selected, setSelected] = useState<number>();
@@ -27,14 +26,14 @@ export function Diff({
   const close = useCallback(() => setReading(false), []);
   const [page, setPage] = useState(0);
   const file = selected === undefined ? undefined : files[selected];
-  if (!files.length) return <Body tone="muted">{t(m.reviewNoChanges)}</Body>;
+  if (!files.length) return <Body tone="muted">{t("reviewNoChanges")}</Body>;
   return (
-    <Section title={t(m.mobileChangedFiles)}>
+    <Section title={t("mobileChangedFiles")}>
       {files.map((entry, index) => (
         <Row
           key={index}
-          title={entry.newPath ?? entry.oldPath ?? t(m.reviewDiff)}
-          detail={`+${entry.additions} / −${entry.deletions} · ${entry.hunks.length} ${t(m.mobileHunks)}`}
+          title={entry.newPath ?? entry.oldPath ?? t("reviewDiff")}
+          detail={`+${entry.additions} / −${entry.deletions} · ${entry.hunks.length} ${t("mobileHunks")}`}
           expanded={selected === index}
           onPress={() => {
             setSelected(selected === index ? undefined : index);
@@ -44,11 +43,11 @@ export function Diff({
       ))}
       {file && (
         <View style={{ gap: 8 }}>
-          <Action kind="secondary" label={t(m.mobileFullDiff)} onPress={() => setReading(true)} />
+          <Action kind="secondary" label={t("mobileFullDiff")} onPress={() => setReading(true)} />
           {reading && <FileReader file={file} truncated={truncated} onClose={close} />}
           <ScrollView
             horizontal
-            accessibilityLabel={t(m.reviewDiff)}
+            accessibilityLabel={t("reviewDiff")}
             style={{ backgroundColor: theme.panel, borderRadius: 8 }}
           >
             <View style={{ padding: 10 }}>
@@ -79,19 +78,19 @@ export function Diff({
           {onComment && (file.oldPath || file.newPath) && (
             <Action
               kind="secondary"
-              label={t(m.reviewAddComment)}
+              label={t("reviewAddComment")}
               onPress={() => onComment(file)}
             />
           )}
           {page > 0 && (
             <Action
               kind="secondary"
-              label={t(m.mobilePrevious)}
+              label={t("mobilePrevious")}
               onPress={() => setPage(page - 1)}
             />
           )}
           {(page + 1) * pageSize < file.lines.length && (
-            <Action kind="secondary" label={t(m.mobileNext)} onPress={() => setPage(page + 1)} />
+            <Action kind="secondary" label={t("mobileNext")} onPress={() => setPage(page + 1)} />
           )}
         </View>
       )}
@@ -108,29 +107,29 @@ const FileReader = memo(function FileReader({
   truncated?: boolean;
   onClose: () => void;
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const theme = useTheme();
   return (
     <Modal onRequestClose={onClose} presentationStyle="fullScreen">
       <SafeAreaView style={{ flex: 1, backgroundColor: theme.canvas }}>
-        <Row title={file.newPath ?? file.oldPath ?? t(m.reviewDiff)} />
-        {truncated && <Body>{t(m.reviewTruncatedBody)}</Body>}
-        <ReaderBoundary fallback={<Body tone="muted">{t(m.reviewPreviewUnavailable)}</Body>}>
+        <Row title={file.newPath ?? file.oldPath ?? t("reviewDiff")} />
+        {truncated && <Body>{t("reviewTruncatedBody")}</Body>}
+        <ReaderBoundary fallback={<Body tone="muted">{t("reviewPreviewUnavailable")}</Body>}>
           <DiffReader
             file={file}
             colors={theme}
             labels={{
-              previous: t(m.mobilePreviousHunk),
-              next: t(m.mobileNextHunk),
-              old: t(m.reviewOld),
-              after: t(m.reviewNew),
-              line: t(m.mobileDiffLine),
-              go: t(m.mobileJumpToLine),
-              omitted: t(m.mobileLineOmitted),
+              previous: t("mobilePreviousHunk"),
+              next: t("mobileNextHunk"),
+              old: t("reviewOld"),
+              after: t("reviewNew"),
+              line: t("mobileDiffLine"),
+              go: t("mobileJumpToLine"),
+              omitted: t("mobileLineOmitted"),
             }}
           />
         </ReaderBoundary>
-        <Action label={t(m.mobileClose)} onPress={onClose} />
+        <Action label={t("mobileClose")} onPress={onClose} />
       </SafeAreaView>
     </Modal>
   );

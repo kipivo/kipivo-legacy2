@@ -1,5 +1,5 @@
-import * as m from "@kipivo/i18n/messages";
 import type { Locale } from "@kipivo/i18n/runtime";
+import { getPublicTranslator } from "@kipivo/i18n";
 import { docsUrlFor, pathFor } from "./public-seo";
 
 export function PublicFooter({ locale, docsHref }: { locale: Locale; docsHref?: string }) {
@@ -16,12 +16,15 @@ export function PublicFooter({ locale, docsHref }: { locale: Locale; docsHref?: 
         </a>
         <span className="text-xs text-muted-foreground">Apache-2.0</span>
       </div>
-      <nav aria-label={m.publicNav({}, { locale })} className="flex flex-wrap gap-x-5 gap-y-2">
+      <nav
+        aria-label={getPublicTranslator(locale)("publicNav")}
+        className="flex flex-wrap gap-x-5 gap-y-2"
+      >
         <a
           className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
           href={docs}
         >
-          {m.publicDocsTitle({}, { locale })}
+          {getPublicTranslator(locale)("publicDocsTitle")}
         </a>
         <a
           className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
@@ -33,13 +36,13 @@ export function PublicFooter({ locale, docsHref }: { locale: Locale; docsHref?: 
           className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
           href={pathFor(locale, "privacy")}
         >
-          {m.publicPrivacyTitle({}, { locale })}
+          {getPublicTranslator(locale)("publicPrivacyTitle")}
         </a>
         <a
           className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
           href={pathFor(locale, "terms")}
         >
-          {m.publicTermsTitle({}, { locale })}
+          {getPublicTranslator(locale)("publicTermsTitle")}
         </a>
       </nav>
     </footer>

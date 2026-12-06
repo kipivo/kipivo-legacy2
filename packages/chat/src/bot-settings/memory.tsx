@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { keys } from "@kipivo/client/react";
 import { Button, Textarea } from "@kipivo/ui";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -20,13 +19,13 @@ import {
 const scopes = ["bot", "workspace"] as const;
 type Scope = (typeof scopes)[number];
 const scopeCopy = {
-  bot: { label: m.memoryScopeBot, hint: m.memoryScopeBotHint },
-  workspace: { label: m.memoryScopeWorkspace, hint: m.memoryScopeWorkspaceHint },
-};
+  bot: { label: "memoryScopeBot", hint: "memoryScopeBotHint" },
+  workspace: { label: "memoryScopeWorkspace", hint: "memoryScopeWorkspaceHint" },
+} as const;
 
 export function BotMemorySettings({ bot }: { bot: Bot }) {
   const { client } = useConsole();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const cache = useQueryClient();
   const memory = useQuery(client.queries.memories(bot.workspaceId, bot.id));
   const [editing, setEditing] = useState(false);
@@ -44,8 +43,8 @@ export function BotMemorySettings({ bot }: { bot: Bot }) {
 
   return (
     <SettingsSection
-      title={t(m.botSettingsMemory)}
-      description={t(m.memoryContextHint)}
+      title={t("botSettingsMemory")}
+      description={t("memoryContextHint")}
       actions={
         <Button
           ref={addButton}
@@ -54,7 +53,7 @@ export function BotMemorySettings({ bot }: { bot: Bot }) {
           aria-expanded={editing}
           onClick={() => setEditing((open) => !open)}
         >
-          {t(m.memoryAdd)}
+          {t("memoryAdd")}
         </Button>
       }
     >
@@ -90,7 +89,7 @@ export function BotMemorySettings({ bot }: { bot: Bot }) {
                 <p className="mt-1 text-sm text-muted-foreground">{t(scopeCopy[scope].hint)}</p>
               </div>
               {entries.length === 0 ? (
-                <p className="text-sm text-muted-foreground">{t(m.memoryEmpty)}</p>
+                <p className="text-sm text-muted-foreground">{t("memoryEmpty")}</p>
               ) : (
                 <ul role="list" className="divide-y divide-border">
                   {entries.map((entry) => (
@@ -101,9 +100,9 @@ export function BotMemorySettings({ bot }: { bot: Bot }) {
                           <SettingsTime value={entry.createdAt} />
                         </span>
                         <RemoveSetting
-                          label={t(m.memoryClear)}
+                          label={t("memoryClear")}
                           description={t(
-                            scope === "bot" ? m.memoryClearBotHint : m.memoryClearWorkspaceHint,
+                            scope === "bot" ? "memoryClearBotHint" : "memoryClearWorkspaceHint",
                           )}
                           item={entry.content}
                           remove={() => client.rpc.memories.remove({ memoryId: entry.id })}
@@ -131,7 +130,7 @@ function MemoryEditor({
   onSaved: () => void;
 }) {
   const { client } = useConsole();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const action = useAction();
   const editor = useRef<HTMLTextAreaElement>(null);
   const descriptions = useId();
@@ -154,18 +153,18 @@ function MemoryEditor({
 
   return (
     <form
-      aria-label={t(m.memoryAdd)}
+      aria-label={t("memoryAdd")}
       onSubmit={save}
       className="rounded-control border border-border bg-muted/35 p-3.5 sm:p-4"
     >
       <fieldset disabled={action.pending} className="grid min-w-0 gap-4">
-        <SettingsField label={t(m.memoryContent)}>
+        <SettingsField label={t("memoryContent")}>
           {(props) => (
             <Textarea {...props} ref={editor} name="content" required rows={3} maxLength={16_000} />
           )}
         </SettingsField>
         <fieldset className="grid gap-2">
-          <legend className="mb-2 text-sm font-medium">{t(m.memoryScope)}</legend>
+          <legend className="mb-2 text-sm font-medium">{t("memoryScope")}</legend>
           {scopes.map((value) => (
             <div key={value} className="grid grid-cols-[1rem_minmax(0,1fr)] items-start gap-x-2">
               <input
@@ -191,9 +190,9 @@ function MemoryEditor({
         </fieldset>
         <SettingsError error={action.error} />
         <div className="flex flex-wrap justify-end gap-2">
-          <Button onClick={onCancel}>{t(m.botSettingsCancel)}</Button>
+          <Button onClick={onCancel}>{t("botSettingsCancel")}</Button>
           <Button type="submit" variant="primary">
-            {t(action.pending ? m.botSettingsSaving : m.memoryAdd)}
+            {t(action.pending ? "botSettingsSaving" : "memoryAdd")}
           </Button>
         </div>
       </fieldset>

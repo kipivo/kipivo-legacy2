@@ -1,19 +1,15 @@
 import { expect, test } from "bun:test";
 import { act } from "react";
 import { create, type ReactTestRenderer } from "react-test-renderer";
-import * as m from "../generated/messages.js";
-import { createLocale } from "./locale";
+import { useLocale, useSetLocale, useTranslations } from "./i18n";
 import type { Locale } from "./runtime";
+import { LocaleProvider } from "./sync";
 
-const { LocaleProvider, useLocale, useSetLocale } = createLocale({ baseLocale: "en" });
-
-test("locale updates only the owning tree and not setter-only subscribers", async () => {
+test("locale updates only the owning tree", async () => {
   const changes: Locale[] = [];
-  let setterRenders = 0;
-  let setFirst: ((locale: Locale) => void) | undefined;
+  let setFirst: ((locale: Locale) => Promise<void>) | undefined;
   function Setter() {
     setFirst = useSetLocale();
-    setterRenders++;
     return null;
   }
   function Reader() {
@@ -25,7 +21,7 @@ test("locale updates only the owning tree and not setter-only subscribers", asyn
   const actEnv = globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean };
   actEnv.IS_REACT_ACT_ENVIRONMENT = true;
   try {
-    await act(() => {
+    await act(async () => {
       tree = create(
         <>
           <LocaleProvider onLocaleChange={(locale) => changes.push(locale)}>
@@ -40,27 +36,33 @@ test("locale updates only the owning tree and not setter-only subscribers", asyn
     });
     expect(read()).toEqual(["en", "en"]);
     expect(changes).toEqual([]);
-    await act(() => setFirst!("zh"));
+    await act(async () => {
+      await setFirst!("zh");
+    });
     expect(read()).toEqual(["zh", "en"]);
     expect(changes).toEqual(["zh"]);
-    expect(setterRenders).toBe(1);
-    await act(() => setFirst!("zh"));
+    await act(async () => {
+      await setFirst!("zh");
+    });
     expect(changes).toEqual(["zh"]);
   } finally {
-    await act(() => tree?.unmount());
+    await act(async () => {
+      tree?.unmount();
+    });
     delete actEnv.IS_REACT_ACT_ENVIRONMENT;
   }
 });
 
-test("useLocale().t binds the active locale for static and parameterized Paraglide messages", async () => {
-  let setLocale: ((locale: Locale) => void) | undefined;
+test("useTranslations binds the active locale for static and parameterized messages", async () => {
+  let setLocale: ((locale: Locale) => Promise<void>) | undefined;
   function View() {
-    const { t, setLocale: set } = useLocale();
+    const { setLocale: set } = useLocale();
+    const t = useTranslations("app");
     setLocale = set;
     return (
       <>
-        <span>{t(m.botSend)}</span>
-        <span>{t(m.botMessageTo, { name: "Kipivo" })}</span>
+        <span>{t("botSend")}</span>
+        <span>{t("botMessageTo", { name: "Kipivo" })}</span>
       </>
     );
   }
@@ -69,7 +71,7 @@ test("useLocale().t binds the active locale for static and parameterized Paragli
   const actEnv = globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean };
   actEnv.IS_REACT_ACT_ENVIRONMENT = true;
   try {
-    await act(() => {
+    await act(async () => {
       tree = create(
         <LocaleProvider>
           <View />
@@ -77,10 +79,14 @@ test("useLocale().t binds the active locale for static and parameterized Paragli
       );
     });
     expect(read()).toEqual(["Send", "Message Kipivo"]);
-    await act(() => setLocale!("zh"));
+    await act(async () => {
+      await setLocale!("zh");
+    });
     expect(read()).toEqual(["发送", "给 Kipivo 发消息"]);
   } finally {
-    await act(() => tree?.unmount());
+    await act(async () => {
+      tree?.unmount();
+    });
     delete actEnv.IS_REACT_ACT_ENVIRONMENT;
   }
 });

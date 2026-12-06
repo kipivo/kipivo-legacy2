@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import type { KipivoClient } from "@kipivo/client/react";
 import { maxPreviewAssetBytes, previewAssetMime, visualPreviewManifest } from "@kipivo/protocol";
 import { Select } from "@kipivo/ui";
@@ -8,17 +7,17 @@ import { useEffect, useState } from "react";
 type FileClient = KipivoClient["files"];
 
 export function VisualPreview({ content, files }: { content: string; files: FileClient }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const [index, setIndex] = useState(0);
   const report = readManifest(content);
   const selected = report?.items[index] ?? report?.items[0];
   if (!report || !selected) return null;
   return (
     <section className="grid min-w-0 gap-3 rounded-control border border-border p-3">
-      <h3 className="text-sm font-semibold">{t(m.reviewVisualPreview)}</h3>
+      <h3 className="text-sm font-semibold">{t("reviewVisualPreview")}</h3>
       {report.items.length > 1 ? (
         <Select
-          aria-label={t(m.reviewVisualPreview)}
+          aria-label={t("reviewVisualPreview")}
           size="sm"
           value={String(report.items[index] ? index : 0)}
           items={report.items.map((item, position) => ({
@@ -34,13 +33,13 @@ export function VisualPreview({ content, files }: { content: string; files: File
         <PreviewImage
           key={`before-${selected.beforeFileId}`}
           fileId={selected.beforeFileId}
-          label={t(m.reviewPreviewBefore)}
+          label={t("reviewPreviewBefore")}
           files={files}
         />
         <PreviewImage
           key={`after-${selected.afterFileId}`}
           fileId={selected.afterFileId}
-          label={t(m.reviewPreviewAfter)}
+          label={t("reviewPreviewAfter")}
           files={files}
         />
       </div>
@@ -57,7 +56,7 @@ function PreviewImage({
   label: string;
   files: FileClient;
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const [result, setResult] = useState<{ fileId: string; url?: string }>();
   const current = result?.fileId === fileId ? result : undefined;
   useEffect(() => {
@@ -96,7 +95,7 @@ function PreviewImage({
           <img src={current.url} alt={label} className="max-h-80 w-full object-contain" />
         ) : (
           <p className="p-2 text-center text-xs text-muted-foreground">
-            {t(!fileId || current ? m.reviewPreviewUnavailable : m.mobileLoading)}
+            {t(!fileId || current ? "reviewPreviewUnavailable" : "mobileLoading")}
           </p>
         )}
       </div>

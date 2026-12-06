@@ -1,7 +1,6 @@
-import * as m from "@kipivo/i18n/messages";
 import { keys, type KipivoClient } from "@kipivo/client/react";
 import { actionErrorMessage } from "@kipivo/i18n/errors";
-import { useLocale } from "@kipivo/i18n";
+import { useLocale, useTranslations } from "@kipivo/i18n";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { Alert, StyleSheet, Text, View } from "react-native";
@@ -31,10 +30,10 @@ export function SettingsError({ error }: { error: unknown }) {
 }
 
 export function useConfirmRemove() {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   return (label: string, hint: string, remove: () => void) =>
     Alert.alert(label, hint, [
-      { text: t(m.botSettingsCancel), style: "cancel" },
+      { text: t("botSettingsCancel"), style: "cancel" },
       { text: label, style: "destructive", onPress: remove },
     ]);
 }

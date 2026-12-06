@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import { promptLinkMalformed } from "@kipivo/i18n/messages";
+import { useI18n } from "@kipivo/i18n";
 import { Notice } from "@kipivo/ui";
 import { promptLinkTarget } from "@kipivo/protocol";
 import { createFileRoute, redirect } from "@tanstack/react-router";
@@ -22,10 +21,10 @@ export const Route = createFileRoute("/dispatch")({
 });
 
 function InvalidPromptLink() {
-  const { locale, t } = useLocale();
+  const { locale, t } = useI18n("public");
   return (
     <Landing locale={locale}>
-      <Notice>{t(promptLinkMalformed)}</Notice>
+      <Notice>{t("promptLinkMalformed")}</Notice>
     </Landing>
   );
 }

@@ -11,5 +11,3 @@ target/
 playwright-report/
 test-results/
 apps/desktop/src-tauri/gen/
-/packages/i18n/generated/
-/packages/i18n/project.inlang/cache/

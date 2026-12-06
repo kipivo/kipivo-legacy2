@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import {
   ClipboardIcon,
   Clock01Icon,
@@ -24,9 +23,9 @@ const templates = [
     icon: GitPullRequestIcon,
     tone: "bg-warning/12 text-warning",
     cron: "0 9 * * 1-5",
-    title: m.routineTplDailyDigestTitle,
-    description: m.routineTplDailyDigestDesc,
-    prompt: m.routineTplDailyDigestPrompt,
+    title: "routineTplDailyDigestTitle",
+    description: "routineTplDailyDigestDesc",
+    prompt: "routineTplDailyDigestPrompt",
     onlyNotifyOnChange: false,
   },
   {
@@ -34,9 +33,9 @@ const templates = [
     icon: Shield01Icon,
     tone: "bg-destructive/10 text-destructive",
     cron: "0 10 * * 1",
-    title: m.routineTplSecurityAuditTitle,
-    description: m.routineTplSecurityAuditDesc,
-    prompt: m.routineTplSecurityAuditPrompt,
+    title: "routineTplSecurityAuditTitle",
+    description: "routineTplSecurityAuditDesc",
+    prompt: "routineTplSecurityAuditPrompt",
     onlyNotifyOnChange: false,
   },
   {
@@ -44,9 +43,9 @@ const templates = [
     icon: TaskDone01Icon,
     tone: "bg-success/12 text-success",
     cron: "0 8 * * 1-5",
-    title: m.routineTplRegressionCheckTitle,
-    description: m.routineTplRegressionCheckDesc,
-    prompt: m.routineTplRegressionCheckPrompt,
+    title: "routineTplRegressionCheckTitle",
+    description: "routineTplRegressionCheckDesc",
+    prompt: "routineTplRegressionCheckPrompt",
     onlyNotifyOnChange: true,
   },
   {
@@ -54,9 +53,9 @@ const templates = [
     icon: ClipboardIcon,
     tone: "bg-info/12 text-info",
     cron: "0 17 * * 5",
-    title: m.routineTplWeeklySummaryTitle,
-    description: m.routineTplWeeklySummaryDesc,
-    prompt: m.routineTplWeeklySummaryPrompt,
+    title: "routineTplWeeklySummaryTitle",
+    description: "routineTplWeeklySummaryDesc",
+    prompt: "routineTplWeeklySummaryPrompt",
     onlyNotifyOnChange: false,
   },
   {
@@ -64,9 +63,9 @@ const templates = [
     icon: Pulse01Icon,
     tone: "bg-warning/12 text-warning",
     cron: "0 */6 * * *",
-    title: m.routineTplQualityPatrolTitle,
-    description: m.routineTplQualityPatrolDesc,
-    prompt: m.routineTplQualityPatrolPrompt,
+    title: "routineTplQualityPatrolTitle",
+    description: "routineTplQualityPatrolDesc",
+    prompt: "routineTplQualityPatrolPrompt",
     onlyNotifyOnChange: true,
   },
   {
@@ -74,9 +73,9 @@ const templates = [
     icon: File01Icon,
     tone: "bg-accent text-accent-foreground",
     cron: "0 11 * * 3",
-    title: m.routineTplDocsDriftTitle,
-    description: m.routineTplDocsDriftDesc,
-    prompt: m.routineTplDocsDriftPrompt,
+    title: "routineTplDocsDriftTitle",
+    description: "routineTplDocsDriftDesc",
+    prompt: "routineTplDocsDriftPrompt",
     onlyNotifyOnChange: true,
   },
 ] as const;
@@ -86,7 +85,7 @@ export function RoutineWelcome({
 }: {
   onSelectTemplate: (draft: RoutineDraft) => void;
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
 
   return (
     <div className="flex flex-1 flex-col items-center justify-center px-6 py-10 sm:px-10 sm:py-14">
@@ -96,10 +95,10 @@ export function RoutineWelcome({
             <Icon icon={Clock01Icon} size={22} strokeWidth={1.7} aria-hidden />
           </div>
           <h2 className="mt-4 text-lg font-semibold tracking-tight text-foreground">
-            {t(m.routinesWelcomeTitle)}
+            {t("routinesWelcomeTitle")}
           </h2>
           <p className="mt-1.5 max-w-md text-sm text-muted-foreground">
-            {t(m.routinesWelcomeBody)}
+            {t("routinesWelcomeBody")}
           </p>
         </div>
 

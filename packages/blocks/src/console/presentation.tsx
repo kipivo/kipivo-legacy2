@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import { publicNotFound } from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import type { ReactNode } from "react";
 import { Notice } from "../notice";
 
@@ -10,6 +9,6 @@ export function Title({ children }: { children: ReactNode }) {
 }
 
 export function ConsoleNotFound() {
-  const { t } = useLocale();
-  return <Notice>{t(publicNotFound)}</Notice>;
+  const t = useTranslations("app");
+  return <Notice>{t("publicNotFound")}</Notice>;
 }

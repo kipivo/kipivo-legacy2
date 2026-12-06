@@ -1,5 +1,4 @@
-import { builtInSnippets, useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { builtInSnippets, useTranslations, useI18n } from "@kipivo/i18n";
 import { keys } from "@kipivo/client/react";
 import type { RpcInput, RpcOutput } from "@kipivo/protocol";
 import { Button, Input, Textarea, Select } from "@kipivo/ui";
@@ -28,7 +27,7 @@ export function SnippetChoices({
 }) {
   const prefix = /^\/([a-z0-9-]*)$/i.exec(value.trim())?.[1]?.toLowerCase();
   const custom = useSnippets(workspaceId, prefix !== undefined);
-  const { locale, t } = useLocale();
+  const { locale, t } = useI18n("app");
   if (prefix === undefined) return null;
   const options = new Map<string, Entry>(
     builtInSnippets(locale).map((entry) => [entry.slug, entry]),
@@ -38,7 +37,7 @@ export function SnippetChoices({
   if (!matching.length) return null;
   return (
     <ul
-      aria-label={t(m.snippetsSelect)}
+      aria-label={t("snippetsSelect")}
       className="grid max-h-52 gap-1 overflow-auto rounded-control border border-border bg-card p-1"
     >
       {matching.map(({ slug, title, template }) => (
@@ -60,7 +59,7 @@ export function SnippetChoices({
 type Snippet = RpcOutput["snippets"]["list"][number];
 export function SnippetSettings({ workspaceId }: { workspaceId: string }) {
   const { client } = useConsole();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const cache = useQueryClient();
   const entries = useSnippets(workspaceId, true);
   const [edit, setEdit] = useState<Snippet>();
@@ -88,10 +87,10 @@ export function SnippetSettings({ workspaceId }: { workspaceId: string }) {
   });
   return (
     <section className="grid gap-3 rounded-panel border border-border bg-card p-4 sm:p-5">
-      <h2 className="font-semibold">{t(m.snippetsTitle)}</h2>
+      <h2 className="font-semibold">{t("snippetsTitle")}</h2>
       {(save.isError || remove.isError || entries.isError) && (
         <p role="alert" className="text-sm text-destructive">
-          {t(m.settingsFailed)}
+          {t("settingsFailed")}
         </p>
       )}
       <ul className="grid gap-1">
@@ -111,10 +110,10 @@ export function SnippetSettings({ workspaceId }: { workspaceId: string }) {
                 setCreating(false);
               }}
             >
-              {t(m.botSettingsEdit)}
+              {t("botSettingsEdit")}
             </Button>
             <Button size="sm" disabled={remove.isPending} onClick={() => remove.mutate(entry.id)}>
-              {t(m.fileLibraryDelete)}
+              {t("fileLibraryDelete")}
             </Button>
           </li>
         ))}
@@ -127,7 +126,7 @@ export function SnippetSettings({ workspaceId }: { workspaceId: string }) {
             setCreating(true);
           }}
         >
-          {t(m.snippetsAdd)}
+          {t("snippetsAdd")}
         </Button>
       )}
       {(creating || edit) && (
@@ -148,7 +147,7 @@ export function SnippetSettings({ workspaceId }: { workspaceId: string }) {
           }}
         >
           <label className="grid gap-1 text-sm">
-            {t(m.snippetsSlug)}
+            {t("snippetsSlug")}
             <Input
               name="slug"
               pattern="[a-z0-9][a-z0-9-]{0,39}"
@@ -157,25 +156,25 @@ export function SnippetSettings({ workspaceId }: { workspaceId: string }) {
             />
           </label>
           <label className="grid gap-1 text-sm">
-            {t(m.snippetsLabel)}
+            {t("snippetsLabel")}
             <Input name="title" maxLength={200} defaultValue={edit?.title} required />
           </label>
           <label className="grid gap-1 text-sm">
-            {t(m.snippetsTemplate)}
+            {t("snippetsTemplate")}
             <Textarea name="template" maxLength={32_000} defaultValue={edit?.template} required />
           </label>
           <Select
             name="scope"
-            aria-label={t(m.snippetsTitle)}
+            aria-label={t("snippetsTitle")}
             defaultValue={edit?.scope ?? "personal"}
             items={[
-              { value: "personal", label: t(m.snippetsPersonal) },
-              { value: "workspace", label: t(m.snippetsWorkspace) },
+              { value: "personal", label: t("snippetsPersonal") },
+              { value: "workspace", label: t("snippetsWorkspace") },
             ]}
           />
           <div className="flex gap-2">
             <Button type="submit" variant="primary" disabled={save.isPending}>
-              {t(m.botSettingsSave)}
+              {t("botSettingsSave")}
             </Button>
             <Button
               disabled={save.isPending}
@@ -184,7 +183,7 @@ export function SnippetSettings({ workspaceId }: { workspaceId: string }) {
                 setCreating(false);
               }}
             >
-              {t(m.botSettingsCancel)}
+              {t("botSettingsCancel")}
             </Button>
           </div>
         </form>

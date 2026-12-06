@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { Folder01Icon, Tick02Icon } from "@kipivo/icons";
 import { keys } from "@kipivo/client/react";
 import type { RpcInput, RpcOutput } from "@kipivo/protocol";
@@ -23,15 +22,15 @@ import {
 type Item = RpcOutput["files"]["list"]["items"][number];
 type Kind = RpcInput["files"]["list"]["kind"];
 const filters = [
-  [undefined, "all", m.fileLibraryAll],
-  ["attachment", "attachment", m.fileLibraryAttachment],
-  ["artifact_blob", "artifact_blob", m.fileLibraryArtifact],
-  ["preview_asset", "preview_asset", m.fileLibraryPreview],
+  [undefined, "all", "fileLibraryAll"],
+  ["attachment", "attachment", "fileLibraryAttachment"],
+  ["artifact_blob", "artifact_blob", "fileLibraryArtifact"],
+  ["preview_asset", "preview_asset", "fileLibraryPreview"],
 ] as const;
 
 export default function Files() {
   const { client, workspaceId } = useSession();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const cache = useQueryClient();
   const [selected, setSelected] = useState<string>();
   const [kind, setKind] = useState<Kind>();
@@ -48,10 +47,10 @@ export default function Files() {
   const detail = items.find(({ id }) => id === selected);
 
   function requestDelete(file: Item) {
-    Alert.alert(t(m.fileLibraryDelete), t(m.fileLibraryDeleteConfirm, { name: file.filename }), [
-      { text: t(m.fileLibraryCancel), style: "cancel" },
+    Alert.alert(t("fileLibraryDelete"), t("fileLibraryDeleteConfirm", { name: file.filename }), [
+      { text: t("fileLibraryCancel"), style: "cancel" },
       {
-        text: t(m.fileLibraryDelete),
+        text: t("fileLibraryDelete"),
         style: "destructive",
         onPress: () => void remove(file.id),
       },
@@ -92,7 +91,7 @@ export default function Files() {
       ) : query.isError ? (
         <LoadError retry={query.refetch} />
       ) : items.length > 0 ? (
-        <GroupedCard title={t(m.fileLibraryTitle)}>
+        <GroupedCard title={t("fileLibraryTitle")}>
           {items.map((file) => (
             <GroupedRow
               key={file.id}
@@ -107,26 +106,26 @@ export default function Files() {
           ))}
         </GroupedCard>
       ) : (
-        <EmptyState title={t(m.fileLibraryEmpty)} />
+        <EmptyState title={t("fileLibraryEmpty")} />
       )}
       {detail && (
-        <Section title={t(m.fileLibraryDetails)}>
+        <Section title={t("fileLibraryDetails")}>
           <Attachment key={detail.id} id={detail.id} entry={detail} />
           <Body tone="muted">
-            {t(m.fileLibraryDigest)} {detail.sha256}
+            {t("fileLibraryDigest")} {detail.sha256}
           </Body>
           <Action
-            label={t(m.fileLibraryDelete)}
+            label={t("fileLibraryDelete")}
             kind="secondary"
             disabled={busy}
             onPress={() => requestDelete(detail)}
           />
-          {failed && <Body tone="danger">{t(m.fileLibraryDeleteFailed)}</Body>}
+          {failed && <Body tone="danger">{t("fileLibraryDeleteFailed")}</Body>}
         </Section>
       )}
       {query.hasNextPage && (
         <Action
-          label={t(m.fileLibraryMore)}
+          label={t("fileLibraryMore")}
           kind="secondary"
           disabled={query.isFetchingNextPage}
           onPress={() => void query.fetchNextPage()}

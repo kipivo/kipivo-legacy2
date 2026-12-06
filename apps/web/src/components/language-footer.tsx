@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import { language } from "@kipivo/i18n/messages";
+import { useI18n } from "@kipivo/i18n";
 import { isLocale } from "@kipivo/i18n/runtime";
 import { LanguageFooter } from "@kipivo/ui";
 import { useSyncExternalStore } from "react";
@@ -13,11 +12,11 @@ const clientReady = () => true;
 const serverReady = () => false;
 
 export function WebLanguageFooter() {
-  const { locale, setLocale, t } = useLocale();
+  const { locale, setLocale, t } = useI18n("public");
   const ready = useSyncExternalStore(subscribe, clientReady, serverReady);
   return (
     <LanguageFooter
-      label={t(language)}
+      label={t("language")}
       value={locale}
       options={options}
       disabled={!ready}

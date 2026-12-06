@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations, type PublicStaticMessageKey } from "@kipivo/i18n";
 import { Button, Input, Notice } from "@kipivo/ui";
 import { Alert02Icon, CheckmarkCircle02Icon, Icon, Shield01Icon } from "@kipivo/ui/icons";
 import { useEffect, useId, useRef, useState, type ComponentProps, type ReactNode } from "react";
@@ -7,16 +6,16 @@ import { authRequest, AuthRequestError } from "./auth";
 import { TurnstileWidget } from "./turnstile";
 
 export function AuthUnavailable() {
-  const { t } = useLocale();
+  const t = useTranslations("public");
   return (
-    <Notice retry={() => window.location.reload()} retryLabel={t(m.commonTryAgain)}>
-      {t(m.publicUnreachable)}
+    <Notice retry={() => window.location.reload()} retryLabel={t("commonTryAgain")}>
+      {t("publicUnreachable")}
     </Notice>
   );
 }
 
 export function AuthLoadingSkeleton() {
-  const { t } = useLocale();
+  const t = useTranslations("public");
   return (
     <div className="grid gap-4">
       <div className="grid gap-1.5">
@@ -29,17 +28,17 @@ export function AuthLoadingSkeleton() {
       </div>
       <div className="h-10 w-full rounded-control bg-muted motion-safe:animate-pulse" />
       <p className="text-center text-xs text-muted-foreground" role="status">
-        {t(m.publicCheckingSession)}
+        {t("publicCheckingSession")}
       </p>
     </div>
   );
 }
 
 export function AuthEmailField() {
-  const { t } = useLocale();
+  const t = useTranslations("public");
   return (
     <label className="grid gap-1.5 text-sm font-medium text-foreground">
-      <span>{t(m.publicEmail)}</span>
+      <span>{t("publicEmail")}</span>
       <Input
         name="email"
         type="email"
@@ -102,10 +101,10 @@ export function PasswordField({
   className = "",
   ...input
 }: PasswordInput & { label: string; labelAction?: ReactNode }) {
-  const { t } = useLocale();
+  const t = useTranslations("public");
   const id = useId();
   const [visible, setVisible] = useState(false);
-  const toggleLabel = t(visible ? m.authHidePassword : m.publicShowPassword);
+  const toggleLabel = t(visible ? "authHidePassword" : "publicShowPassword");
 
   return (
     <div className="grid gap-1.5">
@@ -139,7 +138,7 @@ export function PasswordField({
 }
 
 export function NewPasswordFields({ label }: { label: string }) {
-  const { t } = useLocale();
+  const t = useTranslations("public");
   const hintId = useId();
   const matchId = useId();
   const confirmation = useRef<HTMLInputElement>(null);
@@ -148,7 +147,7 @@ export function NewPasswordFields({ label }: { label: string }) {
   const lengthMet = password.length >= 12;
   const progress = Math.min(100, Math.round((password.length / 12) * 100));
   const mismatch = confirm.length > 0 && confirm !== password;
-  const mismatchMessage = mismatch ? t(m.authPasswordMismatch) : "";
+  const mismatchMessage = mismatch ? t("authPasswordMismatch") : "";
   useEffect(() => {
     confirmation.current?.setCustomValidity(mismatchMessage);
   }, [mismatchMessage]);
@@ -184,14 +183,14 @@ export function NewPasswordFields({ label }: { label: string }) {
             }`}
           >
             {lengthMet && <Icon icon={CheckmarkCircle02Icon} size={14} aria-hidden />}
-            <span>{t(lengthMet ? m.authPasswordLengthMet : m.publicPasswordLength)}</span>
+            <span>{t(lengthMet ? "authPasswordLengthMet" : "publicPasswordLength")}</span>
           </p>
         </div>
       </div>
       <div className="grid gap-1.5">
         <PasswordField
           ref={confirmation}
-          label={t(m.authConfirmPassword)}
+          label={t("authConfirmPassword")}
           name="confirmation"
           autoComplete="new-password"
           maxLength={128}
@@ -252,20 +251,20 @@ export function AuthSuccess({ children }: { children: ReactNode }) {
 }
 
 export function AuthDivider() {
-  const { t } = useLocale();
+  const t = useTranslations("public");
   return (
     <div className="flex items-center gap-3 text-xs text-muted-foreground">
       <span className="h-px flex-1 bg-border" aria-hidden />
-      <span>{t(m.authAlternativeMethods)}</span>
+      <span>{t("authAlternativeMethods")}</span>
       <span className="h-px flex-1 bg-border" aria-hidden />
     </div>
   );
 }
 
-export function useAuthAction(fallback = m.publicSignInError) {
-  const { t } = useLocale();
+export function useAuthAction(fallback: PublicStaticMessageKey = "publicSignInError") {
+  const t = useTranslations("public");
   const [pending, setPending] = useState(false);
-  const [error, setError] = useState<typeof m.publicSignInError>();
+  const [error, setError] = useState<PublicStaticMessageKey>();
 
   async function submit(action: () => Promise<void>) {
     if (pending) return;
@@ -274,7 +273,7 @@ export function useAuthAction(fallback = m.publicSignInError) {
     try {
       await action();
     } catch (cause) {
-      setError(() => authError(cause) ?? fallback);
+      setError(authError(cause) ?? fallback);
     } finally {
       setPending(false);
     }
@@ -285,29 +284,29 @@ export function useAuthAction(fallback = m.publicSignInError) {
 
 function authError(error: unknown) {
   if (!(error instanceof AuthRequestError)) return;
-  if (error.code?.startsWith("CAPTCHA_")) return m.authCaptchaFailed;
-  if (error.status === 429) return m.publicAuthRateLimited;
+  if (error.code?.startsWith("CAPTCHA_")) return "authCaptchaFailed";
+  if (error.status === 429) return "publicAuthRateLimited";
   switch (error.code) {
     case "PASSWORD_TOO_SHORT":
-      return m.publicPasswordLength;
+      return "publicPasswordLength";
     case "SIGNUP_DISABLED":
-      return m.publicSignupDisabled;
+      return "publicSignupDisabled";
     case "SIGNUP_EMAIL_NOT_ALLOWED":
-      return m.publicSignupEmailNotAllowed;
+      return "publicSignupEmailNotAllowed";
     case "INVALID_EMAIL_OR_PASSWORD":
-      return m.publicInvalidCredentials;
+      return "publicInvalidCredentials";
     case "USER_ALREADY_EXISTS":
     case "USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL":
-      return m.publicAccountExists;
+      return "publicAccountExists";
   }
 }
 
 export function PasskeyAuthButton({ pending, onClick }: { pending: boolean; onClick: () => void }) {
-  const { t } = useLocale();
+  const t = useTranslations("public");
   return (
     <Button className="w-full" disabled={pending} onClick={onClick}>
       <Icon icon={Shield01Icon} size={16} aria-hidden className="text-muted-foreground" />
-      {t(m.authPasskey)}
+      {t("authPasskey")}
     </Button>
   );
 }
@@ -321,13 +320,13 @@ export function GitHubAuth({
   onClick: () => void;
   divider?: boolean;
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("public");
   return (
     <div className="grid gap-3">
       {divider && <AuthDivider />}
       <Button className="w-full" disabled={pending} onClick={onClick}>
         <GitHubMark />
-        {t(m.publicGitHub)}
+        {t("publicGitHub")}
       </Button>
     </div>
   );

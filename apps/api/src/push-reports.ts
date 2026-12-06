@@ -1,12 +1,6 @@
 import type { Db } from "@kipivo/db/factory";
+import { getAppTranslator } from "@kipivo/i18n/sync";
 import { notifications, pushTokens, workspaces } from "@kipivo/db/schema";
-import {
-  budgetNotificationBody,
-  inboxBudget,
-  inboxRoutine,
-  usageLimit,
-  usageWarning,
-} from "@kipivo/i18n/messages";
 import { eq } from "drizzle-orm";
 import { log } from "./observability";
 import { getQuiet, isQuiet } from "./productivity/notifications";
@@ -45,7 +39,7 @@ export function createRoutineReportPush(db: Db, options: PushOptions = {}) {
             workspaceId,
             eventKey: "routine:" + messageId,
             kind: "routine_report",
-            title: inboxRoutine({}, { locale: "en" }),
+            title: getAppTranslator("en")("inboxRoutine"),
             body: "",
             targetPath: consoleBase(workspaceId) + "/bots/" + botId + "#message-" + messageId,
           },
@@ -104,7 +98,7 @@ export function createBudgetPush(db: Db, options: PushOptions = {}) {
           workspaceId,
           eventKey: "budget:" + botId + ":" + day,
           kind: "budget_alert",
-          title: inboxBudget({}, { locale: "en" }),
+          title: getAppTranslator("en")("inboxBudget"),
           body: "",
           targetPath: consoleBase(workspaceId) + "/bots/" + botId,
         }))
@@ -117,7 +111,7 @@ export function createBudgetPush(db: Db, options: PushOptions = {}) {
         .where(eq(workspaces.id, workspaceId));
       await push(
         devices,
-        (locale) => budgetNotificationBody({}, { locale }),
+        (locale) => getAppTranslator(locale)("budgetNotificationBody"),
         { type: "budget_limit", workspaceId, botId },
         failure,
       );
@@ -136,7 +130,7 @@ export function createThresholdPush(db: Db, options: PushOptions = {}) {
     eventKey: string;
   }) => {
     const { userId, workspaceId, threshold, eventKey } = notice;
-    const message = threshold === 80 ? usageWarning : usageLimit;
+    const messageKey = threshold === 80 ? "usageWarning" : "usageLimit";
     const [inserted] = await db
       .insert(notifications)
       .values({
@@ -144,7 +138,7 @@ export function createThresholdPush(db: Db, options: PushOptions = {}) {
         workspaceId,
         eventKey,
         kind: "budget_alert",
-        title: message({}, { locale: "en" }),
+        title: getAppTranslator("en")(messageKey),
         body: "",
         targetPath: consoleBase(workspaceId) + "/settings",
       })
@@ -171,7 +165,7 @@ export function createThresholdPush(db: Db, options: PushOptions = {}) {
       .where(eq(pushTokens.userId, userId));
     await send(
       devices,
-      (locale) => message({}, { locale: locale ?? "en" }),
+      (locale) => getAppTranslator(locale ?? "en")(messageKey),
       { type: "usage_budget", workspaceId },
       (code) => options.warn?.({ event: "expo_budget_push_failed", botId: workspaceId, code }),
     );

@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { Button, Input } from "@kipivo/ui";
 import type { FormEvent } from "react";
 import { authLink } from "../../layouts/auth-layout";
@@ -31,7 +30,7 @@ export function SignInForm({
   onSuccess: () => void;
   onChallenge: () => void;
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("public");
   const { pending, error, submit } = useAuthAction();
   const captcha = useCaptcha(providers.turnstileSiteKey);
   const hasPasskey = typeof PublicKeyCredential !== "undefined";
@@ -56,11 +55,11 @@ export function SignInForm({
       <form method="post" onSubmit={signIn} aria-busy={pending} className="grid gap-4">
         <AuthEmailField />
         <PasswordField
-          label={t(m.publicPassword)}
+          label={t("publicPassword")}
           labelAction={
             providers.passwordReset ? (
               <a href={forgotHref} className={`text-xs ${authLink}`}>
-                {t(m.authForgot)}
+                {t("authForgot")}
               </a>
             ) : undefined
           }
@@ -76,7 +75,7 @@ export function SignInForm({
           className="w-full"
           disabled={pending || captcha.required}
         >
-          {t(m.publicEmailSignIn)}
+          {t("publicEmailSignIn")}
         </Button>
       </form>
       {hasAlternatives && (
@@ -117,7 +116,7 @@ export function SignInForm({
           }}
         >
           <label className="grid gap-1.5 text-sm font-medium text-foreground">
-            <span>{t(m.publicDevUsername)}</span>
+            <span>{t("publicDevUsername")}</span>
             <Input
               name="username"
               autoComplete="username"
@@ -127,7 +126,7 @@ export function SignInForm({
             />
           </label>
           <Button type="submit" className="w-full" disabled={pending}>
-            {t(m.publicDevLogin)}
+            {t("publicDevLogin")}
           </Button>
         </form>
       )}

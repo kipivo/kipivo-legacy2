@@ -1,7 +1,6 @@
-import * as m from "@kipivo/i18n/messages";
 import { useRunners } from "@kipivo/client/react";
 import { actionErrorMessage } from "@kipivo/i18n/errors";
-import { useLocale } from "@kipivo/i18n";
+import { useI18n } from "@kipivo/i18n";
 import { supportsRunInput, type RpcOutput } from "@kipivo/protocol";
 import { useState } from "react";
 import { useSession } from "./session";
@@ -9,7 +8,7 @@ import { Action, Body, Field, Section } from "./ui";
 
 export function RunInput({ run }: { run: RpcOutput["runs"]["get"] }) {
   const { client, workspaceId } = useSession();
-  const { locale, t } = useLocale();
+  const { locale, t } = useI18n("app");
   const runners = useRunners(client, workspaceId);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
@@ -30,7 +29,7 @@ export function RunInput({ run }: { run: RpcOutput["runs"]["get"] }) {
       });
       setText("");
       setStatus({
-        text: t(kind === "steer" ? m.runFlowSteerSent : m.runFlowQueueSent),
+        text: t(kind === "steer" ? "runFlowSteerSent" : "runFlowQueueSent"),
       });
     } catch (error) {
       setStatus({ text: actionErrorMessage(error, locale), failed: true });
@@ -41,7 +40,7 @@ export function RunInput({ run }: { run: RpcOutput["runs"]["get"] }) {
   return (
     <Section>
       <Field
-        label={t(m.runFlowInput)}
+        label={t("runFlowInput")}
         value={text}
         onChangeText={setText}
         editable={!busy}
@@ -50,7 +49,7 @@ export function RunInput({ run }: { run: RpcOutput["runs"]["get"] }) {
       />
       {steer && (
         <Action
-          label={t(m.runFlowSteer)}
+          label={t("runFlowSteer")}
           disabled={busy || !text.trim()}
           onPress={() => void submit("steer")}
         />
@@ -58,7 +57,7 @@ export function RunInput({ run }: { run: RpcOutput["runs"]["get"] }) {
       {queue && (
         <Action
           kind="secondary"
-          label={t(m.runFlowQueue)}
+          label={t("runFlowQueue")}
           disabled={busy || !text.trim()}
           onPress={() => void submit("queue")}
         />

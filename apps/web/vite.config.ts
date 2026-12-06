@@ -1,6 +1,5 @@
 import { createHash } from "node:crypto";
 import { basename } from "node:path";
-import { paraglide } from "@kipivo/i18n/vite";
 import tailwind from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import react from "@vitejs/plugin-react";
@@ -25,7 +24,6 @@ const movedServerFnModules = new Set([
 
 export default defineConfig(({ command }) => ({
   plugins: [
-    paraglide(),
     tailwind(),
     tanstackStart({
       serverFns: {

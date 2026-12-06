@@ -19,6 +19,7 @@
     "@tanstack/react-start": "catalog:",
     "@tauri-apps/api": "catalog:",
     "@tauri-apps/plugin-http": "catalog:",
+    "@voidmix/intl": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
     "tsr-themes": "catalog:",

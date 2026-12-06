@@ -1,22 +1,21 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations, type AppStaticMessageKey } from "@kipivo/i18n";
 import type { RunStatus } from "@kipivo/protocol";
 import { Badge } from "@kipivo/ui";
 import { useRef, useState, type ReactNode } from "react";
 
 const statusLabels = {
-  queued: m.statusQueued,
-  dispatching: m.statusDispatching,
-  running: m.statusRunning,
-  cancelling: m.statusCancelling,
-  awaiting_review: m.statusAwaitingReview,
-  merging: m.statusMerging,
-  merged: m.statusMerged,
-  completed: m.statusCompleted,
-  rejected: m.statusRejected,
-  failed: m.statusFailed,
-  cancelled: m.statusCancelled,
-} satisfies Record<RunStatus, typeof m.statusQueued>;
+  queued: "statusQueued",
+  dispatching: "statusDispatching",
+  running: "statusRunning",
+  cancelling: "statusCancelling",
+  awaiting_review: "statusAwaitingReview",
+  merging: "statusMerging",
+  merged: "statusMerged",
+  completed: "statusCompleted",
+  rejected: "statusRejected",
+  failed: "statusFailed",
+  cancelled: "statusCancelled",
+} satisfies Record<RunStatus, AppStaticMessageKey>;
 
 export function useAction() {
   const lock = useRef(false);
@@ -66,7 +65,7 @@ export function Panel({
 }
 
 export function RunBadge({ status }: { status: RunStatus }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const tone = {
     queued: "neutral",
     dispatching: "info",

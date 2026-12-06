@@ -1,5 +1,4 @@
-import * as m from "@kipivo/i18n/messages";
-import { useLocale } from "@kipivo/i18n";
+import { useTranslations } from "@kipivo/i18n";
 import { keys } from "@kipivo/client/react";
 import { maxVoiceBytes, maxVoiceDurationMs } from "@kipivo/protocol";
 import {
@@ -18,10 +17,10 @@ import { useTheme } from "./theme";
 import { Body } from "./ui";
 
 const voiceMessages = {
-  permission: m.voicePermission,
-  failed: m.voiceFailed,
-  draft: m.voiceDraft,
-};
+  permission: "voicePermission",
+  failed: "voiceFailed",
+  draft: "voiceDraft",
+} as const;
 type VoiceMessage = keyof typeof voiceMessages;
 
 export function VoiceDraft(props: {
@@ -56,7 +55,7 @@ function VoiceRecorder({
   onBusy?: (value: boolean) => void;
 }) {
   const { client, workspaceId } = useSession();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const theme = useTheme();
   const recorder = useAudioRecorder(RecordingPresets.HIGH_QUALITY);
   const status = useAudioRecorderState(recorder, 150);
@@ -198,19 +197,19 @@ function VoiceRecorder({
   const held = phase === "recording" || phase === "starting";
   const label =
     phase === "recording"
-      ? t(m.voiceRecording, { seconds: Math.floor(status.durationMillis / 1_000) })
+      ? t("voiceRecording", { seconds: Math.floor(status.durationMillis / 1_000) })
       : phase === "transcribing"
-        ? t(m.voiceTranscribing)
-        : t(m.voiceHold);
+        ? t("voiceTranscribing")
+        : t("voiceHold");
   return (
     <View style={styles.container}>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={held ? t(m.voiceTapStop) : t(m.voiceHold)}
+        accessibilityLabel={held ? t("voiceTapStop") : t("voiceHold")}
         accessibilityActions={[
           {
             name: "activate",
-            label: held ? t(m.voiceTapStop) : t(m.voiceHold),
+            label: held ? t("voiceTapStop") : t("voiceHold"),
           },
         ]}
         accessibilityState={{ busy: phase === "transcribing", disabled: !!disabled }}
@@ -228,7 +227,7 @@ function VoiceRecorder({
       >
         <Body>{label}</Body>
       </Pressable>
-      {held && <Body tone="muted">{t(canceling ? m.voiceReleaseCancel : m.voiceSlide)}</Body>}
+      {held && <Body tone="muted">{t(canceling ? "voiceReleaseCancel" : "voiceSlide")}</Body>}
       {message && (
         <Body tone={message === "draft" ? "muted" : "danger"}>{t(voiceMessages[message])}</Body>
       )}

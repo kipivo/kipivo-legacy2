@@ -1,22 +1,17 @@
 import { useConsole } from "@kipivo/blocks";
-import { useLocale } from "@kipivo/i18n";
-import {
-  spotlightChecksFailed,
-  spotlightChecksPassed,
-  spotlightChecksUnavailable,
-} from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
 
 const checkLabels = {
-  passed: spotlightChecksPassed,
-  failed: spotlightChecksFailed,
-  unavailable: spotlightChecksUnavailable,
-};
+  passed: "spotlightChecksPassed",
+  failed: "spotlightChecksFailed",
+  unavailable: "spotlightChecksUnavailable",
+} as const;
 
 export function TrayReviews() {
   const { client, navigation } = useConsole();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const reviews = useQuery({
     queryKey: ["tray-reviews"],
     queryFn: () => client.rpc.runs.pendingReviews({}),

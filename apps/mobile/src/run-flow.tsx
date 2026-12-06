@@ -1,15 +1,14 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations, type AppStaticMessageKey } from "@kipivo/i18n";
 import { runFlowMode, type RunFlowMode } from "@kipivo/protocol";
 import * as SecureStore from "expo-secure-store";
 import { useEffect, useState } from "react";
 import { Action, Section } from "./ui";
 
 const flowLabels = {
-  run: m.runFlowRun,
-  analyze_then_do: m.runFlowAnalyzeThenDo,
-  wait_for_go: m.runFlowWaitForGo,
-} satisfies Record<RunFlowMode, typeof m.runFlowRun>;
+  run: "runFlowRun",
+  analyze_then_do: "runFlowAnalyzeThenDo",
+  wait_for_go: "runFlowWaitForGo",
+} satisfies Record<RunFlowMode, AppStaticMessageKey>;
 
 const key = "kipivo.runFlowMode";
 export function useRunFlowPreference(modes: readonly RunFlowMode[]) {
@@ -45,10 +44,10 @@ export function RunFlowChoices({
   select: (mode: RunFlowMode) => void;
   disabled?: boolean;
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   if (modes.length < 2) return null;
   return (
-    <Section title={t(m.runFlowLabel)}>
+    <Section title={t("runFlowLabel")}>
       {modes.map((mode) => (
         <Action
           key={mode}

@@ -1,9 +1,8 @@
 import { MoreHorizontalCircle01Icon, Settings02Icon } from "@kipivo/icons";
 import { MobileIcon } from "../icons";
 import { keys } from "@kipivo/client/react";
-import { useLocale } from "@kipivo/i18n";
+import { useI18n } from "@kipivo/i18n";
 import { actionErrorMessage } from "@kipivo/i18n/errors";
-import * as m from "@kipivo/i18n/messages";
 import type { RpcInput, RpcOutput } from "@kipivo/protocol";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Stack, useRouter } from "expo-router";
@@ -19,7 +18,7 @@ type Bot = RpcOutput["bots"]["get"];
 export function BotConversation({ botId, approvalId }: { botId: string; approvalId?: string }) {
   const { client, workspaceId } = useSession();
   const router = useRouter();
-  const { locale, t } = useLocale();
+  const { locale, t } = useI18n("app");
   const theme = useTheme();
   const cache = useQueryClient();
   const bot = useQuery(client.queries.bot(workspaceId, botId));
@@ -31,12 +30,12 @@ export function BotConversation({ botId, approvalId }: { botId: string; approval
       cache.setQueryData(client.queries.bot(workspaceId, updated.id).queryKey, updated);
       void cache.invalidateQueries({ queryKey: client.queries.bots(workspaceId).queryKey });
     },
-    onError: (error) => Alert.alert(t(m.botOrganizeFailed), actionErrorMessage(error, locale)),
+    onError: (error) => Alert.alert(t("botOrganizeFailed"), actionErrorMessage(error, locale)),
   });
 
   const duplicate = useMutation({
     mutationFn: (source: Bot) => {
-      const suffix = ` (${t(m.botCopySuffix)})`;
+      const suffix = ` (${t("botCopySuffix")})`;
       const name = `${source.name
         .trim()
         .slice(0, Math.max(1, 200 - suffix.length))
@@ -58,7 +57,7 @@ export function BotConversation({ botId, approvalId }: { botId: string; approval
       void cache.invalidateQueries({ queryKey: keys.workspace(workspaceId) });
       router.replace({ pathname: "/bots/[botId]", params: { botId: created.id, workspaceId } });
     },
-    onError: (error) => Alert.alert(t(m.botDuplicateFailed), actionErrorMessage(error, locale)),
+    onError: (error) => Alert.alert(t("botDuplicateFailed"), actionErrorMessage(error, locale)),
   });
 
   const remove = useMutation({
@@ -68,7 +67,7 @@ export function BotConversation({ botId, approvalId }: { botId: string; approval
       void cache.invalidateQueries({ queryKey: keys.workspace(workspaceId) });
       router.back();
     },
-    onError: (error) => Alert.alert(t(m.botDeleteFailed), actionErrorMessage(error, locale)),
+    onError: (error) => Alert.alert(t("botDeleteFailed"), actionErrorMessage(error, locale)),
   });
 
   if (bot.isPending)
@@ -96,7 +95,7 @@ export function BotConversation({ botId, approvalId }: { botId: string; approval
   function openSessionActions() {
     Alert.alert(currentBot.name, undefined, [
       {
-        text: t(m.botEdit),
+        text: t("botEdit"),
         onPress: () =>
           router.push({
             pathname: "/bots/[botId]/settings/[section]",
@@ -104,11 +103,11 @@ export function BotConversation({ botId, approvalId }: { botId: string; approval
           }),
       },
       {
-        text: t(currentBot.pinnedAt ? m.botUnpin : m.botPin),
+        text: t(currentBot.pinnedAt ? "botUnpin" : "botPin"),
         onPress: () => organize.mutate({ botId, pinned: !currentBot.pinnedAt }),
       },
       {
-        text: t(snoozed ? m.botUnsnooze : m.botSnooze),
+        text: t(snoozed ? "botUnsnooze" : "botSnooze"),
         onPress: () =>
           organize.mutate({
             botId,
@@ -116,23 +115,23 @@ export function BotConversation({ botId, approvalId }: { botId: string; approval
           }),
       },
       {
-        text: t(m.botDuplicate),
+        text: t("botDuplicate"),
         onPress: () => duplicate.mutate(currentBot),
       },
       {
-        text: t(m.botDelete),
+        text: t("botDelete"),
         style: "destructive",
         onPress: () =>
-          Alert.alert(t(m.botDelete), t(m.botDeleteConfirm, { name: currentBot.name }), [
-            { text: t(m.botSettingsCancel), style: "cancel" },
+          Alert.alert(t("botDelete"), t("botDeleteConfirm", { name: currentBot.name }), [
+            { text: t("botSettingsCancel"), style: "cancel" },
             {
-              text: t(m.botDelete),
+              text: t("botDelete"),
               style: "destructive",
               onPress: () => remove.mutate(),
             },
           ]),
       },
-      { text: t(m.botSettingsCancel), style: "cancel" },
+      { text: t("botSettingsCancel"), style: "cancel" },
     ]);
   }
 
@@ -145,7 +144,7 @@ export function BotConversation({ botId, approvalId }: { botId: string; approval
             <View style={styles.headerActions}>
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel={t(m.botThreadActions, { name: currentBot.name })}
+                accessibilityLabel={t("botThreadActions", { name: currentBot.name })}
                 onPress={openSessionActions}
                 style={({ pressed }) => [styles.headerButton, { opacity: pressed ? 0.6 : 1 }]}
               >
@@ -153,7 +152,7 @@ export function BotConversation({ botId, approvalId }: { botId: string; approval
               </Pressable>
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel={t(m.botSettingsTitle)}
+                accessibilityLabel={t("botSettingsTitle")}
                 onPress={() =>
                   router.push({
                     pathname: "/bots/[botId]/settings",

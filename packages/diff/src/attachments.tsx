@@ -1,9 +1,7 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations, useI18n } from "@kipivo/i18n";
 import { Attachment01Icon, Cancel01Icon, Icon } from "@kipivo/ui/icons";
 import type { KipivoClient } from "@kipivo/client/react";
 import { actionErrorMessage } from "@kipivo/i18n/errors";
-import { attachmentDownload, attachmentFileInfo, attachmentRemove } from "@kipivo/i18n/messages";
 import {
   attachmentMime,
   maxAttachmentCount,
@@ -27,7 +25,7 @@ import {
 type FileClient = KipivoClient["files"];
 
 export function useFileSelection(target?: { files: FileClient; workspaceId: string }) {
-  const { locale, t } = useLocale();
+  const { locale, t } = useI18n("app");
   const [files, setFiles] = useState<FileMetadata[]>([]);
   const [error, setError] = useState<string>();
   const [busy, setBusy] = useState(false);
@@ -49,7 +47,7 @@ export function useFileSelection(target?: { files: FileClient; workspaceId: stri
         ({ file, mime }) => !mime.success || file.size < 1 || file.size > maxFileBytes,
       )
     ) {
-      setError(t(m.attachmentInvalid));
+      setError(t("attachmentInvalid"));
       return;
     }
     active.current = true;
@@ -124,9 +122,9 @@ export function FileAttachButton({
   selection: ReturnType<typeof useFileSelection>;
   disabled?: boolean;
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const id = useId();
-  const label = t(m.attachmentChoose);
+  const label = t("attachmentChoose");
   return (
     <div className="inline-flex">
       <input
@@ -160,13 +158,13 @@ export function FileSelectionList({
   selection: ReturnType<typeof useFileSelection>;
   disabled?: boolean;
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   if (!selection.busy && !selection.error && !selection.files.length) return null;
   return (
     <div className="grid gap-1.5 text-sm">
       {selection.busy && (
         <p role="status" className="text-xs text-muted-foreground">
-          {t(m.attachmentUploading)}
+          {t("attachmentUploading")}
         </p>
       )}
       {selection.error && (
@@ -183,7 +181,7 @@ export function FileSelectionList({
                 size="sm"
                 variant="secondary"
                 className="h-auto! min-h-7 max-w-full rounded-full py-0.5 text-xs"
-                aria-label={t(attachmentRemove, { name: file.filename })}
+                aria-label={t("attachmentRemove", { name: file.filename })}
                 disabled={disabled || selection.busy}
                 onClick={() => selection.remove(file.id)}
               >
@@ -205,11 +203,11 @@ export function FilePicker({
   selection: ReturnType<typeof useFileSelection>;
   disabled?: boolean;
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   return (
     <div className="grid gap-2 text-sm">
       <FileInput
-        label={t(m.attachmentChoose)}
+        label={t("attachmentChoose")}
         accept={attachmentMime.options.join(",")}
         multiple
         disabled={disabled || selection.busy}
@@ -218,7 +216,7 @@ export function FilePicker({
           event.currentTarget.value = "";
         }}
       />
-      {selection.busy && <p role="status">{t(m.attachmentUploading)}</p>}
+      {selection.busy && <p role="status">{t("attachmentUploading")}</p>}
       {selection.error && (
         <p role="alert" className="text-destructive">
           {selection.error}
@@ -233,7 +231,7 @@ export function FilePicker({
                 size="sm"
                 variant="secondary"
                 className="h-auto! min-h-control-sm max-w-full rounded-full py-1"
-                aria-label={t(attachmentRemove, { name: file.filename })}
+                aria-label={t("attachmentRemove", { name: file.filename })}
                 disabled={disabled || selection.busy}
                 onClick={() => selection.remove(file.id)}
               >
@@ -270,7 +268,7 @@ function Attachment({
   id: string;
   metadata?: FileMetadata;
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const meta = useQuery({
     queryKey: ["file", id],
     queryFn: ({ signal }) => client.metadata(id, signal),
@@ -314,7 +312,7 @@ function Attachment({
     }
   }
 
-  if (meta.isError) return <div className="text-destructive">{t(m.attachmentUnavailable)}</div>;
+  if (meta.isError) return <div className="text-destructive">{t("attachmentUnavailable")}</div>;
   if (!file) return null;
   return (
     <div className="grid justify-items-start gap-1 text-sm">
@@ -326,14 +324,14 @@ function Attachment({
         disabled={busy}
         onClick={() => void download(file)}
       >
-        {t(attachmentDownload, { name: file.filename })}
+        {t("attachmentDownload", { name: file.filename })}
       </Button>
       <span className="text-muted-foreground">
-        {t(attachmentFileInfo, { type: file.mimeType, size: Math.ceil(file.sizeBytes / 1024) })}
+        {t("attachmentFileInfo", { type: file.mimeType, size: Math.ceil(file.sizeBytes / 1024) })}
       </span>
       {failed && (
         <span role="alert" className="text-destructive">
-          {t(m.attachmentUnavailable)}
+          {t("attachmentUnavailable")}
         </span>
       )}
     </div>

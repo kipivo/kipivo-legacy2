@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { maxSkillInstructions, type RpcOutput } from "@kipivo/protocol";
 import { Button, Checkbox, Input, Textarea, Select } from "@kipivo/ui";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -18,7 +17,7 @@ import {
 
 export function WorkspaceSkillSettings({ bot }: { bot: Bot }) {
   const { client } = useConsole();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const cache = useQueryClient();
   const options = client.queries.skills(bot.workspaceId);
   const skills = useQuery(options);
@@ -69,8 +68,8 @@ export function WorkspaceSkillSettings({ bot }: { bot: Bot }) {
 
   return (
     <SettingsSection
-      title={t(m.botSettingsSkills)}
-      description={t(m.botSettingsSkillsHint)}
+      title={t("botSettingsSkills")}
+      description={t("botSettingsSkillsHint")}
       actions={
         <Button
           ref={addButton}
@@ -83,19 +82,19 @@ export function WorkspaceSkillSettings({ bot }: { bot: Bot }) {
             setEditing((open) => !open);
           }}
         >
-          {t(m.skillAdd)}
+          {t("skillAdd")}
         </Button>
       }
     >
       {editing && (
         <form
           key={target?.id ?? "new"}
-          aria-label={t(target ? m.skillEdit : m.skillAdd)}
+          aria-label={t(target ? "skillEdit" : "skillAdd")}
           onSubmit={save}
           className="rounded-control border border-border bg-muted/35 p-3.5 sm:p-4"
         >
           <fieldset disabled={action.pending} className="grid min-w-0 gap-4">
-            <SettingsField label={t(m.skillName)}>
+            <SettingsField label={t("skillName")}>
               {(props) => (
                 <Input
                   {...props}
@@ -107,7 +106,7 @@ export function WorkspaceSkillSettings({ bot }: { bot: Bot }) {
                 />
               )}
             </SettingsField>
-            <SettingsField label={t(m.skillInstructions)}>
+            <SettingsField label={t("skillInstructions")}>
               {(props) => (
                 <Textarea
                   {...props}
@@ -121,14 +120,14 @@ export function WorkspaceSkillSettings({ bot }: { bot: Bot }) {
             </SettingsField>
             {!target?.createdByBotId && shareable.length > 1 && (
               <>
-                <SettingsField label={t(m.mcpAvailability)}>
+                <SettingsField label={t("mcpAvailability")}>
                   {(props) => (
                     <Select
                       {...props}
                       value={allSpaces ? "all" : "selected"}
                       items={[
-                        { value: "selected", label: t(m.mcpSelectedSpaces) },
-                        ...(canShareAll ? [{ value: "all", label: t(m.mcpAllSpaces) }] : []),
+                        { value: "selected", label: t("mcpSelectedSpaces") },
+                        ...(canShareAll ? [{ value: "all", label: t("mcpAllSpaces") }] : []),
                       ]}
                       onValueChange={(value) => setAllSpaces(value === "all")}
                     />
@@ -136,7 +135,7 @@ export function WorkspaceSkillSettings({ bot }: { bot: Bot }) {
                 </SettingsField>
                 {!allSpaces && (
                   <fieldset className="grid gap-2">
-                    <legend>{t(m.mcpSelectedSpaces)}</legend>
+                    <legend>{t("mcpSelectedSpaces")}</legend>
                     {shareable.map((workspace) => {
                       const anchor = workspace.id === (target?.workspaceId ?? bot.workspaceId);
                       return (
@@ -160,9 +159,9 @@ export function WorkspaceSkillSettings({ bot }: { bot: Bot }) {
             )}
             <SettingsError error={action.error} />
             <div className="flex flex-wrap justify-end gap-2">
-              <Button onClick={closeEditor}>{t(m.botSettingsCancel)}</Button>
+              <Button onClick={closeEditor}>{t("botSettingsCancel")}</Button>
               <Button type="submit" variant="primary">
-                {t(action.pending ? m.botSettingsSaving : target ? m.skillSave : m.skillAdd)}
+                {t(action.pending ? "botSettingsSaving" : target ? "skillSave" : "skillAdd")}
               </Button>
             </div>
           </fieldset>
@@ -175,7 +174,7 @@ export function WorkspaceSkillSettings({ bot }: { bot: Bot }) {
         retry={() => void skills.refetch()}
       />
       {skills.data?.length === 0 && (
-        <p className="text-sm text-muted-foreground">{t(m.skillEmpty)}</p>
+        <p className="text-sm text-muted-foreground">{t("skillEmpty")}</p>
       )}
       {!!skills.data?.length && (
         <ul role="list" className="divide-y divide-border border-y border-border">
@@ -192,11 +191,11 @@ export function WorkspaceSkillSettings({ bot }: { bot: Bot }) {
                     setEditing(skill);
                   }}
                 >
-                  {t(m.skillEdit)}
+                  {t("skillEdit")}
                 </Button>
                 <RemoveSetting
-                  label={t(m.skillRemove)}
-                  description={t(m.skillRemoveHint)}
+                  label={t("skillRemove")}
+                  description={t("skillRemoveHint")}
                   item={skill.name}
                   remove={() => client.rpc.skills.remove({ skillId: skill.id })}
                   onRemoved={refresh}

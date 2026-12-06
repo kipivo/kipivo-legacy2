@@ -9,9 +9,9 @@ import {
   type BotServices,
 } from "../bots/bots";
 import type { Tx } from "@kipivo/db/factory";
+import { getAppTranslator } from "@kipivo/i18n/sync";
 import { cloudTurns, messages, routines, runs } from "@kipivo/db/schema";
 import { planRoutine } from "./routine-schedule";
-import { routineDeferred, routineMissedDeadline } from "@kipivo/i18n/messages";
 import { quietRoutineMarker } from "./routine-report";
 import type { Routine } from "./routines";
 
@@ -82,7 +82,7 @@ async function processRoutine(tx: Tx, routine: Routine, now: Date) {
           content:
             routine.name +
             "\n\n" +
-            (nextRunAt ? routineDeferred : routineMissedDeadline)({}, { locale: "en" }),
+            getAppTranslator("en")(nextRunAt ? "routineDeferred" : "routineMissedDeadline"),
         });
       return { workspaceId, dispatch: undefined };
     }

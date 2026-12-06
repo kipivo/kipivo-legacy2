@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { BotIcon, Folder01Icon, Plug01Icon, PuzzleIcon } from "@kipivo/icons";
 import { useProjects } from "@kipivo/client/react";
 import { useRouter } from "expo-router";
@@ -11,32 +10,32 @@ export function DiscoverScreen() {
   const { client, workspaceId } = useSession();
   const projects = useProjects(client, workspaceId);
   const router = useRouter();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   return (
-    <TabPage title={t(m.mobileDiscover)} scroll>
+    <TabPage title={t("mobileDiscover")} scroll>
       <GroupedCard>
         <GroupedRow
-          title={t(m.mobileBotExperts)}
+          title={t("mobileBotExperts")}
           icon={BotIcon}
           onPress={() => router.push("/bots")}
         />
         <GroupedRow
-          title={t(m.botSettingsSkills)}
+          title={t("botSettingsSkills")}
           icon={PuzzleIcon}
           onPress={() => router.push("/skills")}
         />
         <GroupedRow
-          title={t(m.mobileConnectors)}
+          title={t("mobileConnectors")}
           icon={Plug01Icon}
           onPress={() => router.push("/connectors")}
         />
         <GroupedRow
-          title={t(m.fileLibraryTitle)}
+          title={t("fileLibraryTitle")}
           icon={Folder01Icon}
           onPress={() => router.push("/files")}
         />
       </GroupedCard>
-      <GroupedCard title={t(m.mobileProjects)}>
+      <GroupedCard title={t("mobileProjects")}>
         {projects.isPending ? (
           <Pending />
         ) : projects.isError ? (
@@ -46,7 +45,7 @@ export function DiscoverScreen() {
             <GroupedRow
               key={project.id}
               title={project.name}
-              detail={project.defaultBranch ?? t(m.projectKindDirectory)}
+              detail={project.defaultBranch ?? t("projectKindDirectory")}
               icon={Folder01Icon}
               onPress={() =>
                 router.push({
@@ -57,7 +56,7 @@ export function DiscoverScreen() {
             />
           ))
         ) : (
-          <EmptyState title={t(m.mobileEmptyProjects)} />
+          <EmptyState title={t("mobileEmptyProjects")} />
         )}
       </GroupedCard>
     </TabPage>

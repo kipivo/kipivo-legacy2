@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { ScrollArea } from "@kipivo/ui";
 import { PlanSteps } from "@kipivo/ui/components/agent";
 import { isValidElement, memo, type ReactNode } from "react";
@@ -17,7 +16,7 @@ function safeHref(value: string) {
 }
 
 function CodeBlock({ children }: { children?: ReactNode }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const code = isValidElement<{ className?: string; children?: ReactNode }>(children)
     ? children.props
     : null;
@@ -26,10 +25,10 @@ function CodeBlock({ children }: { children?: ReactNode }) {
   return (
     <div className="min-w-0 rounded-control border border-border bg-card">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border px-2 py-1 text-xs text-muted-foreground">
-        <span className="font-mono wrap-anywhere">{language ?? t(m.markdownCode)}</span>
-        <CopyTextButton text={value} label={t(m.copyCode)} />
+        <span className="font-mono wrap-anywhere">{language ?? t("markdownCode")}</span>
+        <CopyTextButton text={value} label={t("copyCode")} />
       </div>
-      <ScrollArea label={language ?? t(m.markdownCode)}>
+      <ScrollArea label={language ?? t("markdownCode")}>
         <pre className="min-w-max px-3 py-2 font-mono text-xs leading-relaxed">{children}</pre>
       </ScrollArea>
     </div>
@@ -37,10 +36,10 @@ function CodeBlock({ children }: { children?: ReactNode }) {
 }
 
 function MarkdownTable({ children }: { children?: ReactNode }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   return (
     <ScrollArea
-      label={t(m.markdownTable)}
+      label={t("markdownTable")}
       className="max-w-full rounded-control border border-border"
     >
       <table className="w-max min-w-full border-collapse text-left text-xs sm:text-sm">

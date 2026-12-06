@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { Button, Input, Notice } from "@kipivo/ui";
 import { authRequest } from "./auth";
 import {
@@ -22,8 +21,8 @@ export function SignUpForm({
   callback?: string;
   onSuccess: () => void;
 }) {
-  const { t } = useLocale();
-  const { pending, error, submit } = useAuthAction(m.authSignupFailed);
+  const t = useTranslations("public");
+  const { pending, error, submit } = useAuthAction("authSignupFailed");
   const captcha = useCaptcha(providers.turnstileSiteKey);
   return (
     <>
@@ -50,7 +49,7 @@ export function SignUpForm({
           }}
         >
           <label className="grid gap-1.5 text-sm font-medium text-foreground">
-            <span>{t(m.authDisplayName)}</span>
+            <span>{t("authDisplayName")}</span>
             <Input
               name="name"
               autoComplete="name"
@@ -59,7 +58,7 @@ export function SignUpForm({
             />
           </label>
           <AuthEmailField />
-          <NewPasswordFields label={t(m.publicPassword)} />
+          <NewPasswordFields label={t("publicPassword")} />
           {captcha.widget}
           <AuthError error={error} />
           <Button
@@ -68,11 +67,11 @@ export function SignUpForm({
             className="w-full"
             disabled={pending || captcha.required}
           >
-            {t(m.publicCreateAccount)}
+            {t("publicCreateAccount")}
           </Button>
         </form>
       ) : (
-        <Notice>{t(m.publicSignupDisabled)}</Notice>
+        <Notice>{t("publicSignupDisabled")}</Notice>
       )}
       {providers.github && (
         <GitHubAuth

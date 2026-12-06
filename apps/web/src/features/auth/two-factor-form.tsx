@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { Button, Input, Notice } from "@kipivo/ui";
 import { Icon, Shield01Icon } from "@kipivo/ui/icons";
 import { useState } from "react";
@@ -10,21 +9,21 @@ import { afterSignIn, authHref, type AuthContinuation } from "./auth-navigation"
 import { hasFactorChallenge, useFactorChallenge } from "./factor-challenge";
 
 export function TwoFactorPage({ search }: { search: AuthContinuation }) {
-  const { t } = useLocale();
+  const t = useTranslations("public");
   const challenge = useFactorChallenge();
   const [expired, setExpired] = useState(false);
   const needsSignIn = challenge === false || expired;
   return (
     <>
       <AuthHeading icon={<Icon icon={Shield01Icon} size={20} aria-hidden />}>
-        {t(m.authFactorTitle)}
+        {t("authFactorTitle")}
       </AuthHeading>
       {needsSignIn ? (
         <>
-          <Notice>{t(m.authFactorMissing)}</Notice>
+          <Notice>{t("authFactorMissing")}</Notice>
           <AuthFooterBand>
             <a href={authHref("/sign-in", search)} className={authLink}>
-              {t(m.authBackToSignIn)}
+              {t("authBackToSignIn")}
             </a>
           </AuthFooterBand>
         </>
@@ -43,9 +42,9 @@ export function TwoFactorPage({ search }: { search: AuthContinuation }) {
 }
 
 function TwoFactorForm({ onSuccess, onExpired }: { onSuccess: () => void; onExpired: () => void }) {
-  const { t } = useLocale();
+  const t = useTranslations("public");
   const [recovery, setRecovery] = useState(false);
-  const { pending, error, submit } = useAuthAction(m.authFactorInvalid);
+  const { pending, error, submit } = useAuthAction("authFactorInvalid");
   return (
     <form
       method="post"
@@ -72,7 +71,7 @@ function TwoFactorForm({ onSuccess, onExpired }: { onSuccess: () => void; onExpi
     >
       <div className="grid gap-1.5">
         <label className="grid gap-1.5 text-sm font-medium text-foreground">
-          <span>{t(recovery ? m.authFactorRecoveryCode : m.authFactorCode)}</span>
+          <span>{t(recovery ? "authFactorRecoveryCode" : "authFactorCode")}</span>
           <Input
             key={String(recovery)}
             name="code"
@@ -94,14 +93,14 @@ function TwoFactorForm({ onSuccess, onExpired }: { onSuccess: () => void; onExpi
         </label>
         {!recovery && (
           <p id="totp-hint" className="text-xs leading-relaxed text-muted-foreground">
-            {t(m.authFactorHint)}
+            {t("authFactorHint")}
           </p>
         )}
       </div>
       <AuthError error={error} />
       <div className="grid gap-2">
         <Button type="submit" variant="primary" className="w-full" disabled={pending}>
-          {t(m.authFactorVerify)}
+          {t("authFactorVerify")}
         </Button>
         <Button
           variant="ghost"
@@ -109,7 +108,7 @@ function TwoFactorForm({ onSuccess, onExpired }: { onSuccess: () => void; onExpi
           disabled={pending}
           onClick={() => setRecovery(!recovery)}
         >
-          {t(recovery ? m.authFactorUseAuthenticator : m.authFactorUseRecovery)}
+          {t(recovery ? "authFactorUseAuthenticator" : "authFactorUseRecovery")}
         </Button>
       </div>
     </form>

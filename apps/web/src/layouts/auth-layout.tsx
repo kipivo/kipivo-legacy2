@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useI18n } from "@kipivo/i18n";
 import { isLocale } from "@kipivo/i18n/runtime";
 import {
   DropdownMenu,
@@ -17,7 +16,7 @@ import { publicLanguages } from "../features/marketing/public-seo";
 export const authLink =
   "rounded-sm font-medium text-accent-foreground underline decoration-accent-foreground/45 underline-offset-4 transition-colors hover:decoration-accent-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring";
 
-const languageLabels = { en: m.publicEnglishLabel, zh: m.publicChineseLabel };
+const languageLabels = { en: "publicEnglishLabel", zh: "publicChineseLabel" } as const;
 
 export function AuthHeading({ children, icon }: { children: ReactNode; icon?: ReactNode }) {
   return (
@@ -53,7 +52,7 @@ export function AuthFooterBand({
 }
 
 export function AuthLayout({ children }: { children: ReactNode }) {
-  const { locale, setLocale, t } = useLocale();
+  const { locale, setLocale, t } = useI18n("public");
   const hydrated = useHydrated();
   const docsHref = `/${locale}/docs`;
   const navigationLink =
@@ -76,7 +75,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
               className="inline-flex min-h-9 items-center gap-1.5 rounded-control px-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-expanded:bg-muted aria-expanded:text-foreground sm:text-sm"
             >
               <Icon icon={Globe02Icon} size={16} aria-hidden />
-              <span className="sr-only">{t(m.language)}: </span>
+              <span className="sr-only">{t("language")}: </span>
               <span className="sr-only sm:not-sr-only" lang={locale}>
                 {t(languageLabels[locale])}
               </span>
@@ -106,7 +105,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
             href={docsHref}
             className={`inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-foreground hover:underline ${navigationLink}`}
           >
-            {t(m.publicDocsTitle)}
+            {t("publicDocsTitle")}
             <Icon icon={ArrowRight01Icon} size={15} aria-hidden />
           </a>
         </div>

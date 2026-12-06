@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { useRealtime } from "@kipivo/client/react";
 import type { RpcOutput } from "@kipivo/protocol";
 import { Button } from "@kipivo/ui";
@@ -45,7 +44,7 @@ export function ConsoleLayout({
     navigation: { navigate },
   } = useConsole();
   const { sidebarTopInset = 0 } = useHost();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const sidebarCompact = useConsolePrefs((state) => state.sidebarCompact);
   const compact = botWorkbench || sidebarCompact;
   const toggleCompact = useConsolePrefs((state) => state.toggleSidebarCompact);
@@ -70,7 +69,7 @@ export function ConsoleLayout({
     pending: workspaceId ? (activity.data?.approvals.length ?? 0) : 0,
     online: workspaceId ? (runners.data?.filter(({ online }) => online).length ?? 0) : 0,
   };
-  const collapseLabel = t(compact ? m.consoleExpandSidebar : m.consoleCollapseSidebar);
+  const collapseLabel = t(compact ? "consoleExpandSidebar" : "consoleCollapseSidebar");
 
   return (
     <div

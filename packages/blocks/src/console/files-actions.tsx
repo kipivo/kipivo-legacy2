@@ -1,8 +1,7 @@
 import { keys } from "@kipivo/client/react";
 import { saveDownloadedFile } from "@kipivo/diff/attachments";
 import { useAction } from "@kipivo/diff/shared";
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import type { RpcOutput } from "@kipivo/protocol";
 import {
   AlertDialog,
@@ -31,7 +30,7 @@ type Item = RpcOutput["files"]["list"]["items"][number];
 export function useLibraryFileActions(workspaceId: string, file: Item) {
   const { client } = useConsole();
   const { copyText } = useHost();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const toast = useToast();
   const cache = useQueryClient();
   const removeAction = useAction();
@@ -45,7 +44,7 @@ export function useLibraryFileActions(workspaceId: string, file: Item) {
       const response = await client.files.download(file.id);
       saveDownloadedFile(await response.blob(), file.filename);
     } catch {
-      toast({ kind: "error", title: t(m.attachmentUnavailable) });
+      toast({ kind: "error", title: t("attachmentUnavailable") });
     } finally {
       setDownloading(false);
     }
@@ -55,9 +54,9 @@ export function useLibraryFileActions(workspaceId: string, file: Item) {
     try {
       if (copyText) await copyText(file.sha256);
       else await navigator.clipboard.writeText(file.sha256);
-      toast({ title: t(m.copySucceeded) });
+      toast({ title: t("copySucceeded") });
     } catch {
-      toast({ kind: "error", title: t(m.copyFailed) });
+      toast({ kind: "error", title: t("copyFailed") });
     }
   }
 
@@ -88,7 +87,7 @@ export function FileActions({
   file: Item;
   actions: ReturnType<typeof useLibraryFileActions>;
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   return (
     <>
       <div className="flex shrink-0 items-center gap-0.5">
@@ -96,8 +95,8 @@ export function FileActions({
           size="sm"
           variant="ghost"
           className="size-8 px-0 text-muted-foreground hover:text-foreground"
-          aria-label={t(m.attachmentDownload, { name: file.filename })}
-          title={t(m.attachmentDownload, { name: file.filename })}
+          aria-label={t("attachmentDownload", { name: file.filename })}
+          title={t("attachmentDownload", { name: file.filename })}
           disabled={actions.downloading}
           onClick={() => void actions.download()}
         >
@@ -119,11 +118,11 @@ export function FileActions({
           <DropdownMenuContent align="end">
             <DropdownMenuItem onClick={() => void actions.download()}>
               <Icon icon={Download01Icon} size={15} aria-hidden />
-              {t(m.attachmentDownload, { name: file.filename })}
+              {t("attachmentDownload", { name: file.filename })}
             </DropdownMenuItem>
             <DropdownMenuItem onClick={() => void actions.copyDigest()}>
               <Icon icon={Copy01Icon} size={15} aria-hidden />
-              {t(m.fileLibraryCopyDigest)}
+              {t("fileLibraryCopyDigest")}
             </DropdownMenuItem>
             <DropdownMenuSeparator className="my-1" />
             <DropdownMenuItem
@@ -131,15 +130,15 @@ export function FileActions({
               onClick={() => actions.setConfirmOpen(true)}
             >
               <Icon icon={Delete02Icon} size={15} aria-hidden />
-              {t(m.fileLibraryDelete)}
+              {t("fileLibraryDelete")}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
 
       <AlertDialog
-        title={t(m.fileLibraryDelete)}
-        description={t(m.fileLibraryDeleteConfirm, { name: file.filename })}
+        title={t("fileLibraryDelete")}
+        description={t("fileLibraryDeleteConfirm", { name: file.filename })}
         open={actions.confirmOpen}
         onOpenChange={(open) => {
           if (!actions.removing) actions.setConfirmOpen(open);
@@ -147,7 +146,7 @@ export function FileActions({
       >
         {actions.removeError && (
           <p role="alert" className="text-sm text-destructive">
-            {t(m.fileLibraryDeleteFailed)}
+            {t("fileLibraryDeleteFailed")}
           </p>
         )}
         <div className="flex justify-end gap-2">
@@ -157,7 +156,7 @@ export function FileActions({
             disabled={actions.removing}
             onClick={() => actions.setConfirmOpen(false)}
           >
-            {t(m.fileLibraryCancel)}
+            {t("fileLibraryCancel")}
           </Button>
           <Button
             size="sm"
@@ -165,7 +164,7 @@ export function FileActions({
             disabled={actions.removing}
             onClick={() => void actions.remove()}
           >
-            {t(m.fileLibraryDelete)}
+            {t("fileLibraryDelete")}
           </Button>
         </div>
       </AlertDialog>

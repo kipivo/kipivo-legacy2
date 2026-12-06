@@ -1,50 +1,52 @@
 import { errorCode, type BotLimitCode, type ErrorCode } from "@kipivo/protocol";
-import * as m from "../generated/messages.js";
-import { getLocale, type Locale } from "./runtime";
+import { readErrorDetails } from "@voidmix/intl/core";
+import type { AppMessageKey } from "./i18n";
+import { baseLocale, type Locale } from "./runtime";
+import { getAppTranslator } from "./sync";
 
-const messages = {
-  executor_failed: m.errorExecutorFailed,
-  timeout: m.errorTimeout,
-  runner_lost: m.errorRunnerLost,
-  binding_invalid: m.errorBindingInvalid,
-  checkpoint_invalid: m.errorCheckpointInvalid,
-  checkpoint_failed: m.errorCheckpointFailed,
-  merge_strategy_unsupported: m.errorMergeStrategyUnsupported,
-  merge_conflict: m.errorMergeConflict,
-  checkout_dirty: m.errorCheckoutDirty,
-  not_on_default_branch: m.errorNotOnDefaultBranch,
-  protocol_incompatible: m.errorProtocolIncompatible,
-  stale_head: m.errorStaleHead,
-  truncated_diff_unconfirmed: m.errorTruncatedDiffUnconfirmed,
-  invalid_run_transition: m.errorInvalidRunTransition,
-} satisfies Record<ErrorCode, typeof m.errorUnknown>;
+const errorKeys = {
+  executor_failed: "errorExecutorFailed",
+  timeout: "errorTimeout",
+  runner_lost: "errorRunnerLost",
+  binding_invalid: "errorBindingInvalid",
+  checkpoint_invalid: "errorCheckpointInvalid",
+  checkpoint_failed: "errorCheckpointFailed",
+  merge_strategy_unsupported: "errorMergeStrategyUnsupported",
+  merge_conflict: "errorMergeConflict",
+  checkout_dirty: "errorCheckoutDirty",
+  not_on_default_branch: "errorNotOnDefaultBranch",
+  protocol_incompatible: "errorProtocolIncompatible",
+  stale_head: "errorStaleHead",
+  truncated_diff_unconfirmed: "errorTruncatedDiffUnconfirmed",
+  invalid_run_transition: "errorInvalidRunTransition",
+} as const satisfies Record<ErrorCode, AppMessageKey>;
 
 const skillImportErrors = {
-  skill_source_invalid: m.errorSkillSourceInvalid,
-  skill_fetch_failed: m.errorSkillFetchFailed,
-  skill_too_large: m.errorSkillTooLarge,
-  skill_name_conflict: m.errorSkillNameConflict,
-};
+  skill_source_invalid: "errorSkillSourceInvalid",
+  skill_fetch_failed: "errorSkillFetchFailed",
+  skill_too_large: "errorSkillTooLarge",
+  skill_name_conflict: "errorSkillNameConflict",
+} as const satisfies Record<string, AppMessageKey>;
 
-export function errorMessage(code: ErrorCode, locale: Locale = getLocale()) {
-  return messages[code]({}, { locale });
+export function errorMessage(code: ErrorCode, locale: Locale = baseLocale) {
+  return getAppTranslator(locale)(errorKeys[code]);
 }
 
-export function actionErrorMessage(error: unknown, locale: Locale = getLocale()) {
-  if (typeof error === "object" && error && "data" in error) {
-    const { data } = error;
-    if (typeof data === "object" && data && "code" in data) {
-      const code = data.code;
-      if (typeof code === "string" && Object.hasOwn(skillImportErrors, code))
-        return skillImportErrors[code as keyof typeof skillImportErrors]({}, { locale });
-      const result = errorCode.safeParse(code);
-      if (result.success) return errorMessage(result.data, locale);
+export function actionErrorMessage(error: unknown, locale: Locale = baseLocale) {
+  const details = readErrorDetails(error);
+  const code = details?.code;
+  const t = getAppTranslator(locale);
+  if (code) {
+    if (Object.hasOwn(skillImportErrors, code)) {
+      return t(skillImportErrors[code as keyof typeof skillImportErrors]);
     }
+    const result = errorCode.safeParse(code);
+    if (result.success) return t(errorKeys[result.data]);
   }
-  return m.errorUnknown({}, { locale });
+  return t("errorUnknown");
 }
 
-export function botLimitMessage(code: BotLimitCode, locale: Locale = getLocale()) {
-  const message = code === "spending_limit_reached" ? m.errorSpendingLimit : m.errorLoopLimit;
-  return message({}, { locale });
+export function botLimitMessage(code: BotLimitCode, locale: Locale = baseLocale) {
+  const t = getAppTranslator(locale);
+  return code === "spending_limit_reached" ? t("errorSpendingLimit") : t("errorLoopLimit");
 }

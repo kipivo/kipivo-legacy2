@@ -1,7 +1,6 @@
-import * as m from "@kipivo/i18n/messages";
 import { useConnectionAvailable, useOfflineDraft } from "./offline-store";
 import { keys, useApproveRun, useRejectRun } from "@kipivo/client/react";
-import { useLocale } from "@kipivo/i18n";
+import { useTranslations, useI18n } from "@kipivo/i18n";
 import { actionErrorMessage } from "@kipivo/i18n/errors";
 import { prompt, type DeliveryMode, type RpcOutput } from "@kipivo/protocol";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -16,7 +15,7 @@ import { Action, Body, Field, LoadError, Pending, Section } from "./ui";
 
 export function ResolveConflict({ runId }: { runId: string }) {
   const { client, workspaceId } = useSession();
-  const { locale, t } = useLocale();
+  const { locale, t } = useI18n("app");
   const router = useRouter();
   const cache = useQueryClient();
   const resolve = useMutation({
@@ -29,7 +28,7 @@ export function ResolveConflict({ runId }: { runId: string }) {
   return (
     <View style={{ gap: 8 }}>
       <Action
-        label={t(m.reviewResolveConflict)}
+        label={t("reviewResolveConflict")}
         disabled={resolve.isPending}
         onPress={() => resolve.mutate()}
       />
@@ -86,7 +85,7 @@ export function RunReview({
   truncated: boolean;
 }) {
   const { client, workspaceId } = useSession();
-  const { locale, t } = useLocale();
+  const { locale, t } = useI18n("app");
   const router = useRouter();
   const approve = useApproveRun(client, workspaceId);
   const reject = useRejectRun(client, workspaceId);
@@ -102,10 +101,10 @@ export function RunReview({
       approve.mutate(input);
       return;
     }
-    Alert.alert(t(m.reviewTruncatedTitle), t(m.reviewTruncatedBody), [
-      { text: t(m.reviewCancel), style: "cancel" },
+    Alert.alert(t("reviewTruncatedTitle"), t("reviewTruncatedBody"), [
+      { text: t("reviewCancel"), style: "cancel" },
       {
-        text: t(deliveryMode === "keep_branch" ? m.reviewKeepBranch : m.reviewConfirm),
+        text: t(deliveryMode === "keep_branch" ? "reviewKeepBranch" : "reviewConfirm"),
         onPress: () => approve.mutate({ ...input, confirmTruncated: true }),
       },
     ]);
@@ -131,17 +130,17 @@ export function RunReview({
     );
   }
   return (
-    <Section title={t(m.reviewTitle)}>
+    <Section title={t("reviewTitle")}>
       <Body tone="muted">
-        {t(m.reviewHead)} · {headSha.slice(0, 12)}
+        {t("reviewHead")} · {headSha.slice(0, 12)}
       </Body>
       <NativeApprove
-        label={t(m.reviewApprove)}
+        label={t("reviewApprove")}
         disabled={busy || revising || !online}
         onPress={() => confirm("squash")}
       />
       <Action
-        label={t(m.reviewKeepBranch)}
+        label={t("reviewKeepBranch")}
         kind="secondary"
         disabled={busy || revising || !online}
         onPress={() => confirm("keep_branch")}
@@ -149,7 +148,7 @@ export function RunReview({
       {revising ? (
         <View style={{ gap: 8 }}>
           <Field
-            label={t(m.reviewFeedback)}
+            label={t("reviewFeedback")}
             value={feedback}
             onChangeText={(text) => draft.save({ title: "", text, runId: run.id })}
             multiline
@@ -158,12 +157,12 @@ export function RunReview({
           />
           <Action
             disabled={busy || (!comments.length && !prompt.safeParse(feedback).success)}
-            label={t(online ? m.reviewReject : m.offlineSaveDraft)}
+            label={t(online ? "reviewReject" : "offlineSaveDraft")}
             onPress={online ? sendBack : () => draft.save(draft.draft)}
           />
           <Action
             disabled={busy}
-            label={t(m.reviewCancel)}
+            label={t("reviewCancel")}
             kind="secondary"
             onPress={() => setRevising(false)}
           />
@@ -171,37 +170,37 @@ export function RunReview({
       ) : (
         <Action
           disabled={busy}
-          label={t(m.reviewReject)}
+          label={t("reviewReject")}
           kind="secondary"
           onPress={() => setRevising(true)}
         />
       )}
-      {!online && <Body tone="muted">{t(m.offlineDraft)}</Body>}
-      {online && draft.persisted && <Body tone="muted">{t(m.offlineReady)}</Body>}
-      {draft.failed && <Body tone="danger">{t(m.offlineSaveFailed)}</Body>}
+      {!online && <Body tone="muted">{t("offlineDraft")}</Body>}
+      {online && draft.persisted && <Body tone="muted">{t("offlineReady")}</Body>}
+      {draft.failed && <Body tone="danger">{t("offlineSaveFailed")}</Body>}
       {!!error && <Body tone="danger">{actionErrorMessage(error, locale)}</Body>}
     </Section>
   );
 }
 
 function OfflineFeedback({ runId }: { runId: string }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const draft = useOfflineDraft("feedback:" + runId);
   return (
-    <Section title={t(m.reviewFeedback)}>
-      <Body tone="muted">{t(m.offlineDraft)}</Body>
+    <Section title={t("reviewFeedback")}>
+      <Body tone="muted">{t("offlineDraft")}</Body>
       <Field
-        label={t(m.reviewFeedback)}
+        label={t("reviewFeedback")}
         multiline
         value={draft.draft.text}
         onChangeText={(text) => draft.save({ title: "", text, runId })}
       />
       <Action
-        label={t(m.offlineSaveDraft)}
+        label={t("offlineSaveDraft")}
         disabled={!draft.draft.text.trim()}
         onPress={() => draft.save(draft.draft)}
       />
-      {draft.failed && <Body tone="danger">{t(m.offlineSaveFailed)}</Body>}
+      {draft.failed && <Body tone="danger">{t("offlineSaveFailed")}</Body>}
     </Section>
   );
 }

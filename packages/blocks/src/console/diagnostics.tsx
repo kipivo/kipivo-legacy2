@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { diagnosticFrames, type DiagnosticEvent, type DiagnosticFrame } from "@kipivo/protocol";
 import type { KipivoClient } from "@kipivo/client/react";
 import { Checkbox } from "@kipivo/ui";
@@ -9,13 +8,13 @@ import { useConsolePrefs, useHydrateConsolePrefs } from "../store/console-prefs"
 
 export function DiagnosticsSetting() {
   useHydrateConsolePrefs();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const enabled = useConsolePrefs((state) => state.diagnosticsEnabled);
   const setEnabled = useConsolePrefs((state) => state.setDiagnosticsEnabled);
   return (
     <label className="flex cursor-pointer items-center gap-2 text-sm">
       <Checkbox checked={enabled} onCheckedChange={setEnabled} />
-      {t(m.usageDiagnostics)}
+      {t("usageDiagnostics")}
     </label>
   );
 }

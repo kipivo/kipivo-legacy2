@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations, useI18n } from "@kipivo/i18n";
 import { actionErrorMessage } from "@kipivo/i18n/errors";
 import type { DeliveryMode, RpcOutput } from "@kipivo/protocol";
 import { Badge, Button, Dialog, Textarea } from "@kipivo/ui";
@@ -8,10 +7,10 @@ import { parseChecks } from "./review-artifacts";
 
 type Artifact = RpcOutput["runs"]["listArtifacts"][number];
 const checkLabels = {
-  passed: m.checkPassed,
-  failed: m.checkFailed,
-  timeout: m.checkTimeout,
-};
+  passed: "checkPassed",
+  failed: "checkFailed",
+  timeout: "checkTimeout",
+} as const;
 
 export function HeadCommitBar({
   headSha,
@@ -22,16 +21,16 @@ export function HeadCommitBar({
   pending: boolean;
   onCopy?: () => void;
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   return (
     <div className="flex min-w-0 flex-wrap items-center gap-2">
-      <span className="text-xs font-semibold text-muted-foreground">{t(m.reviewHead)}</span>
+      <span className="text-xs font-semibold text-muted-foreground">{t("reviewHead")}</span>
       <code className="font-mono text-xs wrap-anywhere text-foreground" title={headSha}>
         {headSha.slice(0, 12)}
       </code>
       {onCopy && (
         <Button variant="ghost" size="sm" disabled={pending} onClick={onCopy}>
-          {t(m.reviewCopy)}
+          {t("reviewCopy")}
         </Button>
       )}
     </div>
@@ -39,11 +38,11 @@ export function HeadCommitBar({
 }
 
 export function Checks({ artifact }: { artifact?: Artifact }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const results = artifact && !artifact.truncated ? parseChecks(artifact.content) : null;
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <h3 className="mr-1 text-sm font-semibold">{t(m.reviewChecks)}</h3>
+      <h3 className="mr-1 text-sm font-semibold">{t("reviewChecks")}</h3>
       {results?.length ? (
         results.map((check, index) => (
           <Badge
@@ -57,7 +56,7 @@ export function Checks({ artifact }: { artifact?: Artifact }) {
       ) : (
         <span className="text-sm text-muted-foreground">
           {t(
-            !artifact ? m.reviewPendingChecks : results ? m.reviewNoChecks : m.reviewInvalidChecks,
+            !artifact ? "reviewPendingChecks" : results ? "reviewNoChecks" : "reviewInvalidChecks",
           )}
         </span>
       )}
@@ -82,7 +81,7 @@ export function RejectForm({
   onSubmit: () => void;
   onCancel: () => void;
 }) {
-  const { locale, t } = useLocale();
+  const { locale, t } = useI18n("app");
   const feedbackId = useId();
   return (
     <form
@@ -94,7 +93,7 @@ export function RejectForm({
       }}
     >
       <label htmlFor={feedbackId} className="text-sm font-semibold">
-        {t(m.reviewFeedback)}
+        {t("reviewFeedback")}
       </label>
       <Textarea
         id={feedbackId}
@@ -102,7 +101,7 @@ export function RejectForm({
         disabled={pending}
         value={feedback}
         onChange={(event) => onFeedbackChange(event.target.value)}
-        placeholder={t(m.reviewFeedbackPlaceholder)}
+        placeholder={t("reviewFeedbackPlaceholder")}
       />
       {error !== null && (
         <p role="alert" className="text-sm text-destructive">
@@ -111,10 +110,10 @@ export function RejectForm({
       )}
       <div className="flex flex-wrap justify-end gap-2">
         <Button disabled={pending} onClick={onCancel}>
-          {t(m.reviewCancel)}
+          {t("reviewCancel")}
         </Button>
         <Button variant="primary" type="submit" disabled={pending || !canSendBack}>
-          {t(m.reviewReject)}
+          {t("reviewReject")}
         </Button>
       </div>
     </form>
@@ -142,12 +141,12 @@ export function ReviewActionBar({
   onStartReject: () => void;
   onApprove: (mode: DeliveryMode) => void;
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   return (
     <div className="flex flex-wrap items-center gap-2 border-t border-border pt-3">
       {canReject && (
         <Button ref={rejectButtonRef} disabled={pending} onClick={onStartReject}>
-          {t(m.reviewReject)}
+          {t("reviewReject")}
         </Button>
       )}
       {canApprove && (
@@ -157,7 +156,7 @@ export function ReviewActionBar({
             disabled={pending}
             onClick={() => onApprove("keep_branch")}
           >
-            {t(m.reviewKeepBranch)}
+            {t("reviewKeepBranch")}
           </Button>
           <Button
             ref={approveButtonRef}
@@ -165,7 +164,7 @@ export function ReviewActionBar({
             disabled={pending}
             onClick={() => onApprove("squash")}
           >
-            {t(mergeFailed ? m.reviewRetryMerge : m.reviewApprove)}
+            {t(mergeFailed ? "reviewRetryMerge" : "reviewApprove")}
           </Button>
         </>
       )}
@@ -190,26 +189,26 @@ export function TruncatedApprovalDialog({
   onClose: () => void;
   onConfirm: () => void;
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   return (
     <Dialog
       returnFocus={returnFocus}
       open={open}
-      title={t(m.reviewTruncatedTitle)}
-      description={t(m.reviewTruncatedBody)}
+      title={t("reviewTruncatedTitle")}
+      description={t("reviewTruncatedBody")}
       onOpenChange={(nextOpen) => {
         if (!nextOpen) onClose();
       }}
     >
       <div className="flex flex-wrap justify-end gap-2">
-        <Button onClick={onClose}>{t(m.reviewCancel)}</Button>
+        <Button onClick={onClose}>{t("reviewCancel")}</Button>
         <Button variant="primary" disabled={pending} onClick={onConfirm}>
           {t(
             mode === "keep_branch"
-              ? m.reviewKeepBranch
+              ? "reviewKeepBranch"
               : mergeFailed
-                ? m.reviewConfirmRetry
-                : m.reviewConfirm,
+                ? "reviewConfirmRetry"
+                : "reviewConfirm",
           )}
         </Button>
       </div>

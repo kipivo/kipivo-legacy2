@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { Button } from "@kipivo/ui";
 import { useEffect, useId, useRef, type RefObject } from "react";
 import { useConsoleUi } from "../store/console-ui";
@@ -14,9 +13,9 @@ export function CommandTrigger({
   small: boolean;
   onOpen?: (trigger: HTMLButtonElement) => void;
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const openPalette = useConsoleUi((state) => state.openCommandPalette);
-  const commandLabel = t(m.paletteTitle);
+  const commandLabel = t("paletteTitle");
   return (
     <Button
       size="sm"
@@ -57,7 +56,7 @@ export function MobileNav({
   sidebar: SidebarData;
   resizeFocus: RefObject<HTMLButtonElement | null>;
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const drawerOpen = useConsoleUi((state) => state.drawerOpen);
   const setDrawerOpen = useConsoleUi((state) => state.setDrawerOpen);
   const openPalette = useConsoleUi((state) => state.openCommandPalette);
@@ -97,8 +96,8 @@ export function MobileNav({
     setDrawerOpen(false);
   }
 
-  const menuLabel = t(m.consoleOpenNavigation);
-  const closeLabel = t(m.consoleCloseNavigation);
+  const menuLabel = t("consoleOpenNavigation");
+  const closeLabel = t("consoleCloseNavigation");
 
   return (
     <>
@@ -139,7 +138,7 @@ export function MobileNav({
         }}
       >
         <h2 id={drawerTitleId} className="sr-only">
-          {t(m.consoleWorkspace)}
+          {t("consoleWorkspace")}
         </h2>
         {drawerOpen && (
           <WorkspaceSidebar

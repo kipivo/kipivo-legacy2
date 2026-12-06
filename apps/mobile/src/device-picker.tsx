@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import {
   ArrowDown01Icon,
   Cancel01Icon,
@@ -39,11 +38,11 @@ export function DeviceFilterProvider({ children }: { children: ReactNode }) {
 }
 
 export function useDeviceName() {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   return (device?: Device) =>
     device?.kind === "sandbox"
-      ? t(m.mobileCloudComputer)
-      : (device?.name ?? t(m.mobileAutomaticDevice));
+      ? t("mobileCloudComputer")
+      : (device?.name ?? t("mobileAutomaticDevice"));
 }
 
 export function DevicePicker() {
@@ -51,21 +50,21 @@ export function DevicePicker() {
   const { client, workspaceId } = useSession();
   const runners = useRunners(client, workspaceId);
   const theme = useTheme();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const sheet = useRef<BottomSheet>(null);
   const devices = runners.data ?? [];
   const current =
     typeof filter === "object" ? devices.find(({ id }) => id === filter.runnerId) : undefined;
   const label =
     filter === "sandbox"
-      ? t(m.mobileCloudComputer)
-      : (current?.name ?? t(filter === "all" ? m.mobileAllDevices : m.mobileChooseDevice));
+      ? t("mobileCloudComputer")
+      : (current?.name ?? t(filter === "all" ? "mobileAllDevices" : "mobileChooseDevice"));
 
   return (
     <>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`${t(m.mobileChooseDevice)}, ${label}`}
+        accessibilityLabel={`${t("mobileChooseDevice")}, ${label}`}
         onPress={() => sheet.current?.expand()}
         style={({ pressed }) => [
           styles.capsule,
@@ -115,7 +114,7 @@ function DevicePickerSheet({
   select: (choice: DeviceFilter) => void;
 }) {
   const theme = useTheme();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const insets = useSafeAreaInsets();
   const local = runners.filter(({ kind }) => kind === "local");
   return (
@@ -133,10 +132,10 @@ function DevicePickerSheet({
         ]}
       >
         <View style={styles.heading}>
-          <Heading>{t(m.mobileChooseDevice)}</Heading>
+          <Heading>{t("mobileChooseDevice")}</Heading>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={t(m.mobileDismiss)}
+            accessibilityLabel={t("mobileDismiss")}
             style={styles.dismiss}
             onPress={() => sheet.current?.close()}
           >
@@ -145,13 +144,13 @@ function DevicePickerSheet({
         </View>
         <GroupedCard>
           <GroupedRow
-            title={t(m.mobileAllDevices)}
+            title={t("mobileAllDevices")}
             icon={LaptopPhoneSyncIcon}
             selected={sameDevice(filter, "all")}
             onPress={() => select("all")}
           />
           <GroupedRow
-            title={t(m.mobileCloudComputer)}
+            title={t("mobileCloudComputer")}
             icon={CloudIcon}
             selected={sameDevice(filter, "sandbox")}
             onPress={() => select("sandbox")}
@@ -162,7 +161,7 @@ function DevicePickerSheet({
               <GroupedRow
                 key={runner.id}
                 title={runner.name}
-                detail={t(runner.online ? m.mobileOnline : m.mobileOffline)}
+                detail={t(runner.online ? "mobileOnline" : "mobileOffline")}
                 icon={LaptopIcon}
                 selected={sameDevice(filter, choice)}
                 onPress={() => select(choice)}
@@ -175,11 +174,11 @@ function DevicePickerSheet({
         ) : error ? (
           <LoadError />
         ) : (
-          local.length === 0 && <Body tone="muted">{t(m.mobileNoRunners)}</Body>
+          local.length === 0 && <Body tone="muted">{t("mobileNoRunners")}</Body>
         )}
         <Action
           kind="secondary"
-          label={t(m.mobileRefreshDevices)}
+          label={t("mobileRefreshDevices")}
           disabled={refreshing}
           onPress={refresh}
         />

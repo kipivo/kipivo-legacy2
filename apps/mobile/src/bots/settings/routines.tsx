@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import type { RpcInput } from "@kipivo/protocol";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
@@ -19,9 +18,9 @@ import { changedRoutineFields, type Routine, type RoutineFields } from "./routin
 import { RoutineEditor } from "./routine-editor";
 
 const modeLabels = {
-  in_chat: m.routineModeInChat,
-  alongside: m.routineModeAlongside,
-};
+  in_chat: "routineModeInChat",
+  alongside: "routineModeAlongside",
+} as const;
 
 export function RoutineSettings({
   client,
@@ -29,7 +28,7 @@ export function RoutineSettings({
   botId,
   canEnable,
 }: BotSettingsProps & { canEnable: boolean }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const confirmRemove = useConfirmRemove();
   const [editing, setEditing] = useState<Routine | null | undefined>();
   const query = useQuery(client.queries.routines(workspaceId, botId));
@@ -73,10 +72,10 @@ export function RoutineSettings({
   return (
     <>
       <Section>
-        <Body tone="muted">{t(m.botSettingsRoutinesHint)}</Body>
-        {!canEnable && <Body tone="muted">{t(m.routineProjectRequired)}</Body>}
+        <Body tone="muted">{t("botSettingsRoutinesHint")}</Body>
+        {!canEnable && <Body tone="muted">{t("routineProjectRequired")}</Body>}
         <Action
-          label={t(m.routineAdd)}
+          label={t("routineAdd")}
           disabled={busy}
           onPress={() => {
             save.reset();
@@ -84,14 +83,14 @@ export function RoutineSettings({
           }}
         />
       </Section>
-      <SettingsList query={query} empty={t(m.routineEmpty)}>
+      <SettingsList query={query} empty={t("routineEmpty")}>
         {(routines) =>
           routines.map((routine) => (
             <SettingsItem key={routine.id}>
               <Heading>{routine.name}</Heading>
               <SettingsActions>
                 <Badge
-                  label={t(routine.enabled ? m.routineEnabled : m.routineDisabled)}
+                  label={t(routine.enabled ? "routineEnabled" : "routineDisabled")}
                   tone={routine.enabled ? "positive" : "muted"}
                 />
                 <Badge label={t(modeLabels[routine.mode])} />
@@ -102,21 +101,21 @@ export function RoutineSettings({
               <SelectableSetting>{routine.prompt}</SelectableSetting>
               {routine.nextRunAt && (
                 <SettingsDate
-                  label={t(m.routineNextRun)}
+                  label={t("routineNextRun")}
                   iso={routine.nextRunAt}
                   timeZone={routine.timezone}
                 />
               )}
               {routine.lastRunAt && (
                 <SettingsDate
-                  label={t(m.routineLastRun)}
+                  label={t("routineLastRun")}
                   iso={routine.lastRunAt}
                   timeZone={routine.timezone}
                 />
               )}
               {routine.endsAt && (
                 <SettingsDate
-                  label={t(m.routineEnds)}
+                  label={t("routineEnds")}
                   iso={routine.endsAt}
                   timeZone={routine.timezone}
                 />
@@ -127,7 +126,7 @@ export function RoutineSettings({
               <SettingsError error={remove.variables === routine.id ? remove.error : null} />
               <SettingsActions>
                 <Action
-                  label={t(m.botSettingsEdit)}
+                  label={t("botSettingsEdit")}
                   kind="secondary"
                   disabled={busy}
                   onPress={() => {
@@ -138,10 +137,10 @@ export function RoutineSettings({
                 <Action
                   label={t(
                     update.isPending && update.variables.routineId === routine.id
-                      ? m.botSettingsSaving
+                      ? "botSettingsSaving"
                       : routine.enabled
-                        ? m.routinePause
-                        : m.routineEnable,
+                        ? "routinePause"
+                        : "routineEnable",
                   )}
                   kind="secondary"
                   disabled={busy || (!routine.enabled && !canEnable)}
@@ -152,13 +151,13 @@ export function RoutineSettings({
                 <Action
                   label={t(
                     remove.isPending && remove.variables === routine.id
-                      ? m.botSettingsRemoving
-                      : m.routineRemove,
+                      ? "botSettingsRemoving"
+                      : "routineRemove",
                   )}
                   kind="secondary"
                   disabled={busy}
                   onPress={() =>
-                    confirmRemove(t(m.routineRemove), t(m.routineRemoveHint), () =>
+                    confirmRemove(t("routineRemove"), t("routineRemoveHint"), () =>
                       remove.mutate(routine.id),
                     )
                   }

@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { keys } from "@kipivo/client/react";
 import { Button, Checkbox } from "@kipivo/ui";
 import { Cancel01Icon, Icon } from "@kipivo/ui/icons";
@@ -8,22 +7,22 @@ import { useState } from "react";
 import { useHost, type LocalRepositoryCandidate } from "../host";
 
 const feedbackMessages = {
-  scanFailed: m.projectScanFailed,
-  linkFailed: m.projectLinkFailed,
-  linkSucceeded: m.projectLinkSucceeded,
-};
+  scanFailed: "projectScanFailed",
+  linkFailed: "projectLinkFailed",
+  linkSucceeded: "projectLinkSucceeded",
+} as const;
 type Feedback = keyof typeof feedbackMessages;
 
 export function useRepositoryScan(workspaceId: string) {
   const { scanLocalRepositories, bindScannedRepositories } = useHost();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const cache = useQueryClient();
   const [rows, setRows] = useState<LocalRepositoryCandidate[]>();
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [pending, setPending] = useState(false);
   const [feedback, setFeedback] = useState<Feedback>();
   const available = Boolean(scanLocalRepositories && bindScannedRepositories);
-  const title = t(m.projectScanLocal);
+  const title = t("projectScanLocal");
 
   async function scan() {
     if (!scanLocalRepositories) return;
@@ -85,7 +84,7 @@ export function useRepositoryScan(workspaceId: string) {
 }
 
 export function RepositoryScanResults({ scan }: { scan: ReturnType<typeof useRepositoryScan> }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   if (!scan.available || (scan.rows === undefined && !scan.feedback)) return null;
 
   return (
@@ -96,14 +95,14 @@ export function RepositoryScanResults({ scan }: { scan: ReturnType<typeof useRep
           size="sm"
           variant="ghost"
           className="size-7 px-0 text-muted-foreground hover:text-foreground"
-          aria-label={t(m.approvalCancel)}
+          aria-label={t("approvalCancel")}
           onClick={scan.dismiss}
         >
           <Icon icon={Cancel01Icon} size={15} aria-hidden />
         </Button>
       </div>
       {scan.rows?.length === 0 && !scan.feedback && (
-        <p className="text-sm text-muted-foreground">{t(m.projectScanNoResults)}</p>
+        <p className="text-sm text-muted-foreground">{t("projectScanNoResults")}</p>
       )}
       {!!scan.rows?.length && (
         <ul className="divide-y divide-border/70">
@@ -118,7 +117,7 @@ export function RepositoryScanResults({ scan }: { scan: ReturnType<typeof useRep
                 <span className="min-w-0 flex-1 wrap-anywhere">{label}</span>
                 {!ready && (
                   <span className="shrink-0 text-xs text-muted-foreground">
-                    {t(m.projectScanUnready)}
+                    {t("projectScanUnready")}
                   </span>
                 )}
               </label>
@@ -146,7 +145,7 @@ export function RepositoryScanResults({ scan }: { scan: ReturnType<typeof useRep
             onClick={() => void scan.bind()}
             disabled={scan.pending || !scan.selected.size}
           >
-            {t(m.projectBindSelected)}
+            {t("projectBindSelected")}
           </Button>
         )}
       </div>

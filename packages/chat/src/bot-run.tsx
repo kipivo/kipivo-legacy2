@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { RunControls, ApprovalCard } from "@kipivo/blocks/chat-support";
 import { keys, useRealtime } from "@kipivo/client/react";
 import { Button, Notice, OverlayContainer } from "@kipivo/ui";
@@ -29,7 +28,7 @@ export function RunCard({
   onOpen: (run: RunSelection) => void;
 }) {
   const { client } = useConsole();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const detail = useQuery(client.queries.run(workspaceId, run.id));
   const previousLiveStatus = useRef(liveStatus);
   const { refetch } = detail;
@@ -56,7 +55,7 @@ export function RunCard({
           className="shrink-0 text-muted-foreground"
         />
         <span className="grid min-w-0 flex-1 gap-0.5">
-          <span className="sr-only">{t(m.botRunDetails)}</span>
+          <span className="sr-only">{t("botRunDetails")}</span>
           <span className="truncate font-medium" title={run.title}>
             {run.title}
           </span>
@@ -86,7 +85,7 @@ export function RunCard({
     >
       <span className="min-w-0 grow break-words">
         <span className="mb-0.5 block text-xs font-medium text-muted-foreground">
-          {t(m.botRunDetails)}
+          {t("botRunDetails")}
         </span>
         <span className="block wrap-anywhere">{run.title}</span>
         {detail.data && (
@@ -119,7 +118,7 @@ export function RunInspector({
   onClose: () => void;
 }) {
   const { client, onForeground } = useConsole();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const cache = useQueryClient();
   const [runId, setRunId] = useState(selection.id);
   const run = useQuery(client.queries.run(workspaceId, runId));
@@ -202,17 +201,17 @@ export function RunInspector({
       <OverlayContainer.Provider value={workbench ? dialogRef : undefined}>
         <header className="flex shrink-0 items-center justify-between gap-3 border-b border-border px-4 py-3">
           <h2 id={titleId} className="min-w-0 text-base font-semibold wrap-anywhere">
-            {runId === selection.id ? selection.title : t(m.botRunDetails)}
+            {runId === selection.id ? selection.title : t("botRunDetails")}
           </h2>
           <Button ref={closeRef} size="sm" variant="ghost" onClick={dismiss}>
-            {t(m.botCloseRunDetails)}
+            {t("botCloseRunDetails")}
           </Button>
         </header>
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-3 sm:p-4">
           <div className="grid min-w-0 gap-3">
             {run.isError || events.isError || artifacts.isError || reviewComments.isError ? (
-              <Notice retry={refresh} retryLabel={t(m.commonTryAgain)}>
-                {t(m.botLoadRunFailed)}
+              <Notice retry={refresh} retryLabel={t("commonTryAgain")}>
+                {t("botLoadRunFailed")}
               </Notice>
             ) : (
               <>

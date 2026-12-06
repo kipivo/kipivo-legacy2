@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations, type AppStaticMessageKey } from "@kipivo/i18n";
 import {
   ArrowRight01Icon,
   BotIcon,
@@ -21,34 +20,34 @@ type WelcomeBot = Pick<RpcOutput["bots"]["get"], "name" | "rolePrompt" | "defaul
 type StarterSpec = {
   id: string;
   icon: MobileIconData;
-  title: typeof m.botStarterExploreTitle;
-  prompt: typeof m.botStarterExplorePrompt;
+  title: AppStaticMessageKey;
+  prompt: AppStaticMessageKey;
 };
 
 const projectStarters: readonly StarterSpec[] = [
   {
     id: "explore",
     icon: Search01Icon,
-    title: m.botStarterExploreTitle,
-    prompt: m.botStarterExplorePrompt,
+    title: "botStarterExploreTitle",
+    prompt: "botStarterExplorePrompt",
   },
   {
     id: "fix",
     icon: Wrench01Icon,
-    title: m.botStarterFixTitle,
-    prompt: m.botStarterFixPrompt,
+    title: "botStarterFixTitle",
+    prompt: "botStarterFixPrompt",
   },
   {
     id: "review",
     icon: GitBranchIcon,
-    title: m.botStarterReviewTitle,
-    prompt: m.botStarterReviewPrompt,
+    title: "botStarterReviewTitle",
+    prompt: "botStarterReviewPrompt",
   },
   {
     id: "plan",
     icon: DashboardSquare01Icon,
-    title: m.botStarterPlanTitle,
-    prompt: m.botStarterPlanPrompt,
+    title: "botStarterPlanTitle",
+    prompt: "botStarterPlanPrompt",
   },
 ];
 
@@ -56,20 +55,20 @@ const generalStarters: readonly StarterSpec[] = [
   {
     id: "breakdown",
     icon: CheckListIcon,
-    title: m.botStarterBreakDownTitle,
-    prompt: m.botStarterBreakDownPrompt,
+    title: "botStarterBreakDownTitle",
+    prompt: "botStarterBreakDownPrompt",
   },
   {
     id: "draft",
     icon: PencilEdit02Icon,
-    title: m.botStarterDraftTitle,
-    prompt: m.botStarterDraftPrompt,
+    title: "botStarterDraftTitle",
+    prompt: "botStarterDraftPrompt",
   },
   {
     id: "summarize",
     icon: File01Icon,
-    title: m.botStarterSummarizeTitle,
-    prompt: m.botStarterSummarizePrompt,
+    title: "botStarterSummarizeTitle",
+    prompt: "botStarterSummarizePrompt",
   },
 ];
 
@@ -82,21 +81,21 @@ export function BotWelcome({
   projectName?: string;
   onPickPrompt: (prompt: string) => void;
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const theme = useTheme();
   const starters = bot.defaultProjectId ? projectStarters : generalStarters;
   const hint = projectName
-    ? t(m.botWelcomeProjectHint, { project: projectName })
-    : t(m.botWelcomeGeneralHint);
+    ? t("botWelcomeProjectHint", { project: projectName })
+    : t("botWelcomeGeneralHint");
 
   return (
-    <View accessibilityLabel={t(m.botEmptyMessages)} style={styles.root}>
+    <View accessibilityLabel={t("botEmptyMessages")} style={styles.root}>
       <View style={styles.hero}>
         <View style={[styles.badge, { backgroundColor: theme.panel, borderColor: theme.line }]}>
           <MobileIcon icon={BotIcon} size={22} color={theme.ink} />
         </View>
         <Text style={[styles.title, { color: theme.ink }]}>
-          {t(m.botWelcomeTitle, { name: bot.name })}
+          {t("botWelcomeTitle", { name: bot.name })}
         </Text>
         <Text numberOfLines={3} style={[styles.subtitle, { color: theme.muted }]}>
           {bot.rolePrompt?.trim() || hint}
@@ -104,7 +103,7 @@ export function BotWelcome({
       </View>
 
       <View style={styles.startersSection}>
-        <Text style={[styles.sectionLabel, { color: theme.muted }]}>{t(m.botWelcomeStarters)}</Text>
+        <Text style={[styles.sectionLabel, { color: theme.muted }]}>{t("botWelcomeStarters")}</Text>
         <View style={styles.list}>
           {starters.map((starter) => {
             const promptText = t(starter.prompt);

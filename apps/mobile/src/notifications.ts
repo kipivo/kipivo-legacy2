@@ -1,4 +1,5 @@
 import { updateRunProgress } from "./run-progress";
+import { getAppTranslator } from "@kipivo/i18n/sync";
 import type { KipivoRpc } from "@kipivo/client";
 import {
   approvalActionCategory,
@@ -15,11 +16,6 @@ import * as Notifications from "expo-notifications";
 import * as TaskManager from "expo-task-manager";
 import { createTransport } from "@kipivo/client";
 import { apiUrl, getSessionBearer } from "./auth";
-import {
-  activityPendingApprovals,
-  approvalQuickAllow,
-  approvalReject,
-} from "@kipivo/i18n/messages";
 import * as SecureStore from "expo-secure-store";
 import { useEffect, useRef } from "react";
 import { Platform } from "react-native";
@@ -102,15 +98,19 @@ async function configureApprovalActions(locale: "zh" | "en") {
   await Notifications.setNotificationCategoryAsync(approvalActionCategory, [
     {
       identifier: "kipivo-approve",
-      buttonTitle: approvalQuickAllow({}, { locale }),
+      buttonTitle: getAppTranslator(locale)("approvalQuickAllow"),
       options,
     },
-    { identifier: "kipivo-reject", buttonTitle: approvalReject({}, { locale }), options },
+    {
+      identifier: "kipivo-reject",
+      buttonTitle: getAppTranslator(locale)("approvalReject"),
+      options,
+    },
   ]);
   if (platform === "android") {
     await Notifications.registerTaskAsync(actionTask);
     await Notifications.setNotificationChannelAsync(approvalPushChannel, {
-      name: activityPendingApprovals({}, { locale }),
+      name: getAppTranslator(locale)("activityPendingApprovals"),
       importance: Notifications.AndroidImportance.HIGH,
     });
     await Notifications.setNotificationChannelAsync(runPushChannel, {

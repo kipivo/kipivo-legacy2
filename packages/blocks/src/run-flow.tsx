@@ -1,15 +1,14 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations, type AppStaticMessageKey } from "@kipivo/i18n";
 import { runFlowMode, type RunFlowMode } from "@kipivo/protocol";
 import { Select } from "@kipivo/ui";
 import { useId } from "react";
 import { useConsolePrefs, useHydrateConsolePrefs } from "./store/console-prefs";
 
 const flowLabels = {
-  run: m.runFlowRun,
-  analyze_then_do: m.runFlowAnalyzeThenDo,
-  wait_for_go: m.runFlowWaitForGo,
-} satisfies Record<RunFlowMode, typeof m.runFlowRun>;
+  run: "runFlowRun",
+  analyze_then_do: "runFlowAnalyzeThenDo",
+  wait_for_go: "runFlowWaitForGo",
+} satisfies Record<RunFlowMode, AppStaticMessageKey>;
 
 export function useRunFlowPreference(modes: readonly RunFlowMode[]) {
   useHydrateConsolePrefs();
@@ -32,13 +31,13 @@ export function RunFlowSelect({
   compact?: boolean;
 }) {
   const id = useId();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   if (modes.length < 2) return null;
   return (
     <Select
       id={id}
-      label={compact ? undefined : t(m.runFlowLabel)}
-      aria-label={compact ? t(m.runFlowLabel) : undefined}
+      label={compact ? undefined : t("runFlowLabel")}
+      aria-label={compact ? t("runFlowLabel") : undefined}
       size={compact ? "sm" : undefined}
       className={compact ? "w-auto" : undefined}
       disabled={disabled}

@@ -1,5 +1,5 @@
-import * as m from "@kipivo/i18n/messages";
 import { createServerFn, createServerOnlyFn } from "@tanstack/react-start";
+import { getPublicTranslator } from "@kipivo/i18n";
 import type { Locale } from "@kipivo/i18n/runtime";
 import { getServerEnv } from "../../env.server";
 
@@ -46,13 +46,14 @@ export const loadPublicSettings = createServerFn().handler(() => {
 
 export function publicHead(locale: Locale, page: PublicPage, origin?: string) {
   const copy = {
-    home: [m.publicHeadline, m.publicDescription],
-    privacy: [m.publicPrivacyTitle, m.publicPrivacyIntro],
-    terms: [m.publicTermsTitle, m.publicTermsIntro],
+    home: ["publicHeadline", "publicDescription"],
+    privacy: ["publicPrivacyTitle", "publicPrivacyIntro"],
+    terms: ["publicTermsTitle", "publicTermsIntro"],
   } as const;
   const [heading, summary] = copy[page];
-  const title = `${heading({}, { locale })} · Kipivo`;
-  const description = summary({}, { locale });
+  const t = getPublicTranslator(locale);
+  const title = `${t(heading)} · Kipivo`;
+  const description = t(summary);
   const url = (path: string) => (origin ? new URL(path, origin).href : path);
   return {
     meta: [

@@ -1,7 +1,5 @@
-import * as m from "@kipivo/i18n/messages";
-import { attachmentRemove, attachmentOpen, attachmentFileInfo } from "@kipivo/i18n/messages";
 import { actionErrorMessage } from "@kipivo/i18n/errors";
-import { useLocale } from "@kipivo/i18n";
+import { useTranslations, useI18n } from "@kipivo/i18n";
 import {
   attachmentMime,
   maxAttachmentCount,
@@ -46,7 +44,7 @@ async function photo(asset: ImagePickerAsset): Promise<Candidate> {
 
 export function useAttachments() {
   const { client, workspaceId } = useSession();
-  const { locale, t } = useLocale();
+  const { locale, t } = useI18n("app");
   const [files, setFiles] = useState<FileMetadata[]>([]);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string>();
@@ -68,7 +66,7 @@ export function useAttachments() {
         if (!result.canceled) selected = result.assets;
       } else {
         if (source === "camera" && !(await requestCameraPermissionsAsync()).granted) {
-          setError(t(m.attachmentCameraPermission));
+          setError(t("attachmentCameraPermission"));
           return;
         }
         const result = await (source === "camera"
@@ -85,7 +83,7 @@ export function useAttachments() {
         total > maxRunAttachmentBytes ||
         list.some(({ file, mime }) => !mime.success || file.size < 1 || file.size > maxFileBytes)
       ) {
-        setError(t(m.attachmentInvalid));
+        setError(t("attachmentInvalid"));
         return;
       }
       for (const { filename, mime, file } of list) {
@@ -118,25 +116,25 @@ export function AttachmentPicker({
   selection: ReturnType<typeof useAttachments>;
   disabled?: boolean;
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   return (
     <View style={styles.list}>
       <View style={styles.actions}>
         <Action
           kind="secondary"
-          label={t(m.attachmentChoose)}
+          label={t("attachmentChoose")}
           disabled={disabled || selection.busy}
           onPress={() => void selection.pick("document")}
         />
         <Action
           kind="secondary"
-          label={t(m.attachmentPhotos)}
+          label={t("attachmentPhotos")}
           disabled={disabled || selection.busy}
           onPress={() => void selection.pick("photo")}
         />
         <Action
           kind="secondary"
-          label={t(m.attachmentCamera)}
+          label={t("attachmentCamera")}
           disabled={disabled || selection.busy}
           onPress={() => void selection.pick("camera")}
         />
@@ -145,12 +143,12 @@ export function AttachmentPicker({
         <Action
           key={file.id}
           kind="secondary"
-          label={t(attachmentRemove, { name: file.filename })}
+          label={t("attachmentRemove", { name: file.filename })}
           disabled={disabled || selection.busy}
           onPress={() => selection.remove(file.id)}
         />
       ))}
-      {selection.busy && <Body tone="muted">{t(m.attachmentUploading)}</Body>}
+      {selection.busy && <Body tone="muted">{t("attachmentUploading")}</Body>}
       {selection.error && <Body tone="danger">{selection.error}</Body>}
     </View>
   );
@@ -169,7 +167,7 @@ export function AttachmentList({ ids }: { ids?: readonly string[] }) {
 
 export function Attachment({ id, entry }: { id: string; entry?: FileMetadata }) {
   const { client, workspaceId } = useSession();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const metadata = useQuery({
     queryKey: ["file", workspaceId, id],
     queryFn: ({ signal }) => client.files.metadata(id, signal),
@@ -207,7 +205,7 @@ export function Attachment({ id, entry }: { id: string; entry?: FileMetadata }) 
     }
   }
 
-  if (metadata.isError) return <Body tone="danger">{t(m.attachmentUnavailable)}</Body>;
+  if (metadata.isError) return <Body tone="danger">{t("attachmentUnavailable")}</Body>;
   if (!file) return null;
   return (
     <View style={styles.list}>
@@ -222,14 +220,14 @@ export function Attachment({ id, entry }: { id: string; entry?: FileMetadata }) 
       )}
       <Action
         kind="secondary"
-        label={t(attachmentOpen, { name: file.filename })}
+        label={t("attachmentOpen", { name: file.filename })}
         disabled={busy}
         onPress={() => void open(file)}
       />
       <Body tone="muted">
-        {t(attachmentFileInfo, { type: file.mimeType, size: Math.ceil(file.sizeBytes / 1024) })}
+        {t("attachmentFileInfo", { type: file.mimeType, size: Math.ceil(file.sizeBytes / 1024) })}
       </Body>
-      {error && <Body tone="danger">{t(m.attachmentUnavailable)}</Body>}
+      {error && <Body tone="danger">{t("attachmentUnavailable")}</Body>}
     </View>
   );
 }

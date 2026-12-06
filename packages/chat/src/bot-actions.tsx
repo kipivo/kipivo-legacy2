@@ -1,7 +1,6 @@
 import { keys } from "@kipivo/client/react";
-import { useLocale } from "@kipivo/i18n";
+import { useI18n } from "@kipivo/i18n";
 import { actionErrorMessage } from "@kipivo/i18n/errors";
-import * as m from "@kipivo/i18n/messages";
 import { botFields, type RpcInput, type RpcOutput } from "@kipivo/protocol";
 import {
   AlertDialog,
@@ -67,7 +66,7 @@ export function BotActionsMenu({
     client,
     navigation: { navigate },
   } = useConsole();
-  const { locale, t } = useLocale();
+  const { locale, t } = useI18n("app");
   const toast = useToast();
   const cache = useQueryClient();
   const trigger = useRef<HTMLButtonElement>(null);
@@ -91,7 +90,7 @@ export function BotActionsMenu({
     onError: (error) =>
       toast({
         kind: "error",
-        title: t(m.botOrganizeFailed),
+        title: t("botOrganizeFailed"),
         description: actionErrorMessage(error, locale),
       }),
   });
@@ -101,13 +100,13 @@ export function BotActionsMenu({
     onSuccess: (updated) => {
       cache.setQueryData(client.queries.bot(workspaceId, updated.id).queryKey, updated);
       void cache.invalidateQueries({ queryKey: keys.workspace(workspaceId) });
-      toast({ title: t(m.botUpdated) });
+      toast({ title: t("botUpdated") });
       setEditOpen(false);
     },
     onError: (error) =>
       toast({
         kind: "error",
-        title: t(m.botUpdateFailed),
+        title: t("botUpdateFailed"),
         description: actionErrorMessage(error, locale),
       }),
   });
@@ -116,7 +115,7 @@ export function BotActionsMenu({
     mutationFn: () =>
       client.rpc.bots.create({
         workspaceId,
-        name: duplicateBotName(bot.name, t(m.botCopySuffix)),
+        name: duplicateBotName(bot.name, t("botCopySuffix")),
         rolePrompt: bot.rolePrompt,
         defaultProjectId: bot.defaultProjectId,
         defaultExecutor: bot.defaultExecutor,
@@ -133,14 +132,14 @@ export function BotActionsMenu({
         created,
       ]);
       void cache.invalidateQueries({ queryKey: keys.workspace(workspaceId) });
-      toast({ title: t(m.botDuplicated) });
+      toast({ title: t("botDuplicated") });
       onNavigate?.();
       void navigate(consolePaths.bot(workspaceId, created.id));
     },
     onError: (error) =>
       toast({
         kind: "error",
-        title: t(m.botDuplicateFailed),
+        title: t("botDuplicateFailed"),
         description: actionErrorMessage(error, locale),
       }),
   });
@@ -156,7 +155,7 @@ export function BotActionsMenu({
     onError: (error) =>
       toast({
         kind: "error",
-        title: t(m.settingsFailed),
+        title: t("settingsFailed"),
         description: actionErrorMessage(error, locale),
       }),
   });
@@ -171,7 +170,7 @@ export function BotActionsMenu({
       );
       cache.removeQueries({ queryKey: client.queries.bot(workspaceId, bot.id).queryKey });
       void cache.invalidateQueries({ queryKey: keys.workspace(workspaceId) });
-      toast({ title: t(m.botDeleted) });
+      toast({ title: t("botDeleted") });
       setDeleteOpen(false);
       if (bot.id === currentBotId) {
         onNavigate?.();
@@ -184,7 +183,7 @@ export function BotActionsMenu({
     onError: (error) =>
       toast({
         kind: "error",
-        title: t(m.botDeleteFailed),
+        title: t("botDeleteFailed"),
         description: actionErrorMessage(error, locale),
       }),
   });
@@ -206,8 +205,8 @@ export function BotActionsMenu({
               size="sm"
               variant="ghost"
               disabled={busy}
-              aria-label={t(m.botThreadActions, { name: bot.name })}
-              title={t(m.botThreadActions, { name: bot.name })}
+              aria-label={t("botThreadActions", { name: bot.name })}
+              title={t("botThreadActions", { name: bot.name })}
               className={triggerClassName}
             >
               <Icon icon={MoreHorizontalCircle01Icon} size={iconSize} aria-hidden />
@@ -225,20 +224,20 @@ export function BotActionsMenu({
             }}
           >
             <Icon icon={PencilEdit02Icon} size={15} aria-hidden />
-            {t(m.botEdit)}
+            {t("botEdit")}
           </DropdownMenuItem>
           <DropdownMenuItem
             onClick={() => organize.mutate({ botId: bot.id, pinned: !bot.pinnedAt })}
           >
             <Icon icon={bot.pinnedAt ? PinOffIcon : PinIcon} size={15} aria-hidden />
-            {t(bot.pinnedAt ? m.botUnpin : m.botPin)}
+            {t(bot.pinnedAt ? "botUnpin" : "botPin")}
           </DropdownMenuItem>
           {snoozed ? (
             <DropdownMenuItem
               onClick={() => organize.mutate({ botId: bot.id, snoozedUntil: null })}
             >
               <Icon icon={Clock01Icon} size={15} aria-hidden />
-              {t(m.botUnsnooze)}
+              {t("botUnsnooze")}
             </DropdownMenuItem>
           ) : (
             <>
@@ -251,7 +250,7 @@ export function BotActionsMenu({
                 }
               >
                 <Icon icon={Clock01Icon} size={15} aria-hidden />
-                {t(m.botSnooze)}
+                {t("botSnooze")}
               </DropdownMenuItem>
               <DropdownMenuItem
                 onClick={() =>
@@ -262,18 +261,18 @@ export function BotActionsMenu({
                 }
               >
                 <Icon icon={Clock01Icon} size={15} aria-hidden />
-                {t(m.botSnoozeTomorrow)}
+                {t("botSnoozeTomorrow")}
               </DropdownMenuItem>
             </>
           )}
           <DropdownMenuSeparator className="my-1" />
           <DropdownMenuItem onClick={() => duplicate.mutate()}>
             <Icon icon={Copy01Icon} size={15} aria-hidden />
-            {t(m.botDuplicate)}
+            {t("botDuplicate")}
           </DropdownMenuItem>
           <DropdownMenuItem onClick={() => exportTemplate.mutate()}>
             <Icon icon={Download01Icon} size={15} aria-hidden />
-            {t(m.templateExport)}
+            {t("templateExport")}
           </DropdownMenuItem>
           <DropdownMenuSeparator className="my-1" />
           <DropdownMenuItem
@@ -284,13 +283,13 @@ export function BotActionsMenu({
             }}
           >
             <Icon icon={Delete02Icon} size={15} aria-hidden />
-            {t(m.botDelete)}
+            {t("botDelete")}
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
 
       <Dialog
-        title={t(m.botEdit)}
+        title={t("botEdit")}
         open={editOpen}
         onOpenChange={(next) => {
           if (!update.isPending) setEditOpen(next);
@@ -315,7 +314,7 @@ export function BotActionsMenu({
         >
           <div className="grid gap-1.5">
             <label htmlFor={`${editFormId}-name`} className="text-sm font-medium">
-              {t(m.botName)}
+              {t("botName")}
             </label>
             <Input
               id={`${editFormId}-name`}
@@ -329,7 +328,7 @@ export function BotActionsMenu({
           </div>
           <div className="grid gap-1.5">
             <label htmlFor={`${editFormId}-prompt`} className="text-sm font-medium">
-              {t(m.botInstructions)}
+              {t("botInstructions")}
             </label>
             <Textarea
               id={`${editFormId}-prompt`}
@@ -343,11 +342,11 @@ export function BotActionsMenu({
             />
           </div>
           <Select
-            label={t(m.botDefaultProject)}
+            label={t("botDefaultProject")}
             value={projectId}
             disabled={update.isPending}
             items={[
-              { value: "", label: t(m.botNoDefaultProject) },
+              { value: "", label: t("botNoDefaultProject") },
               ...(projects.data ?? []).map((item) => ({ value: item.id, label: item.name })),
             ]}
             onValueChange={setProjectId}
@@ -359,7 +358,7 @@ export function BotActionsMenu({
               disabled={update.isPending}
               onClick={() => setEditOpen(false)}
             >
-              {t(m.botSettingsCancel)}
+              {t("botSettingsCancel")}
             </Button>
             <Button
               type="submit"
@@ -367,15 +366,15 @@ export function BotActionsMenu({
               variant="primary"
               disabled={update.isPending || !name.trim() || !rolePrompt.trim()}
             >
-              {t(m.settingsSave)}
+              {t("settingsSave")}
             </Button>
           </div>
         </form>
       </Dialog>
 
       <AlertDialog
-        title={t(m.botDelete)}
-        description={t(m.botDeleteConfirm, { name: bot.name })}
+        title={t("botDelete")}
+        description={t("botDeleteConfirm", { name: bot.name })}
         open={deleteOpen}
         onOpenChange={(next) => {
           if (!remove.isPending) setDeleteOpen(next);
@@ -389,7 +388,7 @@ export function BotActionsMenu({
             disabled={remove.isPending}
             onClick={() => setDeleteOpen(false)}
           >
-            {t(m.botSettingsCancel)}
+            {t("botSettingsCancel")}
           </Button>
           <Button
             size="sm"
@@ -397,7 +396,7 @@ export function BotActionsMenu({
             disabled={remove.isPending}
             onClick={() => remove.mutate()}
           >
-            {t(m.botDelete)}
+            {t("botDelete")}
           </Button>
         </div>
       </AlertDialog>

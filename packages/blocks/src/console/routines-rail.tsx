@@ -1,6 +1,5 @@
-import { useLocale } from "@kipivo/i18n";
+import { useI18n } from "@kipivo/i18n";
 import { actionErrorMessage } from "@kipivo/i18n/errors";
-import * as m from "@kipivo/i18n/messages";
 import type { RpcOutput } from "@kipivo/protocol";
 import {
   Button,
@@ -44,7 +43,7 @@ export function RoutinesRail({
   onSelectRoutine: (routineId: string) => void;
   onSelectReport: (reportId: string) => void;
 }) {
-  const { t, locale } = useLocale();
+  const { t, locale } = useI18n("app");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
   const [searchOpen, setSearchOpen] = useState(false);
   const [search, setSearch] = useState("");
@@ -80,7 +79,7 @@ export function RoutinesRail({
             onClick={onWelcome}
             className="truncate text-left text-base font-semibold tracking-tight text-foreground hover:opacity-80"
           >
-            {t(m.routinesTitle)}
+            {t("routinesTitle")}
           </button>
           <div className="flex items-center gap-0.5">
             <DropdownMenu>
@@ -94,8 +93,8 @@ export function RoutinesRail({
                         ? "text-muted-foreground hover:text-foreground"
                         : "bg-accent text-foreground"
                     }`}
-                    aria-label={t(m.routinesFilterAll)}
-                    title={t(m.routinesFilterAll)}
+                    aria-label={t("routinesFilterAll")}
+                    title={t("routinesFilterAll")}
                   >
                     <Icon icon={SlidersHorizontalIcon} size={14} aria-hidden />
                   </Button>
@@ -103,13 +102,13 @@ export function RoutinesRail({
               />
               <DropdownMenuContent align="end">
                 <DropdownMenuItem onClick={() => setStatusFilter("all")}>
-                  {t(m.routinesFilterAll)}
+                  {t("routinesFilterAll")}
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => setStatusFilter("enabled")}>
-                  {t(m.routinesFilterEnabled)}
+                  {t("routinesFilterEnabled")}
                 </DropdownMenuItem>
                 <DropdownMenuItem onClick={() => setStatusFilter("paused")}>
-                  {t(m.routinesFilterPaused)}
+                  {t("routinesFilterPaused")}
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -121,7 +120,7 @@ export function RoutinesRail({
                   ? "bg-accent text-foreground"
                   : "text-muted-foreground hover:text-foreground"
               }`}
-              aria-label={t(m.routinesSearchPlaceholder)}
+              aria-label={t("routinesSearchPlaceholder")}
               aria-expanded={searchOpen}
               onClick={() => {
                 setSearchOpen((open) => {
@@ -145,8 +144,8 @@ export function RoutinesRail({
             />
             <input
               type="search"
-              aria-label={t(m.routinesSearchPlaceholder)}
-              placeholder={t(m.routinesSearchPlaceholder)}
+              aria-label={t("routinesSearchPlaceholder")}
+              placeholder={t("routinesSearchPlaceholder")}
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               className="min-w-0 flex-1 bg-transparent text-xs text-foreground outline-none placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden"
@@ -154,7 +153,7 @@ export function RoutinesRail({
             {search && (
               <button
                 type="button"
-                aria-label={t(m.approvalCancel)}
+                aria-label={t("approvalCancel")}
                 onClick={() => setSearch("")}
                 className="text-muted-foreground hover:text-foreground"
               >
@@ -170,12 +169,12 @@ export function RoutinesRail({
           className="flex h-9 w-full items-center gap-2 rounded-control px-2.5 text-sm font-medium text-foreground transition-colors hover:bg-accent/80 focus-visible:outline-2 focus-visible:outline-ring"
         >
           <Icon icon={Add01Icon} size={15} aria-hidden />
-          <span>{t(m.routinesNew)}</span>
+          <span>{t("routinesNew")}</span>
         </button>
 
         <div
           role="tablist"
-          aria-label={t(m.routinesTitle)}
+          aria-label={t("routinesTitle")}
           className="grid grid-cols-2 rounded-control bg-muted/65 p-0.5 text-xs"
         >
           <button
@@ -189,7 +188,7 @@ export function RoutinesRail({
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
-            {t(m.routinesTabSchedules)}
+            {t("routinesTabSchedules")}
             {routines.length > 0 && (
               <span className="ms-1 text-[11px] tabular-nums opacity-70">{routines.length}</span>
             )}
@@ -205,7 +204,7 @@ export function RoutinesRail({
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
-            {t(m.routinesTabReports)}
+            {t("routinesTabReports")}
             {reports.length > 0 && (
               <span className="ms-1 text-[11px] tabular-nums opacity-70">{reports.length}</span>
             )}
@@ -216,21 +215,21 @@ export function RoutinesRail({
       <div className="min-h-0 flex-1 overflow-y-auto px-2 pb-3">
         {routinesQuery.isError && (
           <div className="px-1.5 py-2">
-            <Notice retry={() => void routinesQuery.refetch()} retryLabel={t(m.botSettingsRefresh)}>
+            <Notice retry={() => void routinesQuery.refetch()} retryLabel={t("botSettingsRefresh")}>
               {actionErrorMessage(routinesQuery.error, locale)}
             </Notice>
           </div>
         )}
 
         {routinesQuery.isPending && (
-          <p className="px-2.5 py-3 text-xs text-muted-foreground">{t(m.mobileLoading)}</p>
+          <p className="px-2.5 py-3 text-xs text-muted-foreground">{t("mobileLoading")}</p>
         )}
 
         {!routinesQuery.isPending && tab === "schedules" && (
           <>
             {filteredRoutines.length === 0 ? (
               <p className="px-2.5 py-3 text-xs text-muted-foreground">
-                {routines.length === 0 ? t(m.routineEmpty) : t(m.routinesSearchEmpty)}
+                {routines.length === 0 ? t("routineEmpty") : t("routinesSearchEmpty")}
               </p>
             ) : (
               <ul role="list" className="grid gap-1">
@@ -274,7 +273,7 @@ export function RoutinesRail({
           <>
             {filteredReports.length === 0 ? (
               <p className="px-2.5 py-3 text-xs text-muted-foreground">
-                {reports.length === 0 ? t(m.routinesReportsEmpty) : t(m.routinesSearchEmpty)}
+                {reports.length === 0 ? t("routinesReportsEmpty") : t("routinesSearchEmpty")}
               </p>
             ) : (
               <ul role="list" className="grid gap-1">

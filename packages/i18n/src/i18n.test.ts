@@ -1,23 +1,20 @@
 import { expect, test } from "bun:test";
 import { botLimitCode, errorCode } from "@kipivo/protocol";
-import * as m from "../generated/messages.js";
-import en from "../messages/en.json";
-import zh from "../messages/zh.json";
+import { assertCatalogsMatch } from "@voidmix/intl/audit";
 import { actionErrorMessage, botLimitMessage, errorMessage } from "./errors";
+import { i18n } from "./i18n";
+import { appMessages as enApp } from "./messages/en/app";
+import { appMessages as zhApp } from "./messages/zh/app";
 import { localeForLanguageTag } from "./runtime";
+import { getAppTranslator } from "./sync";
 
-test("English and Chinese catalogs compile every key and agree on parameters", () => {
-  const enCatalog: Record<string, string> = en;
-  const zhCatalog: Record<string, string> = zh;
-  const compiled: Record<string, unknown> = m;
-  expect(Object.keys(enCatalog).sort()).toEqual(Object.keys(zhCatalog).sort());
-  for (const key of Object.keys(enCatalog)) {
-    expect(typeof compiled[key]).toBe("function");
-    expect(enCatalog[key]!.trim()).not.toBe("");
-    expect(zhCatalog[key]!.trim()).not.toBe("");
-    const placeholders = (text: string) =>
-      [...text.matchAll(/\{(\w+)\}/g)].map((match) => match[1]).sort();
-    expect(placeholders(enCatalog[key]!)).toEqual(placeholders(zhCatalog[key]!));
+test("English and Chinese catalogs pass ICU AST parity audit and have no empty strings", async () => {
+  const report = await assertCatalogsMatch(i18n);
+  expect(report.ok).toBe(true);
+  expect(Object.keys(enApp).sort()).toEqual(Object.keys(zhApp).sort());
+  for (const key of Object.keys(enApp) as (keyof typeof enApp)[]) {
+    expect(enApp[key].trim()).not.toBe("");
+    expect(zhApp[key].trim()).not.toBe("");
   }
 });
 
@@ -34,23 +31,24 @@ test("each protocol error has a readable English and Chinese message", () => {
   );
 });
 
-test("uses the platform language and interpolates the Bot name into compiled copy", () => {
+test("uses the platform language and interpolates the Bot name cleanly", () => {
   expect(localeForLanguageTag("zh-CN")).toBe("zh");
   expect(localeForLanguageTag("ZH-Hans")).toBe("zh");
   expect(localeForLanguageTag("en-US")).toBe("en");
   expect(localeForLanguageTag("fr")).toBe("en");
   expect(localeForLanguageTag()).toBe("en");
+
+  const tEn = getAppTranslator("en");
+  const tZh = getAppTranslator("zh");
   const name = "助手 {A}";
-  expect<string>(m.approvalNotificationBody({}, { locale: "en" })).toBe(
-    "A Bot is waiting for your approval.",
-  );
-  expect<string>(m.approvalNotificationBody({}, { locale: "zh" })).toBe(
-    "有一个 Bot 正在等待你的审批。",
-  );
-  expect<string>(m.botMessageTo({ name }, { locale: "en" })).toBe(`Message ${name}`);
-  expect<string>(m.botMessageToPlaceholder({ name }, { locale: "en" })).toBe(`Message ${name}…`);
-  expect<string>(m.botMessageTo({ name }, { locale: "zh" })).toBe(`给 ${name} 发消息`);
-  expect<string>(m.botMessageToPlaceholder({ name }, { locale: "zh" })).toBe(`给 ${name} 发消息…`);
+  expect(tEn("approvalNotificationBody")).toBe("A Bot is waiting for your approval.");
+  expect(tZh("approvalNotificationBody")).toBe("有一个 Bot 正在等待你的审批。");
+  expect(tEn("botMessageTo", { name })).toBe(`Message ${name}`);
+  expect(tEn("botMessageToPlaceholder", { name })).toBe(`Message ${name}…`);
+  expect(tZh("botMessageTo", { name })).toBe(`给 ${name} 发消息`);
+  expect(tZh("botMessageToPlaceholder", { name })).toBe(`给 ${name} 发消息…`);
+  expect(tEn("webhookGenericSigning")).toContain("sha256=<hex>");
+  expect(tZh("webhookGenericSigning")).toContain("sha256=<hex>");
 });
 
 test("Bot spending and loop stops are readable in both languages", () => {

@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations, type AppStaticMessageKey } from "@kipivo/i18n";
 import { Select } from "@kipivo/ui";
 import { useTheme } from "tsr-themes";
 
@@ -7,10 +6,10 @@ export const appearanceThemes = ["system", "light", "dark"] as const;
 export type AppearanceTheme = (typeof appearanceThemes)[number];
 
 export const appearanceLabels = {
-  system: m.appearanceSystem,
-  light: m.appearanceLight,
-  dark: m.appearanceDark,
-} satisfies Record<AppearanceTheme, typeof m.appearanceSystem>;
+  system: "appearanceSystem",
+  light: "appearanceLight",
+  dark: "appearanceDark",
+} satisfies Record<AppearanceTheme, AppStaticMessageKey>;
 
 function isAppearanceTheme(value: string | undefined): value is AppearanceTheme {
   return value === "system" || value === "light" || value === "dark";
@@ -29,11 +28,11 @@ export function useAppearanceTheme(): {
 
 export function AppearanceSelect() {
   const { theme, setTheme } = useAppearanceTheme();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   return (
     <div className="w-40 max-w-full">
       <Select
-        label={t(m.appearance)}
+        label={t("appearance")}
         value={theme}
         items={appearanceThemes.map((value) => ({
           value,

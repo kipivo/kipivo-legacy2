@@ -1,6 +1,5 @@
-import * as m from "@kipivo/i18n/messages";
 import { keys } from "@kipivo/client/react";
-import { useLocale } from "@kipivo/i18n";
+import { useI18n } from "@kipivo/i18n";
 import { actionErrorMessage } from "@kipivo/i18n/errors";
 import type { RpcOutput } from "@kipivo/protocol";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -12,7 +11,7 @@ type Project = RpcOutput["projects"]["list"][number];
 
 export function ProjectReviewerSetting({ project }: { project: Project }) {
   const { client, workspaceId } = useSession();
-  const { locale, t } = useLocale();
+  const { locale, t } = useI18n("app");
   const cache = useQueryClient();
   const bots = useQuery(client.queries.bots(workspaceId));
   const [draft, setDraft] = useState<string | null>();
@@ -37,8 +36,8 @@ export function ProjectReviewerSetting({ project }: { project: Project }) {
   return (
     <Section>
       <Row
-        title={t(m.projectReviewerBot)}
-        detail={current?.name ?? t(m.projectNoReviewer)}
+        title={t("projectReviewerBot")}
+        detail={current?.name ?? t("projectNoReviewer")}
         expanded={editing}
         onPress={() => setEditing(!editing)}
       />
@@ -50,7 +49,7 @@ export function ProjectReviewerSetting({ project }: { project: Project }) {
         ) : (
           <>
             <Row
-              title={t(m.projectNoReviewer)}
+              title={t("projectNoReviewer")}
               badge={reviewer === null ? <Badge label="✓" tone="positive" /> : undefined}
               onPress={() => select(null)}
             />
@@ -63,14 +62,14 @@ export function ProjectReviewerSetting({ project }: { project: Project }) {
               />
             ))}
             <Action
-              label={t(m.projectSaveReviewer)}
+              label={t("projectSaveReviewer")}
               disabled={!changed || update.isPending}
               onPress={() => update.mutate()}
             />
             {update.error && <Body tone="danger">{actionErrorMessage(update.error, locale)}</Body>}
           </>
         ))}
-      {update.isSuccess && <Body>{t(m.projectReviewerSaved)}</Body>}
+      {update.isSuccess && <Body>{t("projectReviewerSaved")}</Body>}
     </Section>
   );
 }

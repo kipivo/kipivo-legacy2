@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import type { UnifiedDiffFile } from "@kipivo/protocol";
 import { Button, ScrollArea } from "@kipivo/ui";
 import { useMemo } from "react";
@@ -21,7 +20,7 @@ export function DiffViewport({
   highlight?: ReturnType<typeof createDiffHighlighter>;
   onSelectLine?: (line: LineSelection, extend: boolean) => void;
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const splitRows = useMemo(() => (split ? splitDiffLines(file.lines) : undefined), [file, split]);
   const count = splitRows?.length ?? file.lines.length;
   const keys = useMemo(() => Array.from({ length: count }, (_, index) => index), [count]);
@@ -39,7 +38,7 @@ export function DiffViewport({
   return (
     <>
       <ScrollArea
-        label={t(m.reviewDiff)}
+        label={t("reviewDiff")}
         className="max-h-[28rem] [overflow-anchor:none]"
         viewportRef={rows.viewport}
       >
@@ -51,7 +50,7 @@ export function DiffViewport({
       </ScrollArea>
       {count > pageSize && (
         <nav
-          aria-label={t(m.reviewDiff)}
+          aria-label={t("reviewDiff")}
           className="flex flex-wrap items-center justify-end gap-2 border-t border-border p-2"
         >
           <span role="status" className="font-mono text-xs text-muted-foreground">
@@ -62,14 +61,14 @@ export function DiffViewport({
             disabled={pageStart === 0}
             onClick={() => rows.scrollTo(pageStart - pageSize)}
           >
-            {t(m.reviewPreviousLines)}
+            {t("reviewPreviousLines")}
           </Button>
           <Button
             size="sm"
             disabled={pageStart + pageSize >= count}
             onClick={() => rows.scrollTo(pageStart + pageSize)}
           >
-            {t(m.reviewNextLines)}
+            {t("reviewNextLines")}
           </Button>
         </nav>
       )}

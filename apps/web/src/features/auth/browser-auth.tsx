@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { Navigate } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { AuthFooterBand, AuthHeading, authLink } from "../../layouts/auth-layout";
@@ -28,7 +27,7 @@ export function BrowserAuth({
   heading?: string;
   search: AuthContinuation;
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("public");
   const session = useBrowserSession();
   const register = mode === "sign-up";
   const providers = useAuthProviders();
@@ -40,7 +39,7 @@ export function BrowserAuth({
     if (challenge === true && session === "signed-out") window.location.replace(factorHref);
   }, [challenge, factorHref, session]);
   const onSuccess = () => window.location.assign(afterSignIn(search));
-  const title = heading ?? t(register ? m.publicCreateAccount : m.publicConsole);
+  const title = heading ?? t(register ? "publicCreateAccount" : "publicConsole");
   const waiting = session === "loading" || (!register && challenge !== false);
 
   return (
@@ -55,7 +54,7 @@ export function BrowserAuth({
           <SignUpForm providers={providers} callback={signIn} onSuccess={onSuccess} />
           <AuthFooterBand>
             <a href={signIn} className={authLink}>
-              {t(m.publicUseExistingAccount)}
+              {t("publicUseExistingAccount")}
             </a>
           </AuthFooterBand>
         </>
@@ -71,7 +70,7 @@ export function BrowserAuth({
           {providers.allowSignup && (
             <AuthFooterBand>
               <a href={authHref("/sign-up", search)} className={authLink}>
-                {t(m.publicCreateAccount)}
+                {t("publicCreateAccount")}
               </a>
             </AuthFooterBand>
           )}

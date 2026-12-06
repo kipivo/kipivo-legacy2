@@ -1,11 +1,10 @@
-import { LocaleProvider, useLocale } from "@kipivo/i18n";
-import { publicNotFound } from "@kipivo/i18n/messages";
+import { i18n, I18nProvider, useTranslations } from "@kipivo/i18n";
 import { NotFoundNotice } from "@kipivo/ui";
 import { createRootRoute, Outlet } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { WebDocument } from "../layouts/document";
 import { WebLanguageFooter } from "../components/language-footer";
-import { requestLocale, saveLocale } from "../locale";
+import { localeCookie, requestLocale } from "../locale";
 import { requestTheme } from "../theme";
 import appCss from "../app.css?url";
 
@@ -36,17 +35,23 @@ export const Route = createRootRoute({
 function RootDocument({ children }: { children: ReactNode }) {
   const { locale: initialLocale, theme: initialTheme } = Route.useLoaderData();
   return (
-    <LocaleProvider initialLocale={initialLocale} onLocaleChange={saveLocale}>
+    <I18nProvider
+      i18n={i18n}
+      initialLocale={initialLocale}
+      storageKey={localeCookie}
+      storage="cookie"
+      syncDocument={false}
+    >
       <WebDocument initialTheme={initialTheme}>{children}</WebDocument>
-    </LocaleProvider>
+    </I18nProvider>
   );
 }
 
 function NotFound() {
-  const { t } = useLocale();
+  const t = useTranslations("public");
   return (
     <>
-      <NotFoundNotice message={t(publicNotFound)} />
+      <NotFoundNotice message={t("publicNotFound")} />
       <WebLanguageFooter />
     </>
   );

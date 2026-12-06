@@ -1,5 +1,5 @@
-import { LocaleProvider } from "@kipivo/i18n";
 import { parseUnifiedDiff } from "@kipivo/protocol";
+import { LocaleProvider } from "@kipivo/i18n/sync";
 import { expect, test } from "bun:test";
 import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";

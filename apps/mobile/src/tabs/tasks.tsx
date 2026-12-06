@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import {
   Add01Icon,
   ArrowRight01Icon,
@@ -32,13 +31,13 @@ import {
 import { TabPage, tabColumn, tabPadding } from "./page";
 
 const approvalKindLabels = {
-  merge_diff: m.approvalKindMergeDiff,
-  shell_command: m.approvalKindShellCommand,
-  external_action: m.approvalKindExternalAction,
-  human_takeover: m.approvalKindHumanTakeover,
-  agent_question: m.approvalKindAgentQuestion,
-  plan_review: m.approvalKindPlanReview,
-};
+  merge_diff: "approvalKindMergeDiff",
+  shell_command: "approvalKindShellCommand",
+  external_action: "approvalKindExternalAction",
+  human_takeover: "approvalKindHumanTakeover",
+  agent_question: "approvalKindAgentQuestion",
+  plan_review: "approvalKindPlanReview",
+} as const;
 
 type Activity = RpcOutput["bots"]["activity"];
 type Bot = RpcOutput["bots"]["list"][number];
@@ -92,7 +91,7 @@ function rowKey(row: Row) {
 export function TasksScreen() {
   const { client, workspaceId } = useSession();
   const router = useRouter();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const theme = useTheme();
   const filter = useDeviceFilter();
   const deviceName = useDeviceName();
@@ -257,10 +256,10 @@ export function TasksScreen() {
     if (row.kind === "heading") {
       const label =
         row.section === "approvals"
-          ? m.activityPendingApprovals
+          ? "activityPendingApprovals"
           : row.section === "active"
-            ? m.activityActiveRuns
-            : m.botConversations;
+            ? "activityActiveRuns"
+            : "botConversations";
       return (
         <View style={[styles.headingRow, !row.first && styles.headingGap]}>
           <Text accessibilityRole="header" style={[styles.sectionTitle, { color: theme.muted }]}>
@@ -269,13 +268,13 @@ export function TasksScreen() {
           {row.section === "bots" && (
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={t(m.botTitle)}
+              accessibilityLabel={t("botTitle")}
               hitSlop={8}
               onPress={() => router.push("/bots")}
               style={({ pressed }) => [styles.sectionAction, { opacity: pressed ? 0.65 : 1 }]}
             >
               <Text style={[styles.sectionActionText, { color: theme.accent }]}>
-                {t(m.botTitle)}
+                {t("botTitle")}
               </Text>
               <NativeIcon icon={ArrowRight01Icon} size={16} />
             </Pressable>
@@ -292,7 +291,7 @@ export function TasksScreen() {
           detail={botName}
           detailLines={1}
           icon={Shield01Icon}
-          accessory={<Badge label={t(m.approvalStatusPending)} tone="warning" />}
+          accessory={<Badge label={t("approvalStatusPending")} tone="warning" />}
           onPress={() =>
             router.push(
               approval.botId
@@ -335,7 +334,7 @@ export function TasksScreen() {
         icon={row.bot.pinnedAt ? PinIcon : BotIcon}
         accessory={
           row.hasPending ? (
-            <Badge label={t(m.approvalStatusPending)} tone="warning" />
+            <Badge label={t("approvalStatusPending")} tone="warning" />
           ) : row.activeRun ? (
             <RunStatus status={row.activeRun.status} />
           ) : undefined
@@ -349,12 +348,12 @@ export function TasksScreen() {
 
   return (
     <TabPage
-      title={t(m.mobileTasks)}
+      title={t("mobileTasks")}
       leading={<DevicePicker />}
       trailing={
         <Pressable
           accessibilityRole="button"
-          accessibilityLabel={t(m.mobileDispatch)}
+          accessibilityLabel={t("mobileDispatch")}
           onPress={() => router.push("/dispatch")}
           style={({ pressed }) => [
             styles.dispatch,
@@ -386,7 +385,7 @@ export function TasksScreen() {
             <Pending />
           ) : bots.isError || activity.isError || projectReviews.error ? null : (
             <EmptyState
-              title={t(filter === "all" ? m.botEmpty : m.mobileNoFilteredConversations)}
+              title={t(filter === "all" ? "botEmpty" : "mobileNoFilteredConversations")}
             />
           )
         }

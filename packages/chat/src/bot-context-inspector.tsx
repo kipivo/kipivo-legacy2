@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { keys } from "@kipivo/client/react";
 import { isTerminal, type RpcOutput } from "@kipivo/protocol";
 import { Button, Notice } from "@kipivo/ui";
@@ -25,11 +24,11 @@ import { getRunLineage, type ActiveRun } from "./workbench-data";
 
 type Bot = RpcOutput["bots"]["get"];
 const computerStateLabels = {
-  suspended: m.computerStateSuspended,
-  starting: m.computerStateStarting,
-  running: m.computerStateRunning,
-  failed: m.computerStateFailed,
-};
+  suspended: "computerStateSuspended",
+  starting: "computerStateStarting",
+  running: "computerStateRunning",
+  failed: "computerStateFailed",
+} as const;
 
 export function BotContextInspector({
   bot,
@@ -45,7 +44,7 @@ export function BotContextInspector({
   onOpenRun: (id: string, trigger: HTMLButtonElement, title?: string) => void;
 }) {
   const { client } = useConsole();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const { workspaceId, id: botId, defaultProjectId, sandboxComputerId, preferredRunnerId } = bot;
   const recent = useQuery(client.queries.botRuns(workspaceId, botId, 16));
   const extra = recent.isPending
@@ -81,7 +80,7 @@ export function BotContextInspector({
   const computer = computers.data?.find(({ id }) => id === sandboxComputerId);
   const sandbox = runner ? runner.kind === "sandbox" : !!sandboxComputerId;
   const runnerState = runner
-    ? t(runner.online ? m.runnerOnline : m.runnerOffline)
+    ? t(runner.online ? "runnerOnline" : "runnerOffline")
     : computer
       ? t(computerStateLabels[computer.state])
       : undefined;
@@ -91,20 +90,20 @@ export function BotContextInspector({
   return (
     <>
       <header className="flex shrink-0 items-center justify-between gap-2 border-b border-border px-3.5 py-2">
-        <h2 className="text-sm font-semibold">{t(m.botContext)}</h2>
+        <h2 className="text-sm font-semibold">{t("botContext")}</h2>
         <Button
           size="sm"
           variant="ghost"
           className="size-8 px-0 text-muted-foreground hover:text-foreground"
-          aria-label={t(m.botCloseContext)}
-          title={t(m.botCloseContext)}
+          aria-label={t("botCloseContext")}
+          title={t("botCloseContext")}
           onClick={onClose}
         >
           <Icon icon={Cancel01Icon} size={15} aria-hidden />
         </Button>
       </header>
       <div className="min-h-0 overflow-y-auto overscroll-contain">
-        <ContextSection title={t(m.botEnvironment)}>
+        <ContextSection title={t("botEnvironment")}>
           <div className="flex items-center gap-2">
             <Icon
               icon={Folder01Icon}
@@ -113,7 +112,7 @@ export function BotContextInspector({
               className="shrink-0 text-muted-foreground"
             />
             <span className="min-w-0 truncate font-medium" title={project}>
-              {project ?? t(m.botNoDefaultProject)}
+              {project ?? t("botNoDefaultProject")}
             </span>
           </div>
           <div className="flex items-start gap-2">
@@ -125,18 +124,18 @@ export function BotContextInspector({
             />
             <div className="grid min-w-0 gap-0.5">
               <span className="truncate font-medium" title={runner?.name ?? computer?.name}>
-                {runner?.name ?? computer?.name ?? t(sandbox ? m.botSandboxRunner : m.botNoRunner)}
+                {runner?.name ?? computer?.name ?? t(sandbox ? "botSandboxRunner" : "botNoRunner")}
               </span>
               {runnerState && (
                 <span className={runner?.online ? "text-success" : "text-muted-foreground"}>
-                  {t(sandbox ? m.botSandboxRunner : m.computerLocal)} · {runnerState}
+                  {t(sandbox ? "botSandboxRunner" : "computerLocal")} · {runnerState}
                 </span>
               )}
             </div>
           </div>
           {canOpenWorktree && <OpenWorktree run={current} compact />}
         </ContextSection>
-        <ContextSection title={t(m.botGitChanges)}>
+        <ContextSection title={t("botGitChanges")}>
           {current ? (
             <>
               {current.branch && (
@@ -147,11 +146,11 @@ export function BotContextInspector({
                     aria-hidden
                     className="shrink-0 text-muted-foreground"
                   />
-                  <span className="sr-only">{t(m.botBranch)}</span>
+                  <span className="sr-only">{t("botBranch")}</span>
                   <code className="min-w-0 flex-1 truncate" title={current.branch}>
                     {current.branch}
                   </code>
-                  <CopyTextButton text={current.branch} label={t(m.copyBranch)} iconOnly />
+                  <CopyTextButton text={current.branch} label={t("copyBranch")} iconOnly />
                 </div>
               )}
               <div className="flex flex-wrap items-center gap-2">
@@ -163,13 +162,13 @@ export function BotContextInspector({
                       aria-hidden
                       className="shrink-0 text-muted-foreground"
                     />
-                    <span className="sr-only">{t(m.botCommit)}</span>
+                    <span className="sr-only">{t("botCommit")}</span>
                     <code>{commit.slice(0, 8)}</code>
-                    <CopyTextButton text={commit} label={t(m.copyCommit)} iconOnly />
+                    <CopyTextButton text={commit} label={t("copyCommit")} iconOnly />
                   </span>
                 )}
                 {current.status === "completed" && current.deliveryMode === "keep_branch" ? (
-                  <span className="text-success">{t(m.reviewBranchKept)}</span>
+                  <span className="text-success">{t("reviewBranchKept")}</span>
                 ) : (
                   <RunBadge status={current.status} />
                 )}
@@ -181,21 +180,21 @@ export function BotContextInspector({
                 className="justify-between px-2.5 text-xs"
                 onClick={(event) => onOpenRun(current.id, event.currentTarget, current.title)}
               >
-                {t(m.botReviewDiff)}
+                {t("botReviewDiff")}
                 <Icon icon={ArrowRight01Icon} size={14} aria-hidden />
               </Button>
             </>
           ) : (
-            <p className="text-muted-foreground">{t(m.botNoChanges)}</p>
+            <p className="text-muted-foreground">{t("botNoChanges")}</p>
           )}
         </ContextSection>
         <ContextSection
-          title={t(m.botLineage)}
+          title={t("botLineage")}
           aside={
             activeLineage > 0 ? (
               <span className="inline-flex items-center gap-1 font-medium text-info tabular-nums">
                 <span aria-hidden className="size-1.5 rounded-full bg-current" />
-                {t(m.botExecutionActive, { count: activeLineage })}
+                {t("botExecutionActive", { count: activeLineage })}
               </span>
             ) : lineage.length > 0 ? (
               <span className="tabular-nums text-muted-foreground">{lineage.length}</span>
@@ -203,14 +202,14 @@ export function BotContextInspector({
           }
         >
           {recent.isError && (
-            <Notice retry={() => void recent.refetch()} retryLabel={t(m.commonTryAgain)}>
-              {t(m.botLoadRunFailed)}
+            <Notice retry={() => void recent.refetch()} retryLabel={t("commonTryAgain")}>
+              {t("botLoadRunFailed")}
             </Notice>
           )}
           {lineage.length ? (
             <ul className="-mx-1.5 grid gap-0.5">
               {lineage.map(({ run, depth }) => {
-                const title = run.title ?? run.subagentLabel ?? t(m.botBackgroundRun);
+                const title = run.title ?? run.subagentLabel ?? t("botBackgroundRun");
                 const metadata = [
                   run.subagentLabel === title ? undefined : run.subagentLabel,
                   run.executor,
@@ -258,10 +257,10 @@ export function BotContextInspector({
             </ul>
           ) : recent.isPending ? (
             <p role="status" className="text-muted-foreground">
-              {t(m.botLoadingRuns)}
+              {t("botLoadingRuns")}
             </p>
           ) : (
-            !recent.isError && <p className="text-muted-foreground">{t(m.botNoRuns)}</p>
+            !recent.isError && <p className="text-muted-foreground">{t("botNoRuns")}</p>
           )}
         </ContextSection>
       </div>

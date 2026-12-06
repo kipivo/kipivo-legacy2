@@ -95,21 +95,21 @@ kipivo logs --follow
 
 ## 仓库结构
 
-| 路径                | 说明                                                                    |
-| ------------------- | ----------------------------------------------------------------------- |
-| `apps/api`          | 控制面后端（Bun、Hono、oRPC、Drizzle ORM、Better Auth、Postgres/Redis） |
-| `apps/web`          | Web 应用（TanStack Start SSR，公开官网/法务/登录 + `/console`）         |
-| `docs`              | 独立静态文档站（`docs.kipivo.com`，TanStack Start + Fumadocs SSG）      |
-| `apps/desktop`      | 桌面应用（Tauri 2 + 共享 Web 控制台）                                   |
-| `apps/mobile`       | 移动应用（Expo / React Native）                                         |
-| `crates/runner`     | Rust 本机执行引擎（`kipivod`）、Worktree 隔离、执行器适配与 WS 客户端   |
-| `crates/cli`        | `kipivo` CLI（`login`、`link`、`daemon`、`doctor`、`logs`、`backup`）   |
-| `packages/protocol` | 共享 Zod 契约、Run 状态机与 Runner WS 双向测试夹具                      |
-| `packages/client`   | 平台无关 oRPC + SSE 客户端与 TanStack Query 封装                        |
-| `packages/i18n`     | 中英双语（`en` / `zh`）Paraglide 文案目录                               |
-| `packages/ui`       | Web/Desktop 共享原子组件（`@base-ui/react`、Tailwind v4、`motion`）     |
-| `packages/blocks`   | Web/Desktop 共享控制台业务区块（Bot、Diff 审核、Settings、Inbox 等）    |
-| `infra/`            | 自托管 Compose/Caddy、Railway 部署说明与 Sandbox 容器配置               |
+| 路径                | 说明                                                                       |
+| ------------------- | -------------------------------------------------------------------------- |
+| `apps/api`          | 控制面后端（Bun、Hono、oRPC、Drizzle ORM、Better Auth、Postgres/Redis）    |
+| `apps/web`          | Web 应用（TanStack Start SSR，公开官网/法务/登录 + `/console`）            |
+| `docs`              | 独立静态文档站（`docs.kipivo.com`，TanStack Start + Fumadocs SSG）         |
+| `apps/desktop`      | 桌面应用（Tauri 2 + 共享 Web 控制台）                                      |
+| `apps/mobile`       | 移动应用（Expo / React Native）                                            |
+| `crates/runner`     | Rust 本机执行引擎（`kipivod`）、Worktree 隔离、执行器适配与 WS 客户端      |
+| `crates/cli`        | `kipivo` CLI（`login`、`link`、`daemon`、`doctor`、`logs`、`backup`）      |
+| `packages/protocol` | 共享 Zod 契约、Run 状态机与 Runner WS 双向测试夹具                         |
+| `packages/client`   | 平台无关 oRPC + SSE 客户端与 TanStack Query 封装                           |
+| `packages/i18n`     | 中英双语（`en` / `zh`）`@voidmix/intl` ICU 文案目录（`public`/`app` 分包） |
+| `packages/ui`       | Web/Desktop 共享原子组件（`@base-ui/react`、Tailwind v4、`motion`）        |
+| `packages/blocks`   | Web/Desktop 共享控制台业务区块（Bot、Diff 审核、Settings、Inbox 等）       |
+| `infra/`            | 自托管 Compose/Caddy、Railway 部署说明与 Sandbox 容器配置                  |
 
 ---
 

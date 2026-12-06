@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import type { RpcInput } from "@kipivo/protocol";
 import { Button, Input, Notice, Select } from "@kipivo/ui";
 import { useQuery } from "@tanstack/react-query";
@@ -15,12 +14,12 @@ const enrollment = z.object({ totpURI: z.string(), backupCodes: z.array(z.string
 const passkeys = z.array(z.object({ id: z.string(), name: z.string().nullable().optional() }));
 
 export function PasswordFactorFields({ password = true }: { password?: boolean }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   return (
     <>
       {password && (
         <label className="grid gap-1 text-sm">
-          {t(m.accountCurrentPassword)}
+          {t("accountCurrentPassword")}
           <Input
             name="password"
             type="password"
@@ -31,16 +30,16 @@ export function PasswordFactorFields({ password = true }: { password?: boolean }
         </label>
       )}
       <Select
-        label={t(m.authFactorVerify)}
+        label={t("authFactorVerify")}
         name="factor"
         defaultValue="totp"
         items={[
-          { value: "totp", label: t(m.authFactorCode) },
-          { value: "recovery", label: t(m.authFactorRecoveryCode) },
+          { value: "totp", label: t("authFactorCode") },
+          { value: "recovery", label: t("authFactorRecoveryCode") },
         ]}
       />
       <Input
-        aria-label={t(m.authFactorVerify)}
+        aria-label={t("authFactorVerify")}
         name="code"
         autoComplete="one-time-code"
         maxLength={32}
@@ -84,7 +83,7 @@ export function AccountFactors({
 }) {
   const { webAuth, openBrowserSecurity } = useHost();
   const { client } = useConsole();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const verifyPasskey = usePasskeyProof();
   const [mode, setMode] = useState<"enable" | "disable" | "add">();
   const [removeId, setRemoveId] = useState<string>();
@@ -108,9 +107,9 @@ export function AccountFactors({
       openBrowserSecurity && (
         <div className="grid justify-items-start gap-2 border-t border-border pt-3">
           <Button disabled={pending} onClick={() => run(() => openBrowserSecurity(workspaceId))}>
-            {t(m.authOpenBrowserSecurity)}
+            {t("authOpenBrowserSecurity")}
           </Button>
-          {failed && <Notice>{t(m.accountFailed)}</Notice>}
+          {failed && <Notice>{t("accountFailed")}</Notice>}
         </div>
       )
     );
@@ -167,9 +166,9 @@ export function AccountFactors({
   }
   return (
     <section className="grid gap-3 border-t border-border pt-3">
-      <h3 className="font-medium">{t(m.authTwoFactor)}</h3>
+      <h3 className="font-medium">{t("authTwoFactor")}</h3>
       {account.twoFactorEnabled && (
-        <p className="text-sm text-muted-foreground">{t(m.authTwoFactorEnabled)}</p>
+        <p className="text-sm text-muted-foreground">{t("authTwoFactorEnabled")}</p>
       )}
       <Button
         className="justify-self-start"
@@ -178,12 +177,12 @@ export function AccountFactors({
           setMode(account.twoFactorEnabled ? "disable" : "enable");
         }}
       >
-        {t(account.twoFactorEnabled ? m.authTwoFactorDisable : m.authTwoFactorEnable)}
+        {t(account.twoFactorEnabled ? "authTwoFactorDisable" : "authTwoFactorEnable")}
       </Button>
-      <h3 className="font-medium">{t(m.authPasskeys)}</h3>
+      <h3 className="font-medium">{t("authPasskeys")}</h3>
       {list.data?.map((key) => (
         <div key={key.id} className="flex flex-wrap items-center justify-between gap-2 text-sm">
-          {key.name || t(m.authPasskeyUnnamed)}
+          {key.name || t("authPasskeyUnnamed")}
           <Button
             size="sm"
             disabled={pending}
@@ -198,7 +197,7 @@ export function AccountFactors({
                 });
             }}
           >
-            {t(m.authPasskeyRemove)}
+            {t("authPasskeyRemove")}
           </Button>
         </div>
       ))}
@@ -212,7 +211,7 @@ export function AccountFactors({
             else run(() => manage({}));
           }}
         >
-          {t(m.authPasskeyAdd)}
+          {t("authPasskeyAdd")}
         </Button>
       )}
       {(mode || (removeId && account.twoFactorEnabled)) && (
@@ -227,13 +226,13 @@ export function AccountFactors({
           {mode === "enable" ? (
             setup ? (
               <>
-                <img src={setup.qr} alt={t(m.authScanAuthenticator)} className="size-48" />
-                <p className="text-sm">{t(m.authSaveRecoveryCodes)}</p>
+                <img src={setup.qr} alt={t("authScanAuthenticator")} className="size-48" />
+                <p className="text-sm">{t("authSaveRecoveryCodes")}</p>
                 <pre className="rounded-control bg-muted p-3 font-mono text-sm">
                   {setup.backupCodes.join("\n")}
                 </pre>
                 <label className="grid gap-1 text-sm">
-                  {t(m.authFactorCode)}
+                  {t("authFactorCode")}
                   <Input
                     name="code"
                     maxLength={6}
@@ -246,7 +245,7 @@ export function AccountFactors({
             ) : (
               account.hasPassword && (
                 <label className="grid gap-1 text-sm">
-                  {t(m.accountCurrentPassword)}
+                  {t("accountCurrentPassword")}
                   <Input name="password" type="password" autoComplete="current-password" required />
                 </label>
               )
@@ -259,12 +258,12 @@ export function AccountFactors({
           <div className="flex flex-wrap gap-2">
             {(mode !== "disable" || account.hasPassword) && (
               <Button type="submit" variant="primary" disabled={pending}>
-                {t(m.authFactorVerify)}
+                {t("authFactorVerify")}
               </Button>
             )}
             {mode !== "enable" && supportsPasskey && (
               <Button disabled={pending} onClick={() => run(() => apply())}>
-                {t(m.authPasskeyVerify)}
+                {t("authPasskeyVerify")}
               </Button>
             )}
             <Button
@@ -275,12 +274,12 @@ export function AccountFactors({
                 setSetup(undefined);
               }}
             >
-              {t(m.accountCancel)}
+              {t("accountCancel")}
             </Button>
           </div>
         </form>
       )}
-      {(failed || list.isError) && <Notice>{t(m.accountFailed)}</Notice>}
+      {(failed || list.isError) && <Notice>{t("accountFailed")}</Notice>}
     </section>
   );
 }

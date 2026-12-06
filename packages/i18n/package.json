@@ -5,30 +5,25 @@
   "sideEffects": false,
   "exports": {
     ".": "./src/index.ts",
-    "./messages": "./generated/messages.js",
+    "./sync": "./src/sync.ts",
     "./runtime": "./src/runtime.ts",
     "./errors": "./src/errors.ts",
-    "./server": "./src/server.ts",
-    "./vite": "./src/vite.ts"
+    "./server": "./src/server.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json --noEmit",
-    "test": "bun test",
-    "compile": "paraglide-js compile --project ./project.inlang --outdir ./generated --silent"
+    "test": "bun test"
   },
   "dependencies": {
     "@kipivo/protocol": "workspace:*",
-    "zustand": "catalog:"
+    "@voidmix/intl": "catalog:"
   },
   "devDependencies": {
-    "@inlang/paraglide-js": "catalog:dev",
-    "@inlang/plugin-message-format": "catalog:dev",
-    "@types/node": "catalog:dev",
+    "@types/bun": "catalog:dev",
     "@types/react": "catalog:dev",
     "react-dom": "catalog:",
     "react-test-renderer": "catalog:dev",
-    "typescript": "catalog:dev",
-    "vite": "catalog:dev"
+    "typescript": "catalog:dev"
   },
   "peerDependencies": {
     "react": "catalog:"

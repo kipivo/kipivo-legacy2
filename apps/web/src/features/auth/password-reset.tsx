@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { Button, Notice } from "@kipivo/ui";
 import { useState, useSyncExternalStore } from "react";
 import { AuthFooterBand, AuthHeading, authLink } from "../../layouts/auth-layout";
@@ -22,20 +21,20 @@ const serverReady = () => false;
 
 export function ForgotPassword({ search }: { search: AuthContinuation }) {
   const providers = useAuthProviders();
-  const { t } = useLocale();
+  const t = useTranslations("public");
   const [sent, setSent] = useState(false);
-  const { pending, error, submit } = useAuthAction(m.authResetRequestFailed);
+  const { pending, error, submit } = useAuthAction("authResetRequestFailed");
   return (
     <>
-      <AuthHeading>{t(m.authReset)}</AuthHeading>
+      <AuthHeading>{t("authReset")}</AuthHeading>
       {providers === "error" ? (
         <AuthUnavailable />
       ) : !providers ? (
         <AuthLoadingSkeleton />
       ) : !providers.passwordReset ? (
-        <Notice>{t(m.authResetUnavailable)}</Notice>
+        <Notice>{t("authResetUnavailable")}</Notice>
       ) : sent ? (
-        <AuthSuccess>{t(m.authResetSent)}</AuthSuccess>
+        <AuthSuccess>{t("authResetSent")}</AuthSuccess>
       ) : (
         <form
           method="post"
@@ -53,7 +52,7 @@ export function ForgotPassword({ search }: { search: AuthContinuation }) {
           <AuthEmailField />
           <AuthError error={error} />
           <Button type="submit" variant="primary" className="w-full" disabled={pending}>
-            {t(m.authSendReset)}
+            {t("authSendReset")}
           </Button>
         </form>
       )}
@@ -63,17 +62,17 @@ export function ForgotPassword({ search }: { search: AuthContinuation }) {
 }
 
 export function ResetPassword({ token }: { token?: string }) {
-  const { t } = useLocale();
+  const t = useTranslations("public");
   const ready = useSyncExternalStore(subscribe, clientReady, serverReady);
   const [complete, setComplete] = useState(false);
-  const { pending, error, submit } = useAuthAction(m.authResetFailed);
+  const { pending, error, submit } = useAuthAction("authResetFailed");
   return (
     <>
-      <AuthHeading>{t(m.authReset)}</AuthHeading>
+      <AuthHeading>{t("authReset")}</AuthHeading>
       {complete ? (
-        <AuthSuccess>{t(m.authResetSuccess)}</AuthSuccess>
+        <AuthSuccess>{t("authResetSuccess")}</AuthSuccess>
       ) : !token ? (
-        <Notice>{t(m.authResetFailed)}</Notice>
+        <Notice>{t("authResetFailed")}</Notice>
       ) : (
         <form
           method="post"
@@ -92,10 +91,10 @@ export function ResetPassword({ token }: { token?: string }) {
           }}
         >
           <fieldset disabled={pending || !ready} className="grid gap-4">
-            <NewPasswordFields label={t(m.authNewPassword)} />
+            <NewPasswordFields label={t("authNewPassword")} />
             <AuthError error={error} />
             <Button type="submit" variant="primary" className="w-full" disabled={pending || !ready}>
-              {t(m.authReset)}
+              {t("authReset")}
             </Button>
           </fieldset>
         </form>
@@ -106,11 +105,11 @@ export function ResetPassword({ token }: { token?: string }) {
 }
 
 function BackToSignIn({ search = {} }: { search?: AuthContinuation }) {
-  const { t } = useLocale();
+  const t = useTranslations("public");
   return (
     <AuthFooterBand>
       <a href={authHref("/sign-in", search)} className={authLink}>
-        {t(m.authBackToSignIn)}
+        {t("authBackToSignIn")}
       </a>
     </AuthFooterBand>
   );

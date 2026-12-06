@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { Button, PopoverTrigger } from "@kipivo/ui";
 import {
   ArrowRight01Icon,
@@ -16,8 +15,8 @@ export const headerIconButton =
   "size-9 px-0 text-muted-foreground hover:text-foreground aria-expanded:bg-accent aria-expanded:text-accent-foreground sm:size-8";
 
 export function BotListToggle() {
-  const { t } = useLocale();
-  const label = t(m.botListToggle);
+  const t = useTranslations("app");
+  const label = t("botListToggle");
   return (
     <PopoverTrigger
       render={
@@ -65,9 +64,9 @@ export function BotConversationHeader({
   onContext: () => void;
   actions?: ReactNode;
 }) {
-  const { t } = useLocale();
-  const settings = t(m.botSettingsTitle);
-  const context = t(m.botContext);
+  const t = useTranslations("app");
+  const settings = t("botSettingsTitle");
+  const context = t("botContext");
   return (
     <header className="flex h-13 shrink-0 items-center gap-1 border-b border-border px-3 sm:px-5">
       <div className="flex min-w-0 flex-1 items-center gap-1.5 sm:gap-2">

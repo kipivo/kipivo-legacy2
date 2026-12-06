@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { Button, Notice } from "@kipivo/ui";
 import { CheckmarkCircle02Icon, Icon, Shield01Icon } from "@kipivo/ui/icons";
 import { useLocation } from "@tanstack/react-router";
@@ -18,7 +17,7 @@ const consent = z.object({
 });
 
 export function OAuthConsent() {
-  const { t } = useLocale();
+  const t = useTranslations("public");
   const session = useBrowserSession();
   const returnTo = useLocation({ select: (location) => location.href });
   const [record, setRecord] = useState<{ query: string; data: z.infer<typeof consent> } | false>();
@@ -40,7 +39,7 @@ export function OAuthConsent() {
       active = false;
     };
   }, [session]);
-  const heading = t(m.oauthConsentTitle);
+  const heading = t("oauthConsentTitle");
   if (session !== "signed-in") return <BrowserAuth heading={heading} search={{ returnTo }} />;
   return (
     <>
@@ -48,13 +47,13 @@ export function OAuthConsent() {
       {record === undefined ? (
         <AuthLoadingSkeleton />
       ) : record === false ? (
-        <Notice>{t(m.oauthConsentInvalid)}</Notice>
+        <Notice>{t("oauthConsentInvalid")}</Notice>
       ) : (
         <form method="post" action="/api/mcp-consent" className="grid gap-4">
           <input type="hidden" name="oauth_query" value={record.query} />
           <div className="grid gap-2">
             <p className="text-sm leading-relaxed wrap-anywhere text-foreground">
-              {t(m.oauthConsentDescription, {
+              {t("oauthConsentDescription", {
                 client: record.data.clientName,
                 workspace: record.data.workspaceName,
               })}
@@ -73,7 +72,7 @@ export function OAuthConsent() {
                   className="mt-0.5 shrink-0 text-success"
                 />
                 <span className="min-w-0 leading-snug text-foreground">
-                  {scope === "read:runs" ? t(m.oauthScopeRead) : t(m.oauthScopeDispatch)}
+                  {scope === "read:runs" ? t("oauthScopeRead") : t("oauthScopeDispatch")}
                 </span>
               </li>
             ))}
@@ -86,10 +85,10 @@ export function OAuthConsent() {
               variant="primary"
               className="flex-1"
             >
-              {t(m.oauthConsentAllow)}
+              {t("oauthConsentAllow")}
             </Button>
             <Button type="submit" name="decision" value="deny">
-              {t(m.oauthConsentDeny)}
+              {t("oauthConsentDeny")}
             </Button>
           </div>
         </form>

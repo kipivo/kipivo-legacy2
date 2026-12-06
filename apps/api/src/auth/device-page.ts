@@ -1,5 +1,5 @@
-import * as m from "@kipivo/i18n/messages";
 import { isLocale, type Locale } from "@kipivo/i18n/runtime";
+import { getAppTranslator } from "@kipivo/i18n/sync";
 import type { Hono } from "hono";
 import { getCookie, setCookie } from "hono/cookie";
 import { html } from "hono/html";
@@ -13,7 +13,7 @@ const userCode = z
   .regex(/^[a-zA-Z0-9-]{4,32}$/);
 
 function page(locale: Locale, content: ReturnType<typeof html>) {
-  const title = m.devicePageTitle({}, { locale });
+  const title = getAppTranslator(locale)("devicePageTitle");
   return html`<!doctype html>
     <html lang="${locale}">
       <head>
@@ -40,7 +40,7 @@ function retry(locale: Locale, message: string) {
   return page(
     locale,
     html`<p>${message}</p>
-      <p><a href="/device">${m.deviceReturn({}, { locale })}</a></p>`,
+      <p><a href="/device">${getAppTranslator(locale)("deviceReturn")}</a></p>`,
   );
 }
 
@@ -57,7 +57,7 @@ export function mountDevicePage(app: Hono, auth: Auth, options: AuthOptions) {
     );
     if (c.req.method === "POST" && c.req.header("origin") !== origin) {
       const locale = deviceLocale(getCookie(c, "kipivo_locale"), c.req.header("accept-language"));
-      return c.text(m.deviceOriginDenied({}, { locale }), 403);
+      return c.text(getAppTranslator(locale)("deviceOriginDenied"), 403);
     }
     return next();
   });
@@ -76,14 +76,18 @@ export function mountDevicePage(app: Hono, auth: Auth, options: AuthOptions) {
       return c.html(
         page(
           locale,
-          html`<p>${m.deviceSignInDetail({}, { locale })}</p>
-            <p><a href="/sign-in?returnTo=device">${m.deviceSignInTitle({}, { locale })}</a></p>
+          html`<p>${getAppTranslator(locale)("deviceSignInDetail")}</p>
+            <p>
+              <a href="/sign-in?returnTo=device"
+                >${getAppTranslator(locale)("deviceSignInTitle")}</a
+              >
+            </p>
             ${
               options.github
                 ? html`<form action="/device" method="post">
                     <input type="hidden" name="csrf" value="${csrf}" />
                     <button type="submit" name="action" value="sign-in">
-                      ${m.deviceSignInGithub({}, { locale })}
+                      ${getAppTranslator(locale)("deviceSignInGithub")}
                     </button>
                   </form>`
                 : ""
@@ -93,10 +97,12 @@ export function mountDevicePage(app: Hono, auth: Auth, options: AuthOptions) {
     return c.html(
       page(
         locale,
-        html`<p>${m.deviceOpenInTerminal({ email: session.user.email }, { locale })}</p>
+        html`<p>
+            ${getAppTranslator(locale)("deviceOpenInTerminal", { email: session.user.email })}
+          </p>
           <form action="/device" method="post">
             <input type="hidden" name="csrf" value="${csrf}" />
-            <label for="user-code">${m.deviceCodeRequired({}, { locale })}</label>
+            <label for="user-code">${getAppTranslator(locale)("deviceCodeRequired")}</label>
             <input
               id="user-code"
               name="user_code"
@@ -108,7 +114,7 @@ export function mountDevicePage(app: Hono, auth: Auth, options: AuthOptions) {
               spellcheck="false"
             />
             <button type="submit" name="action" value="review">
-              ${m.deviceReview({}, { locale })}
+              ${getAppTranslator(locale)("deviceReview")}
             </button>
           </form>`,
       ),
@@ -118,7 +124,7 @@ export function mountDevicePage(app: Hono, auth: Auth, options: AuthOptions) {
     const locale = deviceLocale(getCookie(c, "kipivo_locale"), c.req.header("accept-language"));
     const form = await c.req.parseBody();
     if (!form.csrf || form.csrf !== getCookie(c, csrfCookie))
-      return c.text(m.deviceInvalidForm({}, { locale }), 403);
+      return c.text(getAppTranslator(locale)("deviceInvalidForm"), 403);
     if (form.action === "sign-in" && options.github) {
       const response = await auth.api.signInSocial({
         body: { provider: "github", callbackURL: `${origin}/device` },
@@ -127,7 +133,7 @@ export function mountDevicePage(app: Hono, auth: Auth, options: AuthOptions) {
       });
       const profile = z.object({ url: z.url() }).safeParse(await response.json());
       if (!response.ok || !profile.success)
-        return c.html(retry(locale, m.deviceGithubFailed({}, { locale })), 502);
+        return c.html(retry(locale, getAppTranslator(locale)("deviceGithubFailed")), 502);
       for (const cookie of response.headers.getSetCookie())
         c.header("Set-Cookie", cookie, { append: true });
       return c.redirect(profile.data.url, 303);
@@ -137,7 +143,7 @@ export function mountDevicePage(app: Hono, auth: Auth, options: AuthOptions) {
       !code.success ||
       !["review", "approve", "approve-runner", "approve-user"].includes(String(form.action))
     )
-      return c.html(retry(locale, m.deviceEnterCode({}, { locale })), 400);
+      return c.html(retry(locale, getAppTranslator(locale)("deviceEnterCode")), 400);
     const headers = new Headers(c.req.raw.headers);
     const verifyUrl = new URL(`${authPath}/device`, origin);
     verifyUrl.searchParams.set("user_code", code.data);
@@ -152,7 +158,7 @@ export function mountDevicePage(app: Hono, auth: Auth, options: AuthOptions) {
       })
       .safeParse(await verification.json().catch(() => null));
     if (!verification.ok || !grant.success)
-      return c.html(retry(locale, m.deviceVerifyFailed({}, { locale })), 400);
+      return c.html(retry(locale, getAppTranslator(locale)("deviceVerifyFailed")), 400);
     const userSession = grant.data.client_id === userDeviceClientId;
     if (form.action === "review")
       return c.html(
@@ -161,11 +167,10 @@ export function mountDevicePage(app: Hono, auth: Auth, options: AuthOptions) {
           html`<p>
               ${
                 userSession
-                  ? m.deviceGrantSessionDescription({}, { locale })
-                  : m.deviceGrantRunnerDescription(
-                      { name: grant.data.runner_name ?? "" },
-                      { locale },
-                    )
+                  ? getAppTranslator(locale)("deviceGrantSessionDescription")
+                  : getAppTranslator(locale)("deviceGrantRunnerDescription", {
+                      name: grant.data.runner_name ?? "",
+                    })
               }
             </p>
             <form action="/device" method="post">
@@ -176,7 +181,7 @@ export function mountDevicePage(app: Hono, auth: Auth, options: AuthOptions) {
                 name="action"
                 value="${userSession ? "approve-user" : "approve-runner"}"
               >
-                ${(userSession ? m.deviceGrantSession : m.deviceGrantRunner)({}, { locale })}
+                ${getAppTranslator(locale)(userSession ? "deviceGrantSession" : "deviceGrantRunner")}
               </button>
             </form>`,
         ),
@@ -186,7 +191,7 @@ export function mountDevicePage(app: Hono, auth: Auth, options: AuthOptions) {
         ? form.action !== "approve-user"
         : !["approve", "approve-runner"].includes(String(form.action))
     )
-      return c.text(m.devicePurposeChanged({}, { locale }), 400);
+      return c.text(getAppTranslator(locale)("devicePurposeChanged"), 400);
     headers.set("content-type", "application/json");
     headers.delete("content-length");
     const result = await auth.handler(
@@ -201,10 +206,10 @@ export function mountDevicePage(app: Hono, auth: Auth, options: AuthOptions) {
           page(
             locale,
             html`<p>
-              ${(userSession ? m.deviceApprovedSession : m.deviceApprovedRunner)({}, { locale })}
+              ${getAppTranslator(locale)(userSession ? "deviceApprovedSession" : "deviceApprovedRunner")}
             </p>`,
           ),
         )
-      : c.html(retry(locale, m.deviceApproveFailed({}, { locale })), 400);
+      : c.html(retry(locale, getAppTranslator(locale)("deviceApproveFailed")), 400);
   });
 }

@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { useState } from "react";
 import { Switch, View } from "react-native";
 import { Action, Body, Field, Section } from "../../ui";
@@ -13,16 +12,16 @@ import {
 } from "./routine-draft";
 
 const modes = [
-  { value: "in_chat", label: m.routineModeInChat, hint: m.routineModeInChatHint },
-  { value: "alongside", label: m.routineModeAlongside, hint: m.routineModeAlongsideHint },
+  { value: "in_chat", label: "routineModeInChat", hint: "routineModeInChatHint" },
+  { value: "alongside", label: "routineModeAlongside", hint: "routineModeAlongsideHint" },
 ] as const;
 
 const errors = {
-  endsAt: m.routineEndsAtInvalid,
-  cron: m.routineCronHint,
-  timezone: m.routineTimezoneHint,
-  fields: m.routineFieldsInvalid,
-};
+  endsAt: "routineEndsAtInvalid",
+  cron: "routineCronHint",
+  timezone: "routineTimezoneHint",
+  fields: "routineFieldsInvalid",
+} as const;
 type ValidationError = keyof typeof errors;
 
 export function RoutineEditor({
@@ -40,7 +39,7 @@ export function RoutineEditor({
   onSave: (fields: RoutineFields) => void;
   onCancel: () => void;
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const [draft, setDraft] = useState(() => makeRoutineDraft(routine, canEnable));
   const [validation, setValidation] = useState<ValidationError>();
 
@@ -56,16 +55,16 @@ export function RoutineEditor({
   }
 
   return (
-    <Section title={t(routine ? m.routineEdit : m.routineAdd)}>
+    <Section title={t(routine ? "routineEdit" : "routineAdd")}>
       <Field
-        label={t(m.routineName)}
+        label={t("routineName")}
         editable={!busy}
         maxLength={200}
         value={draft.name}
         onChangeText={(value) => change("name", value)}
       />
       <Field
-        label={t(m.routinePrompt)}
+        label={t("routinePrompt")}
         editable={!busy}
         multiline
         maxLength={32_000}
@@ -73,7 +72,7 @@ export function RoutineEditor({
         onChangeText={(value) => change("prompt", value)}
       />
       <SettingsOptions
-        label={t(m.routineMode)}
+        label={t("routineMode")}
         options={modes.map(({ value, label, hint }) => ({
           value,
           label: t(label),
@@ -84,7 +83,7 @@ export function RoutineEditor({
         onChange={(value) => change("mode", value)}
       />
       <Field
-        label={t(m.routineCron)}
+        label={t("routineCron")}
         placeholder="0 9 * * 1-5"
         autoCorrect={false}
         autoCapitalize="none"
@@ -93,9 +92,9 @@ export function RoutineEditor({
         value={draft.cron}
         onChangeText={(value) => change("cron", value)}
       />
-      <Body tone="muted">{t(m.routineCronHint)}</Body>
+      <Body tone="muted">{t("routineCronHint")}</Body>
       <Field
-        label={t(m.routineTimezone)}
+        label={t("routineTimezone")}
         autoCorrect={false}
         autoCapitalize="none"
         editable={!busy}
@@ -103,9 +102,9 @@ export function RoutineEditor({
         value={draft.timezone}
         onChangeText={(value) => change("timezone", value)}
       />
-      <Body tone="muted">{t(m.routineTimezoneHint)}</Body>
+      <Body tone="muted">{t("routineTimezoneHint")}</Body>
       <Field
-        label={t(m.routineEndsAtUtc)}
+        label={t("routineEndsAtUtc")}
         autoCorrect={false}
         editable={!busy}
         placeholder="YYYY-MM-DD HH:mm"
@@ -113,11 +112,11 @@ export function RoutineEditor({
         value={draft.endsAt}
         onChangeText={(value) => change("endsAt", value)}
       />
-      <Body tone="muted">{t(m.routineEndsAtHint)}</Body>
+      <Body tone="muted">{t("routineEndsAtHint")}</Body>
       <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
-        <Body>{t(m.routineOnlyNotify)}</Body>
+        <Body>{t("routineOnlyNotify")}</Body>
         <Switch
-          accessibilityLabel={t(m.routineOnlyNotify)}
+          accessibilityLabel={t("routineOnlyNotify")}
           value={draft.onlyNotifyOnChange ?? false}
           disabled={busy}
           onValueChange={(value) => change("onlyNotifyOnChange", value)}
@@ -132,16 +131,16 @@ export function RoutineEditor({
         }}
       >
         <View style={{ flex: 1 }}>
-          <Body>{t(draft.enabled ? m.routineEnabled : m.routineDisabled)}</Body>
+          <Body>{t(draft.enabled ? "routineEnabled" : "routineDisabled")}</Body>
         </View>
         <Switch
-          accessibilityLabel={t(m.routineEnabled)}
+          accessibilityLabel={t("routineEnabled")}
           value={draft.enabled}
           disabled={busy || (!canEnable && !draft.enabled)}
           onValueChange={(value) => change("enabled", value)}
         />
       </View>
-      {!canEnable && <Body tone="muted">{t(m.routineProjectRequired)}</Body>}
+      {!canEnable && <Body tone="muted">{t("routineProjectRequired")}</Body>}
       {validation && (
         <View accessibilityLiveRegion="polite">
           <Body tone="danger">{t(errors[validation])}</Body>
@@ -150,7 +149,7 @@ export function RoutineEditor({
       <SettingsError error={error} />
       <SettingsActions>
         <Action
-          label={t(busy ? m.botSettingsSaving : m.botSettingsSave)}
+          label={t(busy ? "botSettingsSaving" : "botSettingsSave")}
           disabled={
             busy ||
             (draft.enabled && !canEnable) ||
@@ -162,7 +161,7 @@ export function RoutineEditor({
           onPress={save}
         />
         <Action
-          label={t(m.botSettingsCancel)}
+          label={t("botSettingsCancel")}
           kind="secondary"
           disabled={busy}
           onPress={onCancel}

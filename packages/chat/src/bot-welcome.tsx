@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations, type AppStaticMessageKey } from "@kipivo/i18n";
 import type { RpcOutput } from "@kipivo/protocol";
 import {
   BotIcon,
@@ -23,34 +22,34 @@ type WelcomeBot = Pick<
 type StarterSpec = {
   id: string;
   icon: typeof Search01Icon;
-  title: typeof m.botStarterExploreTitle;
-  prompt: typeof m.botStarterExplorePrompt;
+  title: AppStaticMessageKey;
+  prompt: AppStaticMessageKey;
 };
 
 const projectStarters: readonly StarterSpec[] = [
   {
     id: "explore",
     icon: Search01Icon,
-    title: m.botStarterExploreTitle,
-    prompt: m.botStarterExplorePrompt,
+    title: "botStarterExploreTitle",
+    prompt: "botStarterExplorePrompt",
   },
   {
     id: "fix",
     icon: Wrench01Icon,
-    title: m.botStarterFixTitle,
-    prompt: m.botStarterFixPrompt,
+    title: "botStarterFixTitle",
+    prompt: "botStarterFixPrompt",
   },
   {
     id: "review",
     icon: GitBranchIcon,
-    title: m.botStarterReviewTitle,
-    prompt: m.botStarterReviewPrompt,
+    title: "botStarterReviewTitle",
+    prompt: "botStarterReviewPrompt",
   },
   {
     id: "plan",
     icon: Layout01Icon,
-    title: m.botStarterPlanTitle,
-    prompt: m.botStarterPlanPrompt,
+    title: "botStarterPlanTitle",
+    prompt: "botStarterPlanPrompt",
   },
 ];
 
@@ -58,20 +57,20 @@ const generalStarters: readonly StarterSpec[] = [
   {
     id: "breakdown",
     icon: TaskDone01Icon,
-    title: m.botStarterBreakDownTitle,
-    prompt: m.botStarterBreakDownPrompt,
+    title: "botStarterBreakDownTitle",
+    prompt: "botStarterBreakDownPrompt",
   },
   {
     id: "draft",
     icon: PencilEdit02Icon,
-    title: m.botStarterDraftTitle,
-    prompt: m.botStarterDraftPrompt,
+    title: "botStarterDraftTitle",
+    prompt: "botStarterDraftPrompt",
   },
   {
     id: "summarize",
     icon: File01Icon,
-    title: m.botStarterSummarizeTitle,
-    prompt: m.botStarterSummarizePrompt,
+    title: "botStarterSummarizeTitle",
+    prompt: "botStarterSummarizePrompt",
   },
 ];
 
@@ -84,15 +83,15 @@ export function BotWelcome({
   project?: string;
   onPickPrompt: (prompt: string) => void;
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const hasProject = Boolean(bot.defaultProjectId);
   const starters = hasProject ? projectStarters : generalStarters;
   const runtimeLabel = bot.defaultModel || bot.defaultExecutor;
-  const hint = project ? t(m.botWelcomeProjectHint, { project }) : t(m.botWelcomeGeneralHint);
+  const hint = project ? t("botWelcomeProjectHint", { project }) : t("botWelcomeGeneralHint");
 
   return (
     <div
-      aria-label={t(m.botEmptyMessages)}
+      aria-label={t("botEmptyMessages")}
       className="mx-auto flex w-full max-w-2xl flex-col items-center gap-6 px-2 py-8 text-center sm:py-12"
     >
       <div className="flex flex-col items-center gap-3">
@@ -101,7 +100,7 @@ export function BotWelcome({
         </div>
         <div className="grid justify-items-center gap-1.5">
           <h2 className="text-lg font-semibold tracking-tight text-foreground sm:text-xl">
-            {t(m.botWelcomeTitle, { name: bot.name })}
+            {t("botWelcomeTitle", { name: bot.name })}
           </h2>
           {bot.rolePrompt?.trim() ? (
             <p className="line-clamp-3 max-w-[54ch] text-sm leading-relaxed wrap-anywhere text-muted-foreground">
@@ -130,7 +129,7 @@ export function BotWelcome({
       </div>
 
       <div className="grid w-full gap-2.5 text-left">
-        <p className="text-xs font-medium text-muted-foreground">{t(m.botWelcomeStarters)}</p>
+        <p className="text-xs font-medium text-muted-foreground">{t("botWelcomeStarters")}</p>
         <div
           className={
             starters.length === 3

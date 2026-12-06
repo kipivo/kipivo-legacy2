@@ -1,11 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import {
-  teamActionFailed,
-  teamInvitationAccept,
-  teamInvitationFailed,
-  teamInvitationHint,
-  teamInvitationTitle,
-} from "@kipivo/i18n/messages";
+import { useI18n } from "@kipivo/i18n";
 import { invitationToken } from "@kipivo/protocol";
 import { Button, Notice } from "@kipivo/ui";
 import { createFileRoute, Navigate } from "@tanstack/react-router";
@@ -34,9 +27,9 @@ function InvitationPage() {
 function Invitation() {
   const { token } = Route.useParams();
   const session = useBrowserSession();
-  const { locale, t } = useLocale();
+  const { locale, t } = useI18n("public");
   const [status, setStatus] = useState<"idle" | "pending" | "error">("idle");
-  const title = t(teamInvitationTitle);
+  const title = t("teamInvitationTitle");
   const valid = invitationToken.safeParse(token).success;
   if (valid && session === "signed-out")
     return <Navigate to="/sign-in" search={{ invite: token }} replace />;
@@ -55,14 +48,14 @@ function Invitation() {
     <Landing locale={locale}>
       <AuthHeading>{title}</AuthHeading>
       {!valid || status === "error" ? (
-        <Notice>{t(teamInvitationFailed)}</Notice>
+        <Notice>{t("teamInvitationFailed")}</Notice>
       ) : session === "error" ? (
-        <Notice retry={() => window.location.reload()}>{t(teamActionFailed)}</Notice>
+        <Notice retry={() => window.location.reload()}>{t("teamActionFailed")}</Notice>
       ) : session === "signed-in" ? (
         <>
-          <p className="text-sm text-muted-foreground">{t(teamInvitationHint)}</p>
+          <p className="text-sm text-muted-foreground">{t("teamInvitationHint")}</p>
           <Button variant="primary" disabled={status === "pending"} onClick={() => void accept()}>
-            {t(teamInvitationAccept)}
+            {t("teamInvitationAccept")}
           </Button>
         </>
       ) : null}

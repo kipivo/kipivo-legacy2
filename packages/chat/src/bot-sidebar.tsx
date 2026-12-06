@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import type { RpcOutput } from "@kipivo/protocol";
 import { Disclosure, Input, Notice } from "@kipivo/ui";
 import { BotIcon, Folder01Icon, Icon, PinIcon, Search01Icon } from "@kipivo/ui/icons";
@@ -30,7 +29,7 @@ export function BotSidebar({
     client,
     navigation: { Link },
   } = useConsole();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const bots = useQuery(client.queries.bots(workspaceId));
   const projects = useQuery(client.queries.projects(workspaceId));
   const activity = useQuery(client.queries.botActivity(workspaceId));
@@ -49,9 +48,9 @@ export function BotSidebar({
     now,
   );
   const sections = [
-    { key: "working" as const, items: groups.working, label: t(m.botWorking) },
-    { key: "settled" as const, items: groups.settled, label: t(m.botSettled) },
-    { key: "snoozed" as const, items: groups.snoozed, label: t(m.botSnoozed) },
+    { key: "working" as const, items: groups.working, label: t("botWorking") },
+    { key: "settled" as const, items: groups.settled, label: t("botSettled") },
+    { key: "snoozed" as const, items: groups.snoozed, label: t("botSnoozed") },
   ];
   const [sectionOpen, setSectionOpen] = useState({
     working: true,
@@ -74,7 +73,7 @@ export function BotSidebar({
     <>
       <div className="shrink-0 space-y-3 border-b border-border px-3 pt-3 pb-3.5">
         <div className="flex items-center justify-between gap-2">
-          <Title className="text-sm font-semibold">{t(m.botTitle)}</Title>
+          <Title className="text-sm font-semibold">{t("botTitle")}</Title>
           <CreateBot workspaceId={workspaceId} />
         </div>
         <div className="relative">
@@ -87,8 +86,8 @@ export function BotSidebar({
           <Input
             size="sm"
             type="search"
-            aria-label={t(m.botSearch)}
-            placeholder={t(m.botSearch)}
+            aria-label={t("botSearch")}
+            placeholder={t("botSearch")}
             value={search}
             onChange={(event) => onSearch(event.target.value)}
             className="border-border bg-background ps-8 text-xs"
@@ -96,22 +95,22 @@ export function BotSidebar({
         </div>
       </div>
       <nav
-        aria-label={t(m.botConversations)}
+        aria-label={t("botConversations")}
         className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-2"
       >
         {bots.isPending ? (
           <p role="status" className="p-2 text-sm text-muted-foreground">
-            {t(m.botLoading)}
+            {t("botLoading")}
           </p>
         ) : bots.isError ? (
-          <Notice retry={() => void bots.refetch()} retryLabel={t(m.commonTryAgain)}>
-            {t(m.botLoadFailed)}
+          <Notice retry={() => void bots.refetch()} retryLabel={t("commonTryAgain")}>
+            {t("botLoadFailed")}
           </Notice>
         ) : (
           <>
             {sections.every(({ items }) => !items.length) && (
               <p className="p-2 text-xs text-muted-foreground">
-                {t(search.trim() ? m.botNoMatches : m.botEmpty)}
+                {t(search.trim() ? "botNoMatches" : "botEmpty")}
               </p>
             )}
             {sections.map(
@@ -162,7 +161,7 @@ export function BotSidebar({
           onClick={onNavigate}
           className="block rounded-control px-2 py-1.5 text-xs font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
         >
-          {t(m.activityTitle)}
+          {t("activityTitle")}
         </Link>
       </div>
     </>
@@ -191,9 +190,9 @@ function BotRow({
   const {
     navigation: { Link },
   } = useConsole();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const runtime = [bot.defaultExecutor, bot.defaultModel].filter(Boolean).join(" · ");
-  const status = pending ? t(m.approvalStatusPending) : running ? t(m.botWorking) : undefined;
+  const status = pending ? t("approvalStatusPending") : running ? t("botWorking") : undefined;
   return (
     <li className="group/thread relative min-w-0">
       <Link

@@ -1,7 +1,6 @@
 import { useAction } from "@kipivo/diff/shared";
-import { useLocale } from "@kipivo/i18n";
+import { useI18n } from "@kipivo/i18n";
 import { actionErrorMessage } from "@kipivo/i18n/errors";
-import * as m from "@kipivo/i18n/messages";
 import { AlertDialog, Badge, Button } from "@kipivo/ui";
 import { ArrowUpRight01Icon, Clock01Icon, Delete02Icon, Icon } from "@kipivo/ui/icons";
 import { useLayoutEffect, useRef, useState, type FormEvent } from "react";
@@ -41,7 +40,7 @@ export function RoutineEditorPanel({
     client,
     navigation: { Link },
   } = useConsole();
-  const { t, locale } = useLocale();
+  const { t, locale } = useI18n("app");
   const saveAction = useAction();
   const toggleAction = useAction();
   const removeAction = useAction();
@@ -91,16 +90,16 @@ export function RoutineEditorPanel({
         <div className="flex size-11 items-center justify-center rounded-xl border border-border bg-card text-muted-foreground">
           <Icon icon={Clock01Icon} size={20} aria-hidden />
         </div>
-        <p className="text-sm text-muted-foreground">{t(m.routinesNoBots)}</p>
+        <p className="text-sm text-muted-foreground">{t("routinesNoBots")}</p>
         <div className="flex items-center gap-2">
           <Button size="sm" variant="ghost" onClick={onCancel}>
-            {t(m.routinesBackToTemplates)}
+            {t("routinesBackToTemplates")}
           </Button>
           <Link
             href={consolePaths.bots(workspaceId)}
             className="inline-flex h-8 items-center justify-center rounded-full bg-primary px-3.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            {t(m.routinesCreateBot)}
+            {t("routinesCreateBot")}
           </Link>
         </div>
       </div>
@@ -203,11 +202,11 @@ export function RoutineEditorPanel({
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
               <h2 className="text-base font-semibold tracking-tight text-foreground">
-                {routine ? routine.name : t(m.routineAdd)}
+                {routine ? routine.name : t("routineAdd")}
               </h2>
               {routine && (
                 <Badge tone={routine.enabled ? "positive" : "neutral"}>
-                  {t(routine.enabled ? m.routineEnabled : m.routineDisabled)}
+                  {t(routine.enabled ? "routineEnabled" : "routineDisabled")}
                 </Badge>
               )}
             </div>
@@ -220,7 +219,7 @@ export function RoutineEditorPanel({
                   href={consolePaths.bot(workspaceId, routine.botId)}
                   className="inline-flex items-center gap-0.5 font-medium text-foreground hover:underline"
                 >
-                  {t(m.routinesOpenBot)}
+                  {t("routinesOpenBot")}
                   <Icon icon={ArrowUpRight01Icon} size={13} aria-hidden />
                 </Link>
               </div>
@@ -235,7 +234,7 @@ export function RoutineEditorPanel({
                   disabled={toggleAction.pending || (!routine.enabled && !canEnable)}
                   onClick={toggleRoutine}
                 >
-                  {t(routine.enabled ? m.routinePause : m.routineEnable)}
+                  {t(routine.enabled ? "routinePause" : "routineEnable")}
                 </Button>
                 <Button
                   size="sm"
@@ -244,12 +243,12 @@ export function RoutineEditorPanel({
                   onClick={() => setConfirmDelete(true)}
                 >
                   <Icon icon={Delete02Icon} size={15} aria-hidden />
-                  {t(m.routineRemove)}
+                  {t("routineRemove")}
                 </Button>
               </>
             ) : (
               <Button size="sm" variant="ghost" onClick={onCancel}>
-                {t(m.routinesBackToTemplates)}
+                {t("routinesBackToTemplates")}
               </Button>
             )}
           </div>
@@ -259,7 +258,7 @@ export function RoutineEditorPanel({
 
         {!canEnable && (
           <p className="rounded-control border border-border bg-muted/40 px-3.5 py-2.5 text-sm text-muted-foreground">
-            {t(m.routineProjectRequired)}
+            {t("routineProjectRequired")}
           </p>
         )}
 
@@ -292,8 +291,8 @@ export function RoutineEditorPanel({
 
       {routine && (
         <AlertDialog
-          title={t(m.routineRemove)}
-          description={t(m.routineRemoveHint)}
+          title={t("routineRemove")}
+          description={t("routineRemoveHint")}
           open={confirmDelete}
           onOpenChange={(open) => {
             if (!removeAction.pending) setConfirmDelete(open);
@@ -311,7 +310,7 @@ export function RoutineEditorPanel({
               disabled={removeAction.pending}
               onClick={() => setConfirmDelete(false)}
             >
-              {t(m.botSettingsCancel)}
+              {t("botSettingsCancel")}
             </Button>
             <Button
               size="sm"
@@ -319,7 +318,7 @@ export function RoutineEditorPanel({
               disabled={removeAction.pending}
               onClick={removeRoutine}
             >
-              {t(m.routineRemove)}
+              {t("routineRemove")}
             </Button>
           </div>
         </AlertDialog>

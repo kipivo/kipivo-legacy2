@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useLocale, useTranslations } from "@kipivo/i18n";
 import { actionErrorMessage } from "@kipivo/i18n/errors";
 import type { RpcOutput } from "@kipivo/protocol";
 import { Button, Dialog } from "@kipivo/ui";
@@ -84,11 +83,11 @@ export function SettingsListStatus({
   error: unknown;
   retry: () => void;
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   if (pending)
     return (
       <p role="status" className="text-sm text-muted-foreground">
-        {t(m.mobileLoading)}
+        {t("mobileLoading")}
       </p>
     );
   if (error == null) return null;
@@ -96,7 +95,7 @@ export function SettingsListStatus({
     <div className="flex flex-wrap items-center gap-3">
       <SettingsError error={error} />
       <Button size="sm" onClick={retry}>
-        {t(m.botSettingsRefresh)}
+        {t("botSettingsRefresh")}
       </Button>
     </div>
   );
@@ -115,7 +114,7 @@ export function RemoveSetting({
   remove: () => Promise<unknown>;
   onRemoved: () => void;
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const action = useAction();
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -146,7 +145,7 @@ export function RemoveSetting({
         <SettingsError error={action.error} />
         <div className="flex flex-wrap justify-end gap-2">
           <Button onClick={() => setOpen(false)} disabled={action.pending}>
-            {t(m.botSettingsCancel)}
+            {t("botSettingsCancel")}
           </Button>
           <Button
             className="border-destructive text-destructive"

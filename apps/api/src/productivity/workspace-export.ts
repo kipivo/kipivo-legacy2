@@ -1,4 +1,5 @@
 import { createHash, randomBytes } from "node:crypto";
+import { getAppTranslator } from "@kipivo/i18n/sync";
 import { id } from "@kipivo/protocol";
 import { ORPCError } from "@orpc/server";
 import { and, eq, gt, inArray, isNull, lt } from "drizzle-orm";
@@ -12,13 +13,6 @@ import type { Db } from "@kipivo/db/factory";
 import { workspaceExportGrants, workspaces } from "@kipivo/db/schema";
 import { authenticateUser } from "../rpc/implementers";
 import { workspaceArchive } from "./archive";
-import {
-  backupApprove,
-  backupApproved,
-  backupCode,
-  backupDisclosure,
-  backupTitle,
-} from "@kipivo/i18n/messages";
 
 const requestSchema = z.strictObject({ workspaceId: id });
 const redeemSchema = z.strictObject({ secret: z.string().regex(/^[A-Za-z0-9_-]{43}$/) });
@@ -133,19 +127,19 @@ export function mountWorkspaceExports(
           <head>
             <meta charset="utf-8" />
             <meta name="viewport" content="width=device-width,initial-scale=1" />
-            <title>${backupTitle({}, { locale })}</title>
+            <title>${getAppTranslator(locale)("backupTitle")}</title>
           </head>
           <body>
             <main>
-              <h1>${backupTitle({}, { locale })}</h1>
+              <h1>${getAppTranslator(locale)("backupTitle")}</h1>
               <p>${request.name}</p>
-              <p>${backupDisclosure({}, { locale })}</p>
+              <p>${getAppTranslator(locale)("backupDisclosure")}</p>
               <form method="post">
                 <label
-                  >${backupCode({}, { locale })}
+                  >${getAppTranslator(locale)("backupCode")}
                   <input name="code" required minlength="12" maxlength="12" autocomplete="off"
                 /></label>
-                <button type="submit">${backupApprove({}, { locale })}</button>
+                <button type="submit">${getAppTranslator(locale)("backupApprove")}</button>
               </form>
             </main>
           </body>
@@ -177,7 +171,7 @@ export function mountWorkspaceExports(
       )
       .returning({ id: workspaceExportGrants.id });
     if (!updated) throw new ORPCError("NOT_FOUND");
-    return c.text(backupApproved({}, { locale: language(c.req.raw) }));
+    return c.text(getAppTranslator(language(c.req.raw))("backupApproved"));
   });
 
   app.post(prefix + "/:requestId/redeem", async (c) => {

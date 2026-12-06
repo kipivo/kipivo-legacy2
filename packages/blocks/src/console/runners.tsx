@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations, useI18n } from "@kipivo/i18n";
 import type { RpcOutput } from "@kipivo/protocol";
 import { Badge, Button } from "@kipivo/ui";
 import { useMutation } from "@tanstack/react-query";
@@ -17,7 +16,7 @@ export function Runners({ workspaceId }: { workspaceId: string }) {
     client,
     navigation: { Link },
   } = useConsole();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const inventory = useInventory(workspaceId);
   const revoke = useMutation({
     mutationFn: (runnerId: string) => client.rpc.runners.revoke({ runnerId }),
@@ -26,11 +25,11 @@ export function Runners({ workspaceId }: { workspaceId: string }) {
   const [confirm, setConfirm] = useState<string>();
   return (
     <section className="grid gap-5">
-      <Title>{t(m.workspaceRunners)}</Title>
+      <Title>{t("workspaceRunners")}</Title>
       {inventory.error ? (
-        <Notice retry={inventory.refresh}>{t(m.runnerListFailed)}</Notice>
+        <Notice retry={inventory.refresh}>{t("runnerListFailed")}</Notice>
       ) : inventory.pending ? (
-        <Notice>{t(m.runnerListLoading)}</Notice>
+        <Notice>{t("runnerListLoading")}</Notice>
       ) : inventory.runners.length ? (
         <ul className="overflow-hidden rounded-panel border border-border">
           {inventory.runners.map((runner) => (
@@ -42,14 +41,14 @@ export function Runners({ workspaceId }: { workspaceId: string }) {
                 <h2 className="font-semibold">{runner.name}</h2>
                 {!!runner.labels?.length && (
                   <p className="text-xs text-muted-foreground">
-                    {t(m.routingRunnerLabels)}: {[...new Set(runner.labels)].join(", ")}
+                    {t("routingRunnerLabels")}: {[...new Set(runner.labels)].join(", ")}
                   </p>
                 )}
                 <RunnerStatus runner={runner} />
                 <RunnerExecutors runner={runner} />
               </div>
               <div>
-                <p className="text-sm font-medium">{t(m.runnerBoundProjects)}</p>
+                <p className="text-sm font-medium">{t("runnerBoundProjects")}</p>
                 <ul className="mt-1 grid gap-1 text-sm text-muted-foreground">
                   {inventory.projects
                     .filter((project) =>
@@ -70,7 +69,7 @@ export function Runners({ workspaceId }: { workspaceId: string }) {
                     ))}
                 </ul>
                 {!inventory.bindings.some((binding) => binding.runnerId === runner.id) && (
-                  <p className="mt-1 text-sm text-muted-foreground">{t(m.runnerNoBindings)}</p>
+                  <p className="mt-1 text-sm text-muted-foreground">{t("runnerNoBindings")}</p>
                 )}
               </div>
               <div className="flex flex-wrap items-start gap-2">
@@ -84,7 +83,7 @@ export function Runners({ workspaceId }: { workspaceId: string }) {
                           revoke.mutate(runner.id, { onSuccess: () => setConfirm(undefined) })
                         }
                       >
-                        {t(m.runnerConfirmRevoke)}
+                        {t("runnerConfirmRevoke")}
                       </Button>
                       <Button
                         size="sm"
@@ -92,7 +91,7 @@ export function Runners({ workspaceId }: { workspaceId: string }) {
                         disabled={revoke.isPending}
                         onClick={() => setConfirm(undefined)}
                       >
-                        {t(m.reviewCancel)}
+                        {t("reviewCancel")}
                       </Button>
                     </>
                   ) : (
@@ -104,12 +103,12 @@ export function Runners({ workspaceId }: { workspaceId: string }) {
                         setConfirm(runner.id);
                       }}
                     >
-                      {t(m.runnerRevokeToken)}
+                      {t("runnerRevokeToken")}
                     </Button>
                   ))}
                 {revoke.isError && confirm === runner.id && (
                   <p role="alert" className="text-sm text-destructive">
-                    {t(m.runnerRevokeFailed)}
+                    {t("runnerRevokeFailed")}
                   </p>
                 )}
               </div>
@@ -117,38 +116,38 @@ export function Runners({ workspaceId }: { workspaceId: string }) {
           ))}
         </ul>
       ) : (
-        <Notice>{t(m.runnerNone)}</Notice>
+        <Notice>{t("runnerNone")}</Notice>
       )}
     </section>
   );
 }
 
 function RunnerStatus({ runner }: { runner: Runner }) {
-  const { locale, t } = useLocale();
+  const { locale, t } = useI18n("app");
   const timestamp = runner.lastSeenAt && new Date(runner.lastSeenAt).toLocaleString(locale);
   return (
     <div className="mt-2 flex flex-wrap items-center gap-2 text-sm">
       <Badge tone={runner.online ? "positive" : "neutral"} dot>
-        {t(runner.online ? m.runnerOnline : m.runnerOffline)}
+        {t(runner.online ? "runnerOnline" : "runnerOffline")}
       </Badge>
       {timestamp && runner.lastSeenAt ? (
         <time className="text-muted-foreground" dateTime={runner.lastSeenAt}>
-          {t(m.runnerLastSeen, { time: timestamp })}
+          {t("runnerLastSeen", { time: timestamp })}
         </time>
       ) : (
-        <span className="text-muted-foreground">{t(m.runnerNeverConnected)}</span>
+        <span className="text-muted-foreground">{t("runnerNeverConnected")}</span>
       )}
-      {!runner.tokenPrefix && <span className="text-destructive">{t(m.runnerTokenRevoked)}</span>}
+      {!runner.tokenPrefix && <span className="text-destructive">{t("runnerTokenRevoked")}</span>}
     </div>
   );
 }
 
 function RunnerExecutors({ runner }: { runner: Runner }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const executors = [...new Set(runner.capabilities?.executors)];
   return (
     <div className="mt-3 text-sm">
-      <p className="font-medium">{t(m.runnerExecutors)}</p>
+      <p className="font-medium">{t("runnerExecutors")}</p>
       {executors.length ? (
         <ul className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-muted-foreground">
           {executors.map((executor) => (
@@ -158,7 +157,7 @@ function RunnerExecutors({ runner }: { runner: Runner }) {
           ))}
         </ul>
       ) : (
-        <p className="mt-1 text-muted-foreground">{t(m.runnerNoExecutors)}</p>
+        <p className="mt-1 text-muted-foreground">{t("runnerNoExecutors")}</p>
       )}
     </div>
   );

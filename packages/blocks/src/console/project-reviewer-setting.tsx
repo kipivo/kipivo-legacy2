@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useI18n } from "@kipivo/i18n";
 import { keys } from "@kipivo/client/react";
 import { actionErrorMessage } from "@kipivo/i18n/errors";
 import type { RpcOutput } from "@kipivo/protocol";
@@ -18,7 +17,7 @@ export function ProjectReviewerSetting({
   project: Project;
 }) {
   const { client } = useConsole();
-  const { locale, t } = useLocale();
+  const { locale, t } = useI18n("app");
   const cache = useQueryClient();
   const bots = useQuery(client.queries.bots(workspaceId));
   const [draft, setDraft] = useState<string>();
@@ -41,10 +40,10 @@ export function ProjectReviewerSetting({
       }}
     >
       <Select
-        label={t(m.projectReviewerBot)}
+        label={t("projectReviewerBot")}
         value={bots.data?.some((bot) => bot.id === reviewer) ? reviewer : ""}
         items={[
-          { value: "", label: t(m.projectNoReviewer) },
+          { value: "", label: t("projectNoReviewer") },
           ...(bots.data ?? []).map((bot) => ({ value: bot.id, label: bot.name })),
         ]}
         disabled={bots.isPending || bots.isError || update.isPending}
@@ -59,7 +58,7 @@ export function ProjectReviewerSetting({
         type="submit"
         disabled={!changed || bots.isError || update.isPending}
       >
-        {t(m.projectSaveReviewer)}
+        {t("projectSaveReviewer")}
       </Button>
       {(bots.error || update.error) && (
         <p role="alert" className="text-sm text-destructive">
@@ -68,7 +67,7 @@ export function ProjectReviewerSetting({
       )}
       {update.isSuccess && (
         <p role="status" className="text-sm text-success">
-          {t(m.projectReviewerSaved)}
+          {t("projectReviewerSaved")}
         </p>
       )}
     </form>

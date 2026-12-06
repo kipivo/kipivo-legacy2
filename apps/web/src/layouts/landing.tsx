@@ -1,5 +1,5 @@
-import * as m from "@kipivo/i18n/messages";
 import type { Locale } from "@kipivo/i18n/runtime";
+import { getPublicTranslator } from "@kipivo/i18n";
 import { ArrowRight01Icon, Icon, Shield01Icon } from "@kipivo/ui/icons";
 import type { ReactNode } from "react";
 
@@ -19,7 +19,7 @@ export function Landing({ children, locale }: { children: ReactNode; locale: Loc
           href={`/${locale}/docs`}
           className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
         >
-          {m.publicDocsTitle({}, { locale })}
+          {getPublicTranslator(locale)("publicDocsTitle")}
           <Icon icon={ArrowRight01Icon} size={15} aria-hidden />
         </a>
       </header>
@@ -27,11 +27,11 @@ export function Landing({ children, locale }: { children: ReactNode; locale: Loc
         <aside className="relative hidden min-h-92 flex-col justify-end overflow-hidden rounded-panel bg-accent p-9 text-accent-foreground lg:flex">
           <Icon icon={Shield01Icon} size={32} aria-hidden className="mb-auto" />
           <p className="max-w-[16ch] text-[clamp(2rem,4vw,3.5rem)] leading-[1.05] font-semibold tracking-tight text-balance">
-            {m.publicHeadline({}, { locale })}
+            {getPublicTranslator(locale)("publicHeadline")}
           </p>
         </aside>
         <section
-          aria-label={m.publicSignIn({}, { locale })}
+          aria-label={getPublicTranslator(locale)("publicSignIn")}
           className="mx-auto grid w-full max-w-[30rem] min-w-0 gap-5 rounded-panel border border-border bg-card p-5 text-card-foreground sm:p-8"
         >
           {children}

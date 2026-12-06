@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import {
   parseLabelInput,
   RunnerLabelsInput,
@@ -21,7 +20,7 @@ type Draft = Pick<Update, "runtimeMode" | "preferredRunnerId" | "defaultExecutor
 
 export function BotRuntimeSettings({ bot }: { bot: Bot }) {
   const { client } = useConsole();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const cache = useQueryClient();
   const toast = useToast();
   const formId = useId();
@@ -62,19 +61,19 @@ export function BotRuntimeSettings({ bot }: { bot: Bot }) {
       cache.setQueryData(keys.bot(workspaceId, botId), updated);
       void cache.invalidateQueries({ queryKey: keys.workspace(workspaceId) });
       setDraft({});
-      toast({ title: t(m.botRuntimeSaved) });
+      toast({ title: t("botRuntimeSaved") });
     },
   });
   const cloudEnabled = runtime.data?.cloudEnabled === true;
   const canSave =
     labels.success && changed && !save.isPending && !needsExecutor && (local || cloudEnabled);
   const cloudHint = cloudEnabled
-    ? m.botRuntimeCloudHint
+    ? "botRuntimeCloudHint"
     : runtime.isPending
-      ? m.mobileLoading
+      ? "mobileLoading"
       : runtime.isError
-        ? m.botRuntimeCloudCheckFailed
-        : m.botRuntimeCloudUnavailable;
+        ? "botRuntimeCloudCheckFailed"
+        : "botRuntimeCloudUnavailable";
 
   function saveSettings() {
     if (!canSave) return;
@@ -88,7 +87,7 @@ export function BotRuntimeSettings({ bot }: { bot: Bot }) {
   }
 
   return (
-    <SettingsSection title={t(m.botSettingsRuntime)} description={t(m.botSettingsRuntimeHint)}>
+    <SettingsSection title={t("botSettingsRuntime")} description={t("botSettingsRuntimeHint")}>
       <form
         method="post"
         className="grid gap-4"
@@ -99,11 +98,11 @@ export function BotRuntimeSettings({ bot }: { bot: Bot }) {
       >
         <RunnerLabelsInput value={labelText} onChange={setLabelText} disabled={save.isPending} />
         <fieldset className="grid gap-2" disabled={save.isPending}>
-          <legend className="sr-only">{t(m.botSettingsRuntime)}</legend>
+          <legend className="sr-only">{t("botSettingsRuntime")}</legend>
           {(
             [
-              ["runner_executor", m.botRuntimeLocal, m.botRuntimeLocalHint, false],
-              ["cloud_pi", m.botRuntimeCloud, cloudHint, !cloudEnabled],
+              ["runner_executor", "botRuntimeLocal", "botRuntimeLocalHint", false],
+              ["cloud_pi", "botRuntimeCloud", cloudHint, !cloudEnabled],
             ] as const
           ).map(([value, label, hint, disabled]) => (
             <label
@@ -134,7 +133,7 @@ export function BotRuntimeSettings({ bot }: { bot: Bot }) {
         </fieldset>
         {runtime.isError && (
           <Button size="sm" className="justify-self-start" onClick={() => void runtime.refetch()}>
-            {t(m.commonTryAgain)}
+            {t("commonTryAgain")}
           </Button>
         )}
         {local && (
@@ -145,8 +144,8 @@ export function BotRuntimeSettings({ bot }: { bot: Bot }) {
               retry={() => void runnerQuery.refetch()}
             />
             <SettingsField
-              label={t(m.botRuntimePreferredRunner)}
-              hint={t(m.botRuntimePreferredRunnerHint)}
+              label={t("botRuntimePreferredRunner")}
+              hint={t("botRuntimePreferredRunnerHint")}
             >
               {(field) => (
                 <Select
@@ -155,13 +154,13 @@ export function BotRuntimeSettings({ bot }: { bot: Bot }) {
                   value={runnerId ?? ""}
                   disabled={save.isPending || !runnerQuery.data}
                   items={[
-                    { value: "", label: t(m.botRuntimeAutomaticRunner) },
+                    { value: "", label: t("botRuntimeAutomaticRunner") },
                     ...(runnerId && !runner
-                      ? [{ value: runnerId, label: t(m.botRuntimeRunnerUnavailable) }]
+                      ? [{ value: runnerId, label: t("botRuntimeRunnerUnavailable") }]
                       : []),
                     ...runners.map((item) => ({
                       value: item.id,
-                      label: `${item.name} · ${t(item.online ? m.mobileOnline : m.mobileOffline)}`,
+                      label: `${item.name} · ${t(item.online ? "mobileOnline" : "mobileOffline")}`,
                     })),
                   ]}
                   onValueChange={(value) => {
@@ -171,14 +170,14 @@ export function BotRuntimeSettings({ bot }: { bot: Bot }) {
               )}
             </SettingsField>
             {executors.length ? (
-              <SettingsField label={t(m.commandExecutor)}>
+              <SettingsField label={t("commandExecutor")}>
                 {(field) => (
                   <Select
                     {...field}
                     name="defaultExecutor"
                     value={executorUnavailable ? null : executor}
                     disabled={save.isPending}
-                    placeholder={t(m.commandSelectExecutor)}
+                    placeholder={t("commandSelectExecutor")}
                     items={executors.map((value) => ({ value, label: value }))}
                     onValueChange={(defaultExecutor) => {
                       setDraft((current) => ({ ...current, defaultExecutor }));
@@ -188,17 +187,17 @@ export function BotRuntimeSettings({ bot }: { bot: Bot }) {
               </SettingsField>
             ) : (
               runnerQuery.isSuccess && (
-                <p className="text-sm text-muted-foreground">{t(m.botRuntimeNoExecutors)}</p>
+                <p className="text-sm text-muted-foreground">{t("botRuntimeNoExecutors")}</p>
               )
             )}
             {bot.sandboxComputerId && (
-              <p className="text-sm text-muted-foreground">{t(m.botRuntimeSandboxAssigned)}</p>
+              <p className="text-sm text-muted-foreground">{t("botRuntimeSandboxAssigned")}</p>
             )}
           </>
         )}
         <SettingsError error={save.error} />
         <Button type="submit" variant="primary" className="justify-self-end" disabled={!canSave}>
-          {t(save.isPending ? m.botSettingsSaving : m.botSettingsSave)}
+          {t(save.isPending ? "botSettingsSaving" : "botSettingsSave")}
         </Button>
       </form>
     </SettingsSection>

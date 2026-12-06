@@ -1,5 +1,5 @@
-import { LocaleProvider } from "@kipivo/i18n";
 import { expect, test } from "bun:test";
+import { LocaleProvider } from "@kipivo/i18n/sync";
 import { renderToStaticMarkup } from "react-dom/server";
 import { RenderHostProvider } from "./render-host";
 import { BotMarkdown } from "./markdown";

@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useI18n } from "@kipivo/i18n";
 import { keys } from "@kipivo/client/react";
 import { Button, Popover, PopoverContent, PopoverTitle, PopoverTrigger } from "@kipivo/ui";
 import {
@@ -17,27 +16,27 @@ import { SidebarIcon } from "./sidebar-icon";
 
 const kindMeta = {
   approval_pending: {
-    title: m.inboxApproval,
+    title: "inboxApproval",
     icon: Alert02Icon,
     tone: "text-warning",
   },
   run_completed: {
-    title: m.inboxRunCompleted,
+    title: "inboxRunCompleted",
     icon: CheckmarkCircle02Icon,
     tone: "text-success",
   },
   run_failed: {
-    title: m.inboxRunFailed,
+    title: "inboxRunFailed",
     icon: CancelCircleIcon,
     tone: "text-destructive",
   },
   routine_report: {
-    title: m.inboxRoutine,
+    title: "inboxRoutine",
     icon: Clock01Icon,
     tone: "text-info",
   },
   budget_alert: {
-    title: m.inboxBudget,
+    title: "inboxBudget",
     icon: Alert02Icon,
     tone: "text-warning",
   },
@@ -65,7 +64,7 @@ export function Inbox({
   surface?: "ghost" | "panel";
   placement?: "sidebar" | "topbar";
 }) {
-  const { locale, t } = useLocale();
+  const { locale, t } = useI18n("app");
   const {
     client,
     navigation: { navigate },
@@ -108,11 +107,11 @@ export function Inbox({
                 ? `relative size-8 shrink-0 px-0 text-muted-foreground hover:text-foreground aria-expanded:bg-accent aria-expanded:text-foreground ${surface === "panel" ? "shadow-xs" : ""}`
                 : "relative justify-start px-2 text-muted-foreground hover:text-foreground aria-expanded:bg-accent aria-expanded:text-foreground"
             }
-            aria-label={t(m.inboxTitle)}
-            title={isSidebar ? undefined : t(m.inboxTitle)}
+            aria-label={t("inboxTitle")}
+            title={isSidebar ? undefined : t("inboxTitle")}
           >
             <SidebarIcon name="bell" />
-            {!compact && <span>{t(m.inboxTitle)}</span>}
+            {!compact && <span>{t("inboxTitle")}</span>}
             {unread > 0 && (
               <span
                 className={
@@ -135,7 +134,7 @@ export function Inbox({
       >
         <div className="flex items-center justify-between gap-2 border-b border-border px-3.5 py-2.5">
           <PopoverTitle className="flex min-w-0 items-center gap-2 text-sm font-semibold text-foreground">
-            <span className="truncate">{t(m.inboxTitle)}</span>
+            <span className="truncate">{t("inboxTitle")}</span>
             {unread > 0 && (
               <span className="rounded-full bg-destructive/10 px-1.5 py-0.5 text-[11px] leading-none font-medium tabular-nums text-destructive">
                 {unread}
@@ -149,7 +148,7 @@ export function Inbox({
             disabled={!unread || all.isPending}
             onClick={() => all.mutate()}
           >
-            {t(m.inboxMarkAll)}
+            {t("inboxMarkAll")}
           </Button>
         </div>
 
@@ -158,7 +157,7 @@ export function Inbox({
             role="alert"
             className="border-b border-border bg-destructive/5 px-3.5 py-2 text-xs text-destructive"
           >
-            {t(m.settingsFailed)}
+            {t("settingsFailed")}
           </p>
         )}
 
@@ -218,7 +217,7 @@ export function Inbox({
               <Icon icon={Notification01Icon} size={18} aria-hidden />
             </span>
             <p className="text-xs text-muted-foreground">
-              {t(inbox.isPending ? m.paletteLoading : m.inboxEmpty)}
+              {t(inbox.isPending ? "paletteLoading" : "inboxEmpty")}
             </p>
           </div>
         )}
@@ -232,7 +231,7 @@ export function Inbox({
               disabled={inbox.isFetchingNextPage}
               onClick={() => void inbox.fetchNextPage()}
             >
-              {t(m.fileLibraryMore)}
+              {t("fileLibraryMore")}
             </Button>
           </div>
         )}

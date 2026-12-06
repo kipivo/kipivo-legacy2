@@ -1,5 +1,5 @@
-import { LocaleProvider } from "@kipivo/i18n";
 import type { RpcInput, RpcOutput } from "@kipivo/protocol";
+import { LocaleProvider } from "@kipivo/i18n/sync";
 import { expect, test } from "bun:test";
 import {
   Window,

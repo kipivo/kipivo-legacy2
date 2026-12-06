@@ -1,4 +1,5 @@
-import { LocaleProvider, type Locale } from "@kipivo/i18n";
+import { type Locale } from "@kipivo/i18n";
+import { LocaleProvider } from "@kipivo/i18n/sync";
 import { expect, test } from "bun:test";
 import { Window } from "happy-dom";
 import { act } from "react";

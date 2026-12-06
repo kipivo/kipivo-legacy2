@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useI18n } from "@kipivo/i18n";
 import {
   AccountFactors,
   PasswordFactorFields,
@@ -17,7 +16,7 @@ const queries = ["account-security"] as const;
 
 export function AccountSecurity({ workspaceId }: { workspaceId: string }) {
   const { client } = useConsole();
-  const { locale, t } = useLocale();
+  const { locale, t } = useI18n("app");
   const host = useHost();
   const verifyPasskey = usePasskeyProof();
   const cache = useQueryClient();
@@ -80,9 +79,9 @@ export function AccountSecurity({ workspaceId }: { workspaceId: string }) {
   }
   return (
     <section className="grid gap-4 rounded-panel border border-border bg-card p-4 sm:p-5">
-      <h2 className="font-semibold">{t(m.accountTitle)}</h2>
+      <h2 className="font-semibold">{t("accountTitle")}</h2>
       <div className="grid gap-3">
-        <h3 className="text-sm font-medium">{t(m.accountSessions)}</h3>
+        <h3 className="text-sm font-medium">{t("accountSessions")}</h3>
         <ul className="grid gap-2">
           {sessions.data?.map((session) => (
             <li
@@ -90,7 +89,7 @@ export function AccountSecurity({ workspaceId }: { workspaceId: string }) {
               className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-2 text-sm"
             >
               <div className="min-w-0 break-all">
-                <p>{session.userAgent || t(m.accountUnknownDevice)}</p>
+                <p>{session.userAgent || t("accountUnknownDevice")}</p>
                 <p className="text-muted-foreground">
                   {[date.format(new Date(session.createdAt)), session.ipAddress]
                     .filter(Boolean)
@@ -98,10 +97,10 @@ export function AccountSecurity({ workspaceId }: { workspaceId: string }) {
                 </p>
               </div>
               {session.current ? (
-                <span className="text-muted-foreground">{t(m.accountCurrent)}</span>
+                <span className="text-muted-foreground">{t("accountCurrent")}</span>
               ) : (
                 <Button disabled={revoke.isPending} onClick={() => revoke.mutate(session.id)}>
-                  {t(m.accountRevoke)}
+                  {t("accountRevoke")}
                 </Button>
               )}
             </li>
@@ -112,14 +111,14 @@ export function AccountSecurity({ workspaceId }: { workspaceId: string }) {
           disabled={revoke.isPending || !sessions.data?.some((session) => !session.current)}
           onClick={() => revoke.mutate(undefined)}
         >
-          {t(m.accountRevokeOthers)}
+          {t("accountRevokeOthers")}
         </Button>
       </div>
       {account.data?.hasPassword && (
         <form method="post" className="grid max-w-md gap-2" onSubmit={password}>
-          <h3 className="text-sm font-medium">{t(m.accountChangePassword)}</h3>
+          <h3 className="text-sm font-medium">{t("accountChangePassword")}</h3>
           <label className="grid gap-1 text-sm">
-            {t(m.accountCurrentPassword)}
+            {t("accountCurrentPassword")}
             <Input
               type="password"
               name="current"
@@ -129,7 +128,7 @@ export function AccountSecurity({ workspaceId }: { workspaceId: string }) {
             />
           </label>
           <label className="grid gap-1 text-sm">
-            {t(m.accountNewPassword)}
+            {t("accountNewPassword")}
             <Input
               type="password"
               name="next"
@@ -141,20 +140,20 @@ export function AccountSecurity({ workspaceId }: { workspaceId: string }) {
           </label>
           <label className="flex cursor-pointer items-center gap-2 text-sm">
             <Checkbox name="revoke" />
-            {t(m.accountRevokeOthers)}
+            {t("accountRevokeOthers")}
           </label>
           <Button type="submit" disabled={change.isPending} className="justify-self-start">
-            {t(m.accountChangePassword)}
+            {t("accountChangePassword")}
           </Button>
           {change.isSuccess && (
             <p role="status" className="text-sm">
-              {t(m.accountUpdated)}
+              {t("accountUpdated")}
             </p>
           )}
         </form>
       )}
       {(account.isError || sessions.isError || change.isError || revoke.isError) && (
-        <Notice>{t(m.accountFailed)}</Notice>
+        <Notice>{t("accountFailed")}</Notice>
       )}
       {account.data && (
         <AccountFactors account={account.data} workspaceId={workspaceId} refresh={refresh} />
@@ -168,15 +167,15 @@ export function AccountSecurity({ workspaceId }: { workspaceId: string }) {
           setConfirming(true);
         }}
       >
-        {t(m.accountDelete)}
+        {t("accountDelete")}
       </Button>
       <AlertDialog
         open={confirming}
         onOpenChange={(open) => {
           if (!remove.isPending) setConfirming(open);
         }}
-        title={t(m.accountDelete)}
-        description={t(m.accountDeleteNotice)}
+        title={t("accountDelete")}
+        description={t("accountDeleteNotice")}
         returnFocus={deleteButton}
         initialFocus={cancelButton}
       >
@@ -184,7 +183,7 @@ export function AccountSecurity({ workspaceId }: { workspaceId: string }) {
           {account.data?.twoFactorEnabled && account.data.hasPassword && <PasswordFactorFields />}
           {!account.data?.twoFactorEnabled && account.data?.hasPassword && (
             <label className="grid gap-1 text-sm">
-              {t(m.accountCurrentPassword)}
+              {t("accountCurrentPassword")}
               <Input
                 type="password"
                 name="password"
@@ -195,7 +194,7 @@ export function AccountSecurity({ workspaceId }: { workspaceId: string }) {
             </label>
           )}
           <label className="grid gap-1 text-sm">
-            {t(m.accountDeleteConfirm)}
+            {t("accountDeleteConfirm")}
             <Input name="confirm" autoComplete="off" required pattern="DELETE" />
           </label>
           {remove.isError && (
@@ -203,8 +202,8 @@ export function AccountSecurity({ workspaceId }: { workspaceId: string }) {
               {t(
                 (remove.error as { data?: { code?: unknown } }).data?.code ===
                   "workspace_ownership_transfer_required"
-                  ? m.teamTransferRequired
-                  : m.accountFailed,
+                  ? "teamTransferRequired"
+                  : "accountFailed",
               )}
             </Notice>
           )}
@@ -215,7 +214,7 @@ export function AccountSecurity({ workspaceId }: { workspaceId: string }) {
               disabled={remove.isPending}
               onClick={() => setConfirming(false)}
             >
-              {t(m.accountCancel)}
+              {t("accountCancel")}
             </Button>
             {account.data?.twoFactorEnabled &&
               host.webAuth &&
@@ -228,12 +227,12 @@ export function AccountSecurity({ workspaceId }: { workspaceId: string }) {
                       remove.mutate({ passkey: true });
                   }}
                 >
-                  {t(m.authPasskeyVerify)}
+                  {t("authPasskeyVerify")}
                 </Button>
               )}
             {(!account.data?.twoFactorEnabled || account.data.hasPassword) && (
               <Button type="submit" disabled={remove.isPending} className="text-destructive">
-                {t(m.accountDelete)}
+                {t("accountDelete")}
               </Button>
             )}
           </div>

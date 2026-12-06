@@ -1,7 +1,6 @@
 import { keys } from "@kipivo/client/react";
-import { useLocale } from "@kipivo/i18n";
+import { useTranslations, useI18n, type AppStaticMessageKey } from "@kipivo/i18n";
 import { actionErrorMessage } from "@kipivo/i18n/errors";
-import * as m from "@kipivo/i18n/messages";
 import { mergeStrategy, type RpcOutput } from "@kipivo/protocol";
 import { Button, EmptyState, Select, Tabs } from "@kipivo/ui";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -22,7 +21,7 @@ export function Tasks({ workspaceId, projectId }: { workspaceId: string; project
     client,
     navigation: { Link },
   } = useConsole();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const project = useQuery({
     ...client.queries.projects(workspaceId),
     select: (data) => data.find((item) => item.id === projectId) ?? null,
@@ -31,19 +30,19 @@ export function Tasks({ workspaceId, projectId }: { workspaceId: string; project
   return (
     <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,25rem)]">
       <section className="grid min-w-0 gap-3 wrap-anywhere">
-        <Title>{project.data?.name ?? t(m.commandProject)}</Title>
+        <Title>{project.data?.name ?? t("commandProject")}</Title>
         <Tabs.Root key={projectId} defaultValue="tasks" className="grid min-w-0 gap-3">
-          <Tabs.List aria-label={t(m.commandProject)}>
-            <Tabs.Tab value="tasks">{t(m.projectTasks)}</Tabs.Tab>
-            {project.data && <Tabs.Tab value="settings">{t(m.projectSettings)}</Tabs.Tab>}
+          <Tabs.List aria-label={t("commandProject")}>
+            <Tabs.Tab value="tasks">{t("projectTasks")}</Tabs.Tab>
+            {project.data && <Tabs.Tab value="settings">{t("projectSettings")}</Tabs.Tab>}
             <Tabs.Indicator />
           </Tabs.List>
           <Tabs.Panel value="tasks">
             {tasks.isPending ? (
-              <Notice>{t(m.projectTasksLoading)}</Notice>
+              <Notice>{t("projectTasksLoading")}</Notice>
             ) : tasks.isError ? (
-              <Notice retry={() => void tasks.refetch()} retryLabel={t(m.commonTryAgain)}>
-                {t(m.projectTasksFailed)}
+              <Notice retry={() => void tasks.refetch()} retryLabel={t("commonTryAgain")}>
+                {t("projectTasksFailed")}
               </Notice>
             ) : tasks.data.length ? (
               <ul className="grid gap-2">
@@ -56,14 +55,14 @@ export function Tasks({ workspaceId, projectId }: { workspaceId: string; project
                 ))}
               </ul>
             ) : (
-              <EmptyState title={t(m.projectTasksEmpty)} />
+              <EmptyState title={t("projectTasksEmpty")} />
             )}
           </Tabs.Panel>
           {project.data && (
             <Tabs.Panel value="settings" keepMounted className="space-y-3">
               {project.data.kind === "directory" ? (
                 <p className="rounded-panel border border-border bg-card p-4 text-sm text-muted-foreground sm:p-5">
-                  {t(m.projectDirectorySettingsHint)}
+                  {t("projectDirectorySettingsHint")}
                 </p>
               ) : (
                 <MergeStrategySetting workspaceId={workspaceId} project={project.data} />
@@ -81,14 +80,14 @@ export function Tasks({ workspaceId, projectId }: { workspaceId: string; project
 }
 
 const strategyLabels = {
-  squash: m.projectStrategySquash,
-  rebase: m.projectStrategyRebase,
-  merge: m.projectStrategyMerge,
-} satisfies Record<Project["mergeStrategy"], typeof m.projectStrategySquash>;
+  squash: "projectStrategySquash",
+  rebase: "projectStrategyRebase",
+  merge: "projectStrategyMerge",
+} satisfies Record<Project["mergeStrategy"], AppStaticMessageKey>;
 
 function MergeStrategySetting({ workspaceId, project }: { workspaceId: string; project: Project }) {
   const { client } = useConsole();
-  const { locale, t } = useLocale();
+  const { locale, t } = useI18n("app");
   const cache = useQueryClient();
   const [draft, setDraft] = useState<Project["mergeStrategy"]>();
   const strategy = draft ?? project.mergeStrategy;
@@ -109,7 +108,7 @@ function MergeStrategySetting({ workspaceId, project }: { workspaceId: string; p
       }}
     >
       <Select
-        label={t(m.projectMergeStrategy)}
+        label={t("projectMergeStrategy")}
         value={strategy}
         disabled={update.isPending}
         items={mergeStrategy.options.map((value) => ({
@@ -127,7 +126,7 @@ function MergeStrategySetting({ workspaceId, project }: { workspaceId: string; p
         type="submit"
         disabled={update.isPending || strategy === project.mergeStrategy}
       >
-        {t(m.projectSaveMergeStrategy)}
+        {t("projectSaveMergeStrategy")}
       </Button>
       {update.error && (
         <p role="alert" className="text-sm text-destructive">
@@ -136,7 +135,7 @@ function MergeStrategySetting({ workspaceId, project }: { workspaceId: string; p
       )}
       {update.isSuccess && (
         <p role="status" className="text-sm text-success">
-          {t(m.projectMergeStrategySaved)}
+          {t("projectMergeStrategySaved")}
         </p>
       )}
     </form>

@@ -1,5 +1,5 @@
-import * as m from "@kipivo/i18n/messages";
 import type { Locale } from "@kipivo/i18n/runtime";
+import { getPublicTranslator } from "@kipivo/i18n";
 
 export type PublicLoopStepId = "plan" | "worktree" | "checks" | "review";
 
@@ -37,41 +37,41 @@ export type PublicLoopArtifact = {
 };
 
 export function buildPublicRunLoopData(locale: Locale) {
-  const copy = (message: typeof m.publicLoopLabel) => message({}, { locale });
+  const copy = getPublicTranslator(locale);
 
   const steps: readonly PublicLoopStep[] = [
     {
       id: "plan",
-      label: copy(m.publicLoopStepPlan),
+      label: copy("publicLoopStepPlan"),
       executor: "codex · plan",
-      summary: copy(m.publicLoopStepPlanSummary),
+      summary: copy("publicLoopStepPlanSummary"),
       duration: "12s",
       runs: 1,
       status: "done",
     },
     {
       id: "worktree",
-      label: copy(m.publicLoopStepWorktree),
+      label: copy("publicLoopStepWorktree"),
       executor: "codex · worktree",
-      summary: copy(m.publicLoopStepWorktreeSummary),
+      summary: copy("publicLoopStepWorktreeSummary"),
       duration: "34s",
       runs: 3,
       status: "done",
     },
     {
       id: "checks",
-      label: copy(m.publicLoopStepChecks),
+      label: copy("publicLoopStepChecks"),
       executor: ".kipivo.toml",
-      summary: copy(m.publicLoopStepChecksSummary),
+      summary: copy("publicLoopStepChecksSummary"),
       duration: "21s",
       runs: 2,
       status: "done",
     },
     {
       id: "review",
-      label: copy(m.publicLoopStepReview),
+      label: copy("publicLoopStepReview"),
       executor: "AI + Human",
-      summary: copy(m.publicLoopStepReviewSummary),
+      summary: copy("publicLoopStepReviewSummary"),
       duration: "11s",
       runs: 2,
       status: "running",
@@ -84,9 +84,9 @@ export function buildPublicRunLoopData(locale: Locale) {
       id: "checks->worktree",
       from: "checks",
       to: "worktree",
-      label: copy(m.publicLoopBackChecks),
+      label: copy("publicLoopBackChecks"),
       count: 1,
-      reason: copy(m.publicLoopBackChecksReason),
+      reason: copy("publicLoopBackChecksReason"),
       fromX: 625,
       toX: 392,
       arcY: 36,
@@ -96,9 +96,9 @@ export function buildPublicRunLoopData(locale: Locale) {
       id: "review->worktree",
       from: "review",
       to: "worktree",
-      label: copy(m.publicLoopBackReview),
+      label: copy("publicLoopBackReview"),
       count: 1,
-      reason: copy(m.publicLoopBackReviewReason),
+      reason: copy("publicLoopBackReviewReason"),
       fromX: 875,
       toX: 358,
       arcY: 78,
@@ -110,8 +110,8 @@ export function buildPublicRunLoopData(locale: Locale) {
     {
       id: "diff",
       step: "worktree",
-      title: copy(m.publicLoopArtifactDiff),
-      kindLabel: copy(m.publicLoopArtifactKindDiff),
+      title: copy("publicLoopArtifactDiff"),
+      kindLabel: copy("publicLoopArtifactKindDiff"),
       kind: "diff",
       meta: "+6 −2 · apps/api/src/auth.ts",
       lines: [
@@ -123,8 +123,8 @@ export function buildPublicRunLoopData(locale: Locale) {
     {
       id: "checks",
       step: "checks",
-      title: copy(m.publicLoopArtifactChecks),
-      kindLabel: copy(m.publicLoopArtifactKindLog),
+      title: copy("publicLoopArtifactChecks"),
+      kindLabel: copy("publicLoopArtifactKindLog"),
       kind: "log",
       meta: "base_sha · 21s",
       lines: [
@@ -136,14 +136,14 @@ export function buildPublicRunLoopData(locale: Locale) {
     {
       id: "review",
       step: "review",
-      title: copy(m.publicLoopArtifactReview),
-      kindLabel: copy(m.publicLoopArtifactKindReview),
+      title: copy("publicLoopArtifactReview"),
+      kindLabel: copy("publicLoopArtifactKindReview"),
       kind: "review",
-      meta: copy(m.publicLoopArtifactReviewMeta),
+      meta: copy("publicLoopArtifactReviewMeta"),
       lines: [
-        { text: copy(m.publicLoopArtifactReviewLine1), tone: "ok" },
-        { text: copy(m.publicLoopArtifactReviewLine2), tone: "ok" },
-        { text: copy(m.publicLoopArtifactReviewLine3), tone: "muted" },
+        { text: copy("publicLoopArtifactReviewLine1"), tone: "ok" },
+        { text: copy("publicLoopArtifactReviewLine2"), tone: "ok" },
+        { text: copy("publicLoopArtifactReviewLine3"), tone: "muted" },
       ],
     },
   ];

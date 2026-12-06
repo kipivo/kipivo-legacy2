@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useI18n } from "@kipivo/i18n";
 import { keys } from "@kipivo/client/react";
 import { actionErrorMessage } from "@kipivo/i18n/errors";
 import {
@@ -26,10 +25,10 @@ import { useConsole, useConsoleUi } from "@kipivo/blocks";
 import { TurnRuntimePopover } from "./turn-runtime-fields";
 
 const flowLabels = {
-  run: m.runFlowRun,
-  analyze_then_do: m.runFlowAnalyzeThenDo,
-  wait_for_go: m.runFlowWaitForGo,
-};
+  run: "runFlowRun",
+  analyze_then_do: "runFlowAnalyzeThenDo",
+  wait_for_go: "runFlowWaitForGo",
+} as const;
 
 type Bot = RpcOutput["bots"]["get"];
 type Message = RpcOutput["messages"]["list"][number];
@@ -54,7 +53,7 @@ export function BotComposer({
   onSent: (message: Message) => void;
 }) {
   const { client } = useConsole();
-  const { locale, t } = useLocale();
+  const { locale, t } = useI18n("app");
   const toast = useToast();
   const cache = useQueryClient();
   const draft = useConsoleUi((state) => state.botDrafts[bot.id] ?? "");
@@ -142,7 +141,7 @@ export function BotComposer({
     onError: (error) =>
       toast({
         kind: "error",
-        title: t(m.botSendFailed),
+        title: t("botSendFailed"),
         description: actionErrorMessage(error, locale),
       }),
   });
@@ -167,9 +166,9 @@ export function BotComposer({
             {t(
               cloud
                 ? bot.defaultProjectId
-                  ? m.botCloudRunHint
-                  : m.botCloudNeedsProject
-                : m.botLocalNeedsProject,
+                  ? "botCloudRunHint"
+                  : "botCloudNeedsProject"
+                : "botLocalNeedsProject",
             )}
           </span>
         )}
@@ -181,7 +180,7 @@ export function BotComposer({
           className="inline-flex shrink-0 cursor-pointer items-center gap-1 font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:rounded-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
         >
           {bot.defaultProjectId && <Icon icon={Settings02Icon} size={13} aria-hidden />}
-          <span>{t(m.botSettingsTitle)}</span>
+          <span>{t("botSettingsTitle")}</span>
         </button>
       )}
     </>
@@ -199,7 +198,7 @@ export function BotComposer({
               className="absolute right-4 bottom-full mb-2 shadow-xs"
               onClick={onJumpToLatest}
             >
-              {t(m.botJumpToLatest)}
+              {t("botJumpToLatest")}
             </Button>
           ) : undefined
         }
@@ -223,7 +222,7 @@ export function BotComposer({
       >
         <FileSelectionList selection={attachments} disabled={send.isPending} />
         <label htmlFor={composerId} className="sr-only">
-          {t(m.botMessageTo, { name: bot.name })}
+          {t("botMessageTo", { name: bot.name })}
         </label>
         <Textarea
           id={composerId}
@@ -233,7 +232,7 @@ export function BotComposer({
           className="max-h-36 min-h-14 resize-none border-0 bg-card px-1.5 leading-relaxed focus-visible:outline-none"
           rows={2}
           maxLength={32_000}
-          placeholder={t(m.botMessageToPlaceholder, { name: bot.name })}
+          placeholder={t("botMessageToPlaceholder", { name: bot.name })}
           required
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
@@ -249,7 +248,7 @@ export function BotComposer({
           <div className="flex min-w-0 items-center gap-1">
             <FileAttachButton selection={attachments} disabled={send.isPending} />
             <span className="hidden truncate text-xs text-muted-foreground @md:inline">
-              {t(m.botAttachmentHint)}
+              {t("botAttachmentHint")}
             </span>
           </div>
           <div className="flex min-w-0 items-center gap-1.5">
@@ -260,7 +259,7 @@ export function BotComposer({
                   aria-describedby={cloud ? cloudHintId : undefined}
                   onCheckedChange={setDispatch}
                 />
-                {t(cloud ? m.botAllowCloudRun : m.botStartRun)}
+                {t(cloud ? "botAllowCloudRun" : "botStartRun")}
               </label>
             )}
             {bot.defaultProjectId && dispatch && (
@@ -300,8 +299,8 @@ export function BotComposer({
               size="sm"
               variant="primary"
               className="size-9 rounded-full px-0"
-              aria-label={send.isPending ? t(m.botSending) : t(m.botSend)}
-              title={send.isPending ? t(m.botSending) : t(m.botSend)}
+              aria-label={send.isPending ? t("botSending") : t("botSend")}
+              title={send.isPending ? t("botSending") : t("botSend")}
               disabled={send.isPending || attachments.busy || !draft.trim()}
             >
               <Icon icon={ArrowUp02Icon} size={18} aria-hidden />

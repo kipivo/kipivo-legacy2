@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { keys } from "@kipivo/client/react";
 import type { RpcInput, RpcOutput } from "@kipivo/protocol";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -19,7 +18,7 @@ export function RuntimeSettings({
 }: BotSettingsProps & {
   bot: RpcOutput["bots"]["get"];
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const cache = useQueryClient();
   const [draft, setDraft] = useState<Draft>({});
   const mode = draft.runtimeMode ?? bot.runtimeMode;
@@ -57,12 +56,12 @@ export function RuntimeSettings({
   const cloudEnabled = runtime.data?.cloudEnabled === true;
   const canSave = changed && !save.isPending && !needsExecutor && (local || cloudEnabled);
   const cloudHint = cloudEnabled
-    ? m.botRuntimeCloudHint
+    ? "botRuntimeCloudHint"
     : runtime.isPending
-      ? m.mobileLoading
+      ? "mobileLoading"
       : runtime.isError
-        ? m.botRuntimeCloudCheckFailed
-        : m.botRuntimeCloudUnavailable;
+        ? "botRuntimeCloudCheckFailed"
+        : "botRuntimeCloudUnavailable";
 
   function saveSettings() {
     if (!canSave) return;
@@ -74,21 +73,21 @@ export function RuntimeSettings({
     });
   }
 
-  const selectedBadge = <Badge label={t(m.botRuntimeSelected)} tone="accent" />;
+  const selectedBadge = <Badge label={t("botRuntimeSelected")} tone="accent" />;
   return (
     <Section>
-      <Body tone="muted">{t(m.botSettingsRuntimeHint)}</Body>
+      <Body tone="muted">{t("botSettingsRuntimeHint")}</Body>
       <Section>
         <Row
-          title={t(m.botRuntimeLocal)}
-          detail={t(m.botRuntimeLocalHint)}
+          title={t("botRuntimeLocal")}
+          detail={t("botRuntimeLocalHint")}
           selected={local}
           badge={local ? selectedBadge : undefined}
           disabled={save.isPending}
           onPress={() => setDraft((current) => ({ ...current, runtimeMode: "runner_executor" }))}
         />
         <Row
-          title={t(m.botRuntimeCloud)}
+          title={t("botRuntimeCloud")}
           detail={t(cloudHint)}
           selected={!local}
           badge={!local ? selectedBadge : undefined}
@@ -98,7 +97,7 @@ export function RuntimeSettings({
         {runtime.isError && (
           <Action
             kind="secondary"
-            label={t(m.commonTryAgain)}
+            label={t("commonTryAgain")}
             onPress={() => void runtime.refetch()}
           />
         )}
@@ -106,17 +105,17 @@ export function RuntimeSettings({
       {local && (
         <>
           <Section>
-            <Body>{t(m.botRuntimePreferredRunner)}</Body>
-            <Body tone="muted">{t(m.botRuntimePreferredRunnerHint)}</Body>
+            <Body>{t("botRuntimePreferredRunner")}</Body>
+            <Body tone="muted">{t("botRuntimePreferredRunnerHint")}</Body>
             {runnerQuery.isPending && <Pending />}
             {runnerQuery.isError && <LoadError retry={runnerQuery.refetch} />}
             {runnerId && !runner && !runnerQuery.isPending && (
-              <Row title={t(m.botRuntimeRunnerUnavailable)} badge={selectedBadge} />
+              <Row title={t("botRuntimeRunnerUnavailable")} badge={selectedBadge} />
             )}
             {runnerQuery.data && (
               <>
                 <Row
-                  title={t(m.botRuntimeAutomaticRunner)}
+                  title={t("botRuntimeAutomaticRunner")}
                   selected={runnerId === null}
                   badge={runnerId === null ? selectedBadge : undefined}
                   disabled={save.isPending}
@@ -126,7 +125,7 @@ export function RuntimeSettings({
                   <Row
                     key={item.id}
                     title={item.name}
-                    detail={t(item.online ? m.mobileOnline : m.mobileOffline)}
+                    detail={t(item.online ? "mobileOnline" : "mobileOffline")}
                     selected={runnerId === item.id}
                     badge={runnerId === item.id ? selectedBadge : undefined}
                     disabled={save.isPending}
@@ -139,8 +138,8 @@ export function RuntimeSettings({
             )}
           </Section>
           <Section>
-            <Body>{t(m.commandExecutor)}</Body>
-            {executorUnavailable && <Body tone="muted">{t(m.commandSelectExecutor)}</Body>}
+            <Body>{t("commandExecutor")}</Body>
+            {executorUnavailable && <Body tone="muted">{t("commandSelectExecutor")}</Body>}
             {executors.map((item) => (
               <Row
                 key={item}
@@ -152,21 +151,21 @@ export function RuntimeSettings({
               />
             ))}
             {!executors.length && runnerQuery.isSuccess && (
-              <Body tone="muted">{t(m.botRuntimeNoExecutors)}</Body>
+              <Body tone="muted">{t("botRuntimeNoExecutors")}</Body>
             )}
           </Section>
-          {bot.sandboxComputerId && <Body tone="muted">{t(m.botRuntimeSandboxAssigned)}</Body>}
+          {bot.sandboxComputerId && <Body tone="muted">{t("botRuntimeSandboxAssigned")}</Body>}
         </>
       )}
       <SettingsError error={save.error} />
       <Action
-        label={t(save.isPending ? m.botSettingsSaving : m.botSettingsSave)}
+        label={t(save.isPending ? "botSettingsSaving" : "botSettingsSave")}
         disabled={!canSave}
         onPress={saveSettings}
       />
       {save.isSuccess && !changed && (
         <View accessibilityLiveRegion="polite">
-          <Body tone="muted">{t(m.botRuntimeSaved)}</Body>
+          <Body tone="muted">{t("botRuntimeSaved")}</Body>
         </View>
       )}
     </Section>

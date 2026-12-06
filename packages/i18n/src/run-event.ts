@@ -1,29 +1,17 @@
 import { streamRunEvent, type RpcOutput } from "@kipivo/protocol";
-import {
-  eventAgentMessage,
-  eventAgentStatus,
-  eventAgentThought,
-  eventAgentWaitingForReset,
-  eventCheckCompleted,
-  eventCheckStarted,
-  eventExecutorCompleted,
-  eventExecutorStarted,
-  eventFileChanged,
-  eventToolCompleted,
-  eventToolStarted,
-} from "../generated/messages.js";
-import { getLocale, type Locale } from "./runtime";
+import { baseLocale, type Locale } from "./runtime";
+import { getAppTranslator } from "./sync";
 
 const eventLabels = {
-  "agent.message": eventAgentMessage,
-  "agent.thought": eventAgentThought,
-  "tool.started": eventToolStarted,
-  "tool.completed": eventToolCompleted,
-  "file.changed": eventFileChanged,
-  "check.started": eventCheckStarted,
-  "check.completed": eventCheckCompleted,
-  "executor.started": eventExecutorStarted,
-  "executor.completed": eventExecutorCompleted,
+  "agent.message": "eventAgentMessage",
+  "agent.thought": "eventAgentThought",
+  "tool.started": "eventToolStarted",
+  "tool.completed": "eventToolCompleted",
+  "file.changed": "eventFileChanged",
+  "check.started": "eventCheckStarted",
+  "check.completed": "eventCheckCompleted",
+  "executor.started": "eventExecutorStarted",
+  "executor.completed": "eventExecutorCompleted",
 } as const;
 
 export type RunEventCopy = {
@@ -37,11 +25,12 @@ export type RunEventCopy = {
 
 type RunEvent = RpcOutput["listEvents"][number];
 
-export function describeRunEvent(event: RunEvent, locale: Locale = getLocale()): RunEventCopy {
+export function describeRunEvent(event: RunEvent, locale: Locale = baseLocale): RunEventCopy {
+  const t = getAppTranslator(locale);
   const parsed = streamRunEvent.safeParse(event);
   if (parsed.success) {
     const { kind, payload } = parsed.data;
-    const label = eventLabels[kind]({}, { locale });
+    const label = t(eventLabels[kind]);
     switch (kind) {
       case "agent.message":
       case "agent.thought":
@@ -73,16 +62,18 @@ export function describeRunEvent(event: RunEvent, locale: Locale = getLocale()):
   switch (kind) {
     case "agent.status":
       return {
-        label: (text("status") === "waiting_for_usage_reset"
-          ? eventAgentWaitingForReset
-          : eventAgentStatus)({}, { locale }),
+        label: t(
+          text("status") === "waiting_for_usage_reset"
+            ? "eventAgentWaitingForReset"
+            : "eventAgentStatus",
+        ),
         category: "system",
       };
     case "check.started":
     case "check.completed": {
       const status = text("status");
       return {
-        label: eventLabels[kind]({}, { locale }),
+        label: t(eventLabels[kind]),
         detail: text("name"),
         category: "check",
         check:
@@ -93,7 +84,7 @@ export function describeRunEvent(event: RunEvent, locale: Locale = getLocale()):
     case "executor.started":
     case "executor.completed":
       return {
-        label: eventLabels[kind]({}, { locale }),
+        label: t(eventLabels[kind]),
         detail: text("executor"),
         output: text("summary"),
         category: "system",
@@ -116,7 +107,7 @@ export type RunTimelineEntry = RunEventCopy & { seq: number; kind: string };
 /** ACP text chunks can split words. Join consecutive chunks of the same kind. */
 export function runTimelineCopy(
   events: readonly RunEvent[],
-  locale: Locale = getLocale(),
+  locale: Locale = baseLocale,
 ): RunTimelineEntry[] {
   const entries: RunTimelineEntry[] = [];
   let lastSeq = 0;

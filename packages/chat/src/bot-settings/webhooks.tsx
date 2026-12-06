@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations, useI18n } from "@kipivo/i18n";
 import {
   issueProvider,
   issueSettings,
@@ -24,7 +23,7 @@ const providers = {
 };
 
 export function BotWebhookSettings({ bot }: { bot: Bot }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const { client } = useConsole();
   const cache = useQueryClient();
   const action = useAction();
@@ -34,15 +33,15 @@ export function BotWebhookSettings({ bot }: { bot: Bot }) {
   const list = useQuery({ queryKey, queryFn: () => client.rpc.webhooks.list({ botId: bot.id }) });
   const refresh = () => cache.invalidateQueries({ queryKey });
   if (!bot.defaultProjectId || bot.runtimeMode !== "runner_executor")
-    return <p className="text-sm text-muted-foreground">{t(m.webhookUnavailable)}</p>;
+    return <p className="text-sm text-muted-foreground">{t("webhookUnavailable")}</p>;
   return (
     <section className="grid gap-4">
-      <h2 className="text-lg font-semibold">{t(m.webhookTitle)}</h2>
-      <p className="text-sm text-muted-foreground">{t(m.webhookIntro)}</p>
-      {list.isError && <p role="alert">{t(m.webhookLoadFailed)}</p>}
+      <h2 className="text-lg font-semibold">{t("webhookTitle")}</h2>
+      <p className="text-sm text-muted-foreground">{t("webhookIntro")}</p>
+      {list.isError && <p role="alert">{t("webhookLoadFailed")}</p>}
       {action.error !== null && (
         <p role="alert" className="text-destructive">
-          {t(m.webhookActionFailed)}
+          {t("webhookActionFailed")}
         </p>
       )}
       <WebhookForm
@@ -64,7 +63,7 @@ export function BotWebhookSettings({ bot }: { bot: Bot }) {
             aria-expanded={selected === trigger.id}
             onClick={() => setSelected(selected === trigger.id ? undefined : trigger.id)}
           >
-            <span>{providers[trigger.provider] || t(m.webhookGeneric)}</span>
+            <span>{providers[trigger.provider] || t("webhookGeneric")}</span>
             <span className="font-mono text-xs text-muted-foreground">
               ••••{trigger.secretHint}
             </span>
@@ -106,7 +105,7 @@ function WebhookForm({
   pending: boolean;
   submit: (input: Pick<Trigger, "provider" | "eventFilter" | "promptTemplate" | "enabled">) => void;
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const id = useId();
   return (
     <form
@@ -129,44 +128,44 @@ function WebhookForm({
     >
       {!trigger && (
         <Select
-          label={t(m.webhookProvider)}
+          label={t("webhookProvider")}
           name="provider"
           size="sm"
           defaultValue="github"
           items={webhookProvider.options.map((value) => ({
             value,
-            label: providers[value] || t(m.webhookGeneric),
+            label: providers[value] || t("webhookGeneric"),
           }))}
         />
       )}
       <label className="grid gap-1 text-sm" htmlFor={id + "-events"}>
-        {t(m.webhookFilter)}
+        {t("webhookFilter")}
         <Input
           id={id + "-events"}
           name="events"
           defaultValue={trigger?.eventFilter.events.join(", ")}
-          placeholder={t(m.webhookFilterPlaceholder)}
+          placeholder={t("webhookFilterPlaceholder")}
           maxLength={1_600}
           pattern="[a-zA-Z0-9_.,: \\-]*"
         />
       </label>
       <label className="grid gap-1 text-sm" htmlFor={id + "-template"}>
-        {t(m.webhookTemplate)}
+        {t("webhookTemplate")}
         <Textarea
           id={id + "-template"}
           name="template"
           rows={2}
           required
           maxLength={8_000}
-          defaultValue={trigger?.promptTemplate ?? t(m.webhookDefaultPrompt)}
+          defaultValue={trigger?.promptTemplate ?? t("webhookDefaultPrompt")}
         />
       </label>
       <label className="flex cursor-pointer items-center gap-2 text-sm">
         <Checkbox name="enabled" defaultChecked={trigger?.enabled ?? true} />
-        {t(m.webhookEnable)}
+        {t("webhookEnable")}
       </label>
       <Button className="w-fit" size="sm" type="submit" disabled={pending}>
-        {t(trigger ? m.webhookSave : m.webhookAdd)}
+        {t(trigger ? "webhookSave" : "webhookAdd")}
       </Button>
     </form>
   );
@@ -189,7 +188,7 @@ function TriggerDetails({
 }) {
   const { client } = useConsole();
   const { copyText } = useHost();
-  const { locale, t } = useLocale();
+  const { locale, t } = useI18n("app");
   const [confirm, setConfirm] = useState(false);
   const [copied, setCopied] = useState("");
   const deliveries = useQuery({
@@ -202,33 +201,33 @@ function TriggerDetails({
     setCopied(field);
   };
   const statusLabel = {
-    accepted: m.webhookAccepted,
-    ignored: m.webhookIgnored,
-    failed: m.webhookFailed,
-  };
+    accepted: "webhookAccepted",
+    ignored: "webhookIgnored",
+    failed: "webhookFailed",
+  } as const;
   return (
     <div className="grid gap-3">
       <div className="flex flex-wrap items-center gap-2">
         <code className="min-w-0 text-xs wrap-anywhere">{trigger.url}</code>
         {copyText && (
           <Button size="sm" onClick={() => void copy(trigger.url, "url")}>
-            {t(copied === "url" ? m.webhookCopied : m.webhookCopyUrl)}
+            {t(copied === "url" ? "webhookCopied" : "webhookCopyUrl")}
           </Button>
         )}
       </div>
       {secret && (
         <div className="grid gap-2 rounded-control border border-border p-2">
-          <p className="text-sm">{t(m.webhookSignedSecret)}</p>
+          <p className="text-sm">{t("webhookSignedSecret")}</p>
           <code className="text-xs wrap-anywhere">{secret}</code>
           {copyText && (
             <Button className="w-fit" size="sm" onClick={() => void copy(secret, "secret")}>
-              {t(copied === "secret" ? m.webhookCopied : m.webhookCopySecret)}
+              {t(copied === "secret" ? "webhookCopied" : "webhookCopySecret")}
             </Button>
           )}
         </div>
       )}
       {trigger.provider === "generic" && (
-        <p className="text-xs text-muted-foreground">{t(m.webhookGenericSigning)}</p>
+        <p className="text-xs text-muted-foreground">{t("webhookGenericSigning")}</p>
       )}
       <WebhookForm key={trigger.id} trigger={trigger} pending={pending} submit={update} />
       {issueProvider.safeParse(trigger.provider).success && (
@@ -236,7 +235,7 @@ function TriggerDetails({
       )}
       {confirm && (
         <p role="status" className="text-sm">
-          {t(m.webhookRotateConfirm)}
+          {t("webhookRotateConfirm")}
         </p>
       )}
       <Button
@@ -251,10 +250,10 @@ function TriggerDetails({
           } else setConfirm(true);
         }}
       >
-        {t(m.webhookRotate)}
+        {t("webhookRotate")}
       </Button>
-      <h3 className="font-medium">{t(m.webhookDeliveries)}</h3>
-      {deliveries.data?.length === 0 && <p className="text-sm">{t(m.webhookNoDeliveries)}</p>}
+      <h3 className="font-medium">{t("webhookDeliveries")}</h3>
+      {deliveries.data?.length === 0 && <p className="text-sm">{t("webhookNoDeliveries")}</p>}
       <ul className="grid gap-1 text-xs">
         {deliveries.data?.map((row) => (
           <li key={row.id} className="flex flex-wrap gap-2">
@@ -269,7 +268,7 @@ function TriggerDetails({
 
 function IssueSettingsForm({ trigger, workspaceId }: { trigger: Trigger; workspaceId: string }) {
   const { client } = useConsole();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const cache = useQueryClient();
   const workspaces = useQuery(client.queries.workspaces());
   const action = useAction();
@@ -303,14 +302,14 @@ function IssueSettingsForm({ trigger, workspaceId }: { trigger: Trigger; workspa
         });
       }}
     >
-      <h3 className="font-semibold">{t(m.issuesTitle)}</h3>
+      <h3 className="font-semibold">{t("issuesTitle")}</h3>
       <label className="grid gap-1 text-sm">
         {t(
           trigger.provider === "github"
-            ? m.issuesRepository
+            ? "issuesRepository"
             : trigger.provider === "linear"
-              ? m.issuesTeam
-              : m.issuesProject,
+              ? "issuesTeam"
+              : "issuesProject",
         )}
         <Input
           name="target"
@@ -321,7 +320,7 @@ function IssueSettingsForm({ trigger, workspaceId }: { trigger: Trigger; workspa
       </label>
       {trigger.provider === "jira" && (
         <label className="grid gap-1 text-sm">
-          {t(m.issuesSite)}
+          {t("issuesSite")}
           <Input
             type="url"
             name="site"
@@ -332,7 +331,7 @@ function IssueSettingsForm({ trigger, workspaceId }: { trigger: Trigger; workspa
         </label>
       )}
       <label className="grid gap-1 text-sm">
-        {t(trigger.provider === "linear" ? m.issuesLabelId : m.issuesLabel)}
+        {t(trigger.provider === "linear" ? "issuesLabelId" : "issuesLabel")}
         <Input
           name="label"
           defaultValue={trigger.issues?.label ?? (trigger.provider === "linear" ? "" : "kipivo")}
@@ -340,15 +339,15 @@ function IssueSettingsForm({ trigger, workspaceId }: { trigger: Trigger; workspa
         />
       </label>
       <label className="grid gap-1 text-sm">
-        {t(trigger.provider === "jira" ? m.issuesJiraCredential : m.issuesCredential)}
+        {t(trigger.provider === "jira" ? "issuesJiraCredential" : "issuesCredential")}
         <Input type="password" name="apiKey" autoComplete="off" />
       </label>
       <label className="flex cursor-pointer items-center gap-2 text-sm">
         <Checkbox name="commentEnabled" defaultChecked={trigger.issues?.commentEnabled ?? false} />
-        {t(m.issuesComments)}
+        {t("issuesComments")}
       </label>
       <label className="grid gap-1 text-sm">
-        {t(m.issuesTransition)}
+        {t("issuesTransition")}
         <Input
           name="transition"
           defaultValue={trigger.issues?.transition}
@@ -357,11 +356,11 @@ function IssueSettingsForm({ trigger, workspaceId }: { trigger: Trigger; workspa
       </label>
       {action.error !== null && (
         <p role="alert" className="text-sm text-destructive">
-          {t(m.issuesFailed)}
+          {t("issuesFailed")}
         </p>
       )}
       <Button type="submit" size="sm" className="w-fit" disabled={action.pending}>
-        {t(m.issuesSave)}
+        {t("issuesSave")}
       </Button>
     </form>
   );

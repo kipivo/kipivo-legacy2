@@ -1,6 +1,6 @@
 import { createPublicKey, verify } from "node:crypto";
+import { getAppTranslator } from "@kipivo/i18n/sync";
 import { z } from "zod";
-import { channelsMissingInput, channelsRequestReceived } from "@kipivo/i18n/messages";
 import {
   action,
   approvalAction,
@@ -80,7 +80,7 @@ function decode(raw: Buffer, applicationId: string): ChannelUpdate | Response | 
   if (!linking && data.data?.name !== "kipivo_ask") return null;
   const option = data.data?.options?.find(({ name }) => name === (linking ? "code" : "question"));
   if (!option || !channelText(option.value))
-    return ephemeral(channelsMissingInput({}, { locale: "en" }));
+    return ephemeral(getAppTranslator("en")("channelsMissingInput"));
   const text = channelText(option.value);
   return {
     ...identity,
@@ -183,6 +183,6 @@ export function createDiscordAdapter({
     async answer(_callback, text) {
       return ephemeral(text);
     },
-    acknowledge: (text) => ephemeral(text ?? channelsRequestReceived({}, { locale: "en" })),
+    acknowledge: (text) => ephemeral(text ?? getAppTranslator("en")("channelsRequestReceived")),
   };
 }

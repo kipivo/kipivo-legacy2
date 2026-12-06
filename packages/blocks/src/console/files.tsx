@@ -1,6 +1,5 @@
 import { keys } from "@kipivo/client/react";
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations, useI18n } from "@kipivo/i18n";
 import type { RpcInput, RpcOutput } from "@kipivo/protocol";
 import { Badge, Button, EmptyState, Notice } from "@kipivo/ui";
 import {
@@ -20,10 +19,10 @@ import { Title } from "./presentation";
 type Kind = RpcInput["files"]["list"]["kind"];
 type Item = RpcOutput["files"]["list"]["items"][number];
 const filters = [
-  [undefined, "all", m.fileLibraryAll],
-  ["attachment", "attachment", m.fileLibraryAttachment],
-  ["artifact_blob", "artifact_blob", m.fileLibraryArtifact],
-  ["preview_asset", "preview_asset", m.fileLibraryPreview],
+  [undefined, "all", "fileLibraryAll"],
+  ["attachment", "attachment", "fileLibraryAttachment"],
+  ["artifact_blob", "artifact_blob", "fileLibraryArtifact"],
+  ["preview_asset", "preview_asset", "fileLibraryPreview"],
 ] as const;
 
 function formatFileSize(bytes: number) {
@@ -44,7 +43,7 @@ function fileTone(mimeType: string) {
 
 export function FileLibrary({ workspaceId }: { workspaceId: string }) {
   const { client } = useConsole();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const [kind, setKind] = useState<Kind>();
   const [search, setSearch] = useState("");
   const [view, setView] = useState<"list" | "grid">("list");
@@ -69,7 +68,7 @@ export function FileLibrary({ workspaceId }: { workspaceId: string }) {
   return (
     <section className="mx-auto grid w-full max-w-4xl min-w-0 gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <Title>{t(m.fileLibraryTitle)}</Title>
+        <Title>{t("fileLibraryTitle")}</Title>
         <div className="flex h-9 w-full min-w-44 items-center gap-2 rounded-full border border-border bg-card px-3 focus-within:border-ring sm:w-60">
           <Icon
             icon={Search01Icon}
@@ -79,8 +78,8 @@ export function FileLibrary({ workspaceId }: { workspaceId: string }) {
           />
           <input
             type="search"
-            aria-label={t(m.fileLibrarySearchPlaceholder)}
-            placeholder={t(m.fileLibrarySearchPlaceholder)}
+            aria-label={t("fileLibrarySearchPlaceholder")}
+            placeholder={t("fileLibrarySearchPlaceholder")}
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             className="min-w-0 flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden"
@@ -88,7 +87,7 @@ export function FileLibrary({ workspaceId }: { workspaceId: string }) {
           {search && (
             <button
               type="button"
-              aria-label={t(m.approvalCancel)}
+              aria-label={t("approvalCancel")}
               onClick={() => setSearch("")}
               className="flex size-5 cursor-pointer items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
             >
@@ -99,7 +98,7 @@ export function FileLibrary({ workspaceId }: { workspaceId: string }) {
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div role="group" aria-label={t(m.fileLibraryTitle)} className="flex flex-wrap gap-1">
+        <div role="group" aria-label={t("fileLibraryTitle")} className="flex flex-wrap gap-1">
           {filters.map(([value, key, label]) => {
             const active = kind === value;
             return (
@@ -123,8 +122,8 @@ export function FileLibrary({ workspaceId }: { workspaceId: string }) {
         <div className="inline-flex items-center rounded-full border border-border bg-card p-0.5">
           <button
             type="button"
-            aria-label={t(m.fileLibraryViewGrid)}
-            title={t(m.fileLibraryViewGrid)}
+            aria-label={t("fileLibraryViewGrid")}
+            title={t("fileLibraryViewGrid")}
             aria-pressed={view === "grid"}
             onClick={() => setView("grid")}
             className={`flex size-7 cursor-pointer items-center justify-center rounded-full transition-colors ${
@@ -137,8 +136,8 @@ export function FileLibrary({ workspaceId }: { workspaceId: string }) {
           </button>
           <button
             type="button"
-            aria-label={t(m.fileLibraryViewList)}
-            title={t(m.fileLibraryViewList)}
+            aria-label={t("fileLibraryViewList")}
+            title={t("fileLibraryViewList")}
             aria-pressed={view === "list"}
             onClick={() => setView("list")}
             className={`flex size-7 cursor-pointer items-center justify-center rounded-full transition-colors ${
@@ -153,10 +152,10 @@ export function FileLibrary({ workspaceId }: { workspaceId: string }) {
       </div>
 
       {query.isPending ? (
-        <Notice>{t(m.activityLoading)}</Notice>
+        <Notice>{t("activityLoading")}</Notice>
       ) : query.isError ? (
-        <Notice retry={() => void query.refetch()} retryLabel={t(m.commonTryAgain)}>
-          {t(m.fileLibraryFailed)}
+        <Notice retry={() => void query.refetch()} retryLabel={t("commonTryAgain")}>
+          {t("fileLibraryFailed")}
         </Notice>
       ) : items.length ? (
         visible.length ? (
@@ -175,11 +174,11 @@ export function FileLibrary({ workspaceId }: { workspaceId: string }) {
           )
         ) : (
           <EmptyState
-            title={t(query.hasNextPage ? m.fileLibrarySearchMoreHint : m.fileLibrarySearchEmpty)}
+            title={t(query.hasNextPage ? "fileLibrarySearchMoreHint" : "fileLibrarySearchEmpty")}
           />
         )
       ) : (
-        <EmptyState title={t(m.fileLibraryEmpty)} />
+        <EmptyState title={t("fileLibraryEmpty")} />
       )}
 
       {query.hasNextPage && (
@@ -190,7 +189,7 @@ export function FileLibrary({ workspaceId }: { workspaceId: string }) {
             disabled={query.isFetchingNextPage}
             onClick={() => void query.fetchNextPage()}
           >
-            {t(m.fileLibraryMore)}
+            {t("fileLibraryMore")}
           </Button>
         </div>
       )}
@@ -199,9 +198,9 @@ export function FileLibrary({ workspaceId }: { workspaceId: string }) {
 }
 
 function LibraryRow({ workspaceId, file }: { workspaceId: string; file: Item }) {
-  const { locale, t } = useLocale();
+  const { locale, t } = useI18n("app");
   const actions = useLibraryFileActions(workspaceId, file);
-  const label = filters.find(([kind]) => kind === file.kind)?.[2] ?? m.fileLibraryAll;
+  const label = filters.find(([kind]) => kind === file.kind)?.[2] ?? "fileLibraryAll";
 
   return (
     <li className="group flex min-w-0 items-center gap-3 rounded-control px-2 py-2.5 transition-colors hover:bg-accent/55">
@@ -234,9 +233,9 @@ function LibraryRow({ workspaceId, file }: { workspaceId: string; file: Item }) 
 
 function LibraryCard({ workspaceId, file }: { workspaceId: string; file: Item }) {
   const { client } = useConsole();
-  const { locale, t } = useLocale();
+  const { locale, t } = useI18n("app");
   const actions = useLibraryFileActions(workspaceId, file);
-  const label = filters.find(([kind]) => kind === file.kind)?.[2] ?? m.fileLibraryAll;
+  const label = filters.find(([kind]) => kind === file.kind)?.[2] ?? "fileLibraryAll";
   const [previewUrl, setPreviewUrl] = useState<string>();
 
   useEffect(() => {

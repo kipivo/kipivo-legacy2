@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { ApprovalCard } from "../approvals/bot-approval-card";
 import { RunControls } from "./run-controls";
 import { keys, useRealtime } from "@kipivo/client/react";
@@ -30,7 +29,7 @@ export function Task({
     client,
     navigation: { Link, navigate },
   } = useConsole();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const [dispatchOpen, setDispatchOpen] = useState(false);
   const dispatchTrigger = useRef<HTMLButtonElement>(null);
   const task = useQuery({
@@ -53,7 +52,7 @@ export function Task({
               href={consolePaths.workspace(workspaceId)}
               className="font-medium text-muted-foreground underline-offset-4 hover:underline"
             >
-              {t(m.workspaceProjects)}
+              {t("workspaceProjects")}
             </Link>
           </BreadcrumbItem>
           <BreadcrumbItem>
@@ -61,12 +60,12 @@ export function Task({
               href={consolePaths.project(workspaceId, projectId)}
               className="font-medium underline-offset-4 hover:underline"
             >
-              {t(m.runBackToTasks)}
+              {t("runBackToTasks")}
             </Link>
           </BreadcrumbItem>
         </Breadcrumb>
         <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
-          <Title>{task.data?.title ?? t(m.runTaskTitle)}</Title>
+          <Title>{task.data?.title ?? t("runTaskTitle")}</Title>
           <div className="flex min-w-0 flex-wrap items-center gap-2">
             {history.length > 1 && (
               <div className="flex items-center gap-2">
@@ -74,7 +73,7 @@ export function Task({
                   htmlFor="run-history"
                   className="text-xs font-medium text-muted-foreground sm:text-sm"
                 >
-                  {t(m.runHistory)}
+                  {t("runHistory")}
                 </label>
                 <Select
                   id="run-history"
@@ -82,10 +81,10 @@ export function Task({
                   className="w-auto"
                   value={selection ?? ""}
                   items={[
-                    { value: "", label: t(m.runLatest) },
+                    { value: "", label: t("runLatest") },
                     ...history.map((run, index) => ({
                       value: run.id,
-                      label: t(m.runHistoryItem, { number: index + 1 }),
+                      label: t("runHistoryItem", { number: index + 1 }),
                     })),
                   ]}
                   onValueChange={(id) => {
@@ -104,7 +103,7 @@ export function Task({
                 onClick={() => setDispatchOpen(true)}
               >
                 <Icon icon={Add01Icon} size={15} aria-hidden />
-                {t(m.runAnotherTask)}
+                {t("runAnotherTask")}
               </Button>
             )}
           </div>
@@ -116,15 +115,15 @@ export function Task({
         )}
       </header>
       {task.isError ? (
-        <Notice retry={() => void task.refetch()}>{t(m.runTaskFailed)}</Notice>
+        <Notice retry={() => void task.refetch()}>{t("runTaskFailed")}</Notice>
       ) : task.isPending ? (
-        <Notice>{t(m.runTaskLoading)}</Notice>
+        <Notice>{t("runTaskLoading")}</Notice>
       ) : task.data ? (
         <>
           {runs.isError ? (
-            <Notice retry={() => void runs.refetch()}>{t(m.runHistoryFailed)}</Notice>
+            <Notice retry={() => void runs.refetch()}>{t("runHistoryFailed")}</Notice>
           ) : runs.isPending ? (
-            <Notice>{t(m.runLoading)}</Notice>
+            <Notice>{t("runLoading")}</Notice>
           ) : runId ? (
             <RunDetail
               key={runId}
@@ -136,10 +135,10 @@ export function Task({
               }}
             />
           ) : (
-            <Notice>{t(selection ? m.runNotFound : m.runNoneForTask)}</Notice>
+            <Notice>{t(selection ? "runNotFound" : "runNoneForTask")}</Notice>
           )}
           <Dialog
-            title={t(m.runAnotherTask)}
+            title={t("runAnotherTask")}
             open={dispatchOpen}
             onOpenChange={setDispatchOpen}
             returnFocus={dispatchTrigger}
@@ -153,7 +152,7 @@ export function Task({
           </Dialog>
         </>
       ) : (
-        <Notice>{t(m.runTaskMissing)}</Notice>
+        <Notice>{t("runTaskMissing")}</Notice>
       )}
     </section>
   );
@@ -171,7 +170,7 @@ function RunDetail({
   showRun: (runId: string) => void;
 }) {
   const { client, onForeground } = useConsole();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const cache = useQueryClient();
   const run = useQuery(client.queries.run(workspaceId, runId));
   const events = useQuery(client.queries.events(workspaceId, runId));
@@ -186,7 +185,7 @@ function RunDetail({
     void cache.invalidateQueries({ queryKey: keys.workspace(workspaceId) });
   };
   if (run.isError || events.isError || artifacts.isError || reviewComments.isError)
-    return <Notice retry={refresh}>{t(m.runDetailsFailed)}</Notice>;
+    return <Notice retry={refresh}>{t("runDetailsFailed")}</Notice>;
   return (
     <div className="grid min-w-0 grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
       <div className="grid min-w-0 grid-cols-1 content-start gap-3">

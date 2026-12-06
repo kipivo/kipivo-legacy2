@@ -1,7 +1,6 @@
 import { keys } from "@kipivo/client/react";
-import { useLocale } from "@kipivo/i18n";
+import { useI18n } from "@kipivo/i18n";
 import { actionErrorMessage } from "@kipivo/i18n/errors";
-import * as m from "@kipivo/i18n/messages";
 import { canTransition, isTerminal, type RpcOutput } from "@kipivo/protocol";
 import { FlashList, type FlashListRef, type ListRenderItem } from "@shopify/flash-list";
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -32,7 +31,7 @@ export function Conversation({
   approvalId?: string;
 }) {
   const { client, workspaceId } = useSession();
-  const { locale, t } = useLocale();
+  const { locale, t } = useI18n("app");
   const theme = useTheme();
   const router = useRouter();
   const cache = useQueryClient();
@@ -88,7 +87,7 @@ export function Conversation({
       else await client.rpc.runs.cancel({ runId: target.id });
     },
     onSuccess: () => void cache.invalidateQueries({ queryKey: keys.workspace(workspaceId) }),
-    onError: (error) => Alert.alert(t(m.botStopTurn), actionErrorMessage(error, locale)),
+    onError: (error) => Alert.alert(t("botStopTurn"), actionErrorMessage(error, locale)),
   });
 
   useEffect(() => {
@@ -151,7 +150,7 @@ export function Conversation({
       : undefined;
 
   const runtimeLabel = [bot.defaultExecutor, bot.defaultModel].filter(Boolean).join(" · ");
-  const closeLabel = t(m.mobileClose);
+  const closeLabel = t("mobileClose");
   const renderRow = useCallback<ListRenderItem<ConversationRow>>(
     ({ item }) => {
       switch (item.kind) {
@@ -248,10 +247,10 @@ export function Conversation({
                   kind="secondary"
                   label={t(
                     history.isFetchNextPageError
-                      ? m.mobileRetry
+                      ? "mobileRetry"
                       : history.isFetchingNextPage
-                        ? m.botLoadingOlder
-                        : m.botLoadOlder,
+                        ? "botLoadingOlder"
+                        : "botLoadOlder",
                   )}
                   disabled={history.isFetching}
                   onPress={() => void history.fetchNextPage()}

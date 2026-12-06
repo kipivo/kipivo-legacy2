@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import type { RpcOutput } from "@kipivo/protocol";
 import { Button, Input, Popover, PopoverContent, PopoverTrigger } from "@kipivo/ui";
 import { Icon, SlidersHorizontalIcon } from "@kipivo/ui/icons";
@@ -15,11 +14,11 @@ type TurnRuntimeProps = {
 };
 
 function RuntimeInputs({ bot, executor, model, disabled, onExecutor, onModel }: TurnRuntimeProps) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   return (
     <fieldset className="grid gap-2.5 sm:grid-cols-2" disabled={disabled}>
       <label className="grid gap-1 text-xs font-semibold">
-        {t(m.commandExecutor)}
+        {t("commandExecutor")}
         <Input
           size="sm"
           placeholder={bot.defaultExecutor}
@@ -29,10 +28,10 @@ function RuntimeInputs({ bot, executor, model, disabled, onExecutor, onModel }: 
         />
       </label>
       <label className="grid gap-1 text-xs font-semibold">
-        {t(m.commandModel)}
+        {t("commandModel")}
         <Input
           size="sm"
-          placeholder={bot.defaultModel ?? t(m.commandDefaultModel)}
+          placeholder={bot.defaultModel ?? t("commandDefaultModel")}
           maxLength={200}
           value={model}
           onChange={(event) => onModel(event.target.value)}
@@ -47,8 +46,8 @@ export function TurnRuntimePopover({
   summary,
   ...props
 }: TurnRuntimeProps & { children?: ReactNode; summary: string }) {
-  const { t } = useLocale();
-  const label = t(m.botTurnRuntime);
+  const t = useTranslations("app");
+  const label = t("botTurnRuntime");
   const customized = Boolean(props.executor.trim() || props.model.trim());
   return (
     <Popover>

@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { DiagnosticsController } from "./diagnostics";
 import type { ClientOptions } from "@kipivo/client";
 import { useKipivoClient, type KipivoClient } from "@kipivo/client/react";
@@ -93,10 +92,10 @@ function ConsoleClientProvider({
   children: ReactNode;
 }) {
   const client = useKipivoClient(host.client);
-  const { t } = useLocale();
+  const t = useTranslations("app");
   return (
     <ConsoleContext.Provider value={{ client, onForeground: host.onForeground, navigation }}>
-      <ToastProvider label={t(m.toastLabel)} closeLabel={t(m.toastClose)}>
+      <ToastProvider label={t("toastLabel")} closeLabel={t("toastClose")}>
         <DiagnosticsController client={client} />
         {children}
       </ToastProvider>

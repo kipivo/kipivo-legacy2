@@ -1,6 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import { publicSkip } from "@kipivo/i18n/messages";
-import { isLocale } from "@kipivo/i18n/runtime";
+import { getPublicTranslator, isLocale, useLocale } from "@kipivo/i18n";
 import { SkipLink } from "@kipivo/ui";
 import { HeadContent, Scripts, useMatches } from "@tanstack/react-router";
 import type { ReactNode } from "react";
@@ -39,7 +37,7 @@ export function WebDocument({
           initialTheme={initialTheme}
           disableTransitionOnChange
         >
-          <SkipLink href="#main" label={publicSkip({}, { locale })} />
+          <SkipLink href="#main" label={getPublicTranslator(locale)("publicSkip")} />
           {children}
         </ThemeProvider>
         <Scripts />

@@ -1,6 +1,5 @@
-import * as m from "@kipivo/i18n/messages";
 import type { KipivoClient } from "@kipivo/client/react";
-import { useLocale, runTimelineCopy } from "@kipivo/i18n";
+import { runTimelineCopy, useI18n } from "@kipivo/i18n";
 import { actionErrorMessage, errorMessage } from "@kipivo/i18n/errors";
 import { canTransition, isTerminal, type RpcInput, type RpcOutput } from "@kipivo/protocol";
 import { Button } from "@kipivo/ui";
@@ -39,7 +38,7 @@ function Timeline({
   onCancel,
   onRetry,
 }: AgentTimelineProps) {
-  const { locale, t } = useLocale();
+  const { locale, t } = useI18n("app");
   const action = useAction();
   const [raw, setRaw] = useState(false);
   const { entries, finalAgentMessage, hasCompletion } = useMemo(() => {
@@ -54,8 +53,8 @@ function Timeline({
   }, [events, locale]);
   if (!run)
     return (
-      <Panel title={t(m.timelineTitle)}>
-        <p className="p-5 text-sm text-muted-foreground">{t(m.timelineEmpty)}</p>
+      <Panel title={t("timelineTitle")}>
+        <p className="p-5 text-sm text-muted-foreground">{t("timelineEmpty")}</p>
       </Panel>
     );
   const canCancel = canTransition(run.status, run.status === "queued" ? "cancelled" : "cancelling");
@@ -63,7 +62,7 @@ function Timeline({
   const canRetry = run.status === "failed" || run.status === "cancelled";
   return (
     <Panel
-      title={t(m.timelineTitle)}
+      title={t("timelineTitle")}
       aside={
         <div className="flex flex-wrap items-center gap-2">
           <span role="status">
@@ -76,25 +75,25 @@ function Timeline({
       <div className="grid min-w-0 grid-cols-1 gap-4 p-4 sm:p-5">
         <dl className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
           {run.subagentLabel && (
-            <div className="flex gap-1" aria-label={t(m.botSubagentResult)}>
-              <dt className="sr-only">{t(m.botSubagentResult)}</dt>
+            <div className="flex gap-1" aria-label={t("botSubagentResult")}>
+              <dt className="sr-only">{t("botSubagentResult")}</dt>
               <dd>{run.subagentLabel}</dd>
             </div>
           )}
           <div className="flex gap-1">
-            <dt className="font-semibold">{t(m.commandExecutor)}</dt>
+            <dt className="font-semibold">{t("commandExecutor")}</dt>
             <dd className="wrap-anywhere">{run.executor}</dd>
           </div>
           {run.model && (
             <div className="flex gap-1">
-              <dt className="font-semibold">{t(m.commandModel)}</dt>
+              <dt className="font-semibold">{t("commandModel")}</dt>
               <dd className="wrap-anywhere">{run.model}</dd>
             </div>
           )}
         </dl>
         {run.feedback && (
           <div className="border-l-2 border-primary pl-3">
-            <h3 className="text-xs font-semibold text-muted-foreground">{t(m.timelineFeedback)}</h3>
+            <h3 className="text-xs font-semibold text-muted-foreground">{t("timelineFeedback")}</h3>
             <p className="mt-1 text-sm wrap-anywhere whitespace-pre-wrap">{run.feedback}</p>
           </div>
         )}
@@ -108,14 +107,14 @@ function Timeline({
         )}
         {run.timings && <RunTimings timings={run.timings} />}
         {rawLog && (
-          <div role="group" aria-label={t(m.timelineTitle)} className="flex flex-wrap gap-2">
+          <div role="group" aria-label={t("timelineTitle")} className="flex flex-wrap gap-2">
             <Button
               size="sm"
               variant={raw ? "ghost" : "secondary"}
               aria-pressed={!raw}
               onClick={() => setRaw(false)}
             >
-              {t(m.timelineSteps)}
+              {t("timelineSteps")}
             </Button>
             <Button
               size="sm"
@@ -123,7 +122,7 @@ function Timeline({
               aria-pressed={raw}
               onClick={() => setRaw(true)}
             >
-              {t(m.timelineRawLog)}
+              {t("timelineRawLog")}
             </Button>
           </div>
         )}
@@ -140,7 +139,7 @@ function Timeline({
                 active={!isTerminal(run.status) && run.status !== "awaiting_review"}
               />
             ) : (
-              <p className="text-sm text-muted-foreground">{t(m.timelineWaiting)}</p>
+              <p className="text-sm text-muted-foreground">{t("timelineWaiting")}</p>
             )}
             {run.summary &&
               !collapseFinalMessage &&
@@ -164,7 +163,7 @@ function Timeline({
             disabled={action.pending}
             onClick={() => void action.perform(() => onCancel({ runId: run.id }))}
           >
-            {t(m.timelineCancel)}
+            {t("timelineCancel")}
           </Button>
         )}
         {canRetry && onRetry && (
@@ -174,7 +173,7 @@ function Timeline({
             disabled={action.pending}
             onClick={() => void action.perform(() => onRetry({ runId: run.id }))}
           >
-            {t(m.timelineRetry)}
+            {t("timelineRetry")}
           </Button>
         )}
       </div>

@@ -1,4 +1,3 @@
-import * as m from "@kipivo/i18n/messages";
 import {
   Analytics01Icon,
   ArrowUpRight01Icon,
@@ -17,8 +16,7 @@ import {
 } from "@kipivo/icons";
 import { MobileDiagnosticsSetting } from "../diagnostics";
 import { keys, useRunners } from "@kipivo/client/react";
-import { useLocale } from "@kipivo/i18n";
-import { mobileRuleCount, settingsToday, consoleOnline } from "@kipivo/i18n/messages";
+import { useI18n } from "@kipivo/i18n";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import Constants from "expo-constants";
 import { useRouter } from "expo-router";
@@ -36,10 +34,10 @@ import { Body, GroupedCard, GroupedRow } from "../ui";
 import { TabPage } from "./page";
 
 const appearanceLabels = {
-  system: m.appearanceSystem,
-  dark: m.appearanceDark,
-  light: m.appearanceLight,
-};
+  system: "appearanceSystem",
+  dark: "appearanceDark",
+  light: "appearanceLight",
+} as const;
 
 export function MeScreen() {
   const { client, workspaceId, account, workspaces, selectWorkspace } = useSession();
@@ -47,7 +45,7 @@ export function MeScreen() {
   const { preferences, saveFailed, loaded, update } = usePreferences();
   const replay = useReplayOnboarding();
   const router = useRouter();
-  const { locale, t } = useLocale();
+  const { locale, t } = useI18n("app");
   const theme = useTheme();
   const usage = useAccountUsage();
   const runners = useRunners(client, workspaceId);
@@ -79,10 +77,10 @@ export function MeScreen() {
       signedOut(!pushRemoved || !revoked);
     },
   });
-  const languageLabels = { system: t(m.appearanceSystem), en: "English", zh: "中文" };
-  const displayName = account.name || account.email || t(m.consoleAccount);
+  const languageLabels = { system: t("appearanceSystem"), en: "English", zh: "中文" };
+  const displayName = account.name || account.email || t("consoleAccount");
   const spent = usage.data
-    ? t(settingsToday, {
+    ? t("settingsToday", {
         amount: new Intl.NumberFormat(locale, { currency: "USD", style: "currency" }).format(
           usage.data.todayCents / 100,
         ),
@@ -97,7 +95,7 @@ export function MeScreen() {
     );
   }
   return (
-    <TabPage title={t(m.mobileMe)} scroll>
+    <TabPage title={t("mobileMe")} scroll>
       <GroupedCard>
         <View style={styles.profile}>
           <View style={[styles.avatar, { backgroundColor: theme.sunken }]}>
@@ -113,7 +111,7 @@ export function MeScreen() {
           </View>
         </View>
         <GroupedRow
-          title={t(m.settingsUsage)}
+          title={t("settingsUsage")}
           detail={spent}
           icon={Analytics01Icon}
           onPress={() => router.push("/settings/usage")}
@@ -121,9 +119,9 @@ export function MeScreen() {
       </GroupedCard>
 
       {workspaces.length > 1 && (
-        <GroupedCard title={t(m.consoleWorkspace)}>
+        <GroupedCard title={t("consoleWorkspace")}>
           <GroupedRow
-            title={workspaces.find(({ id }) => id === workspaceId)?.name ?? t(m.consoleWorkspace)}
+            title={workspaces.find(({ id }) => id === workspaceId)?.name ?? t("consoleWorkspace")}
             icon={Layers01Icon}
             onPress={() => setExpanded(expanded === "workspace" ? undefined : "workspace")}
           />
@@ -147,38 +145,38 @@ export function MeScreen() {
         <MobileDiagnosticsSetting />
       </GroupedCard>
 
-      <GroupedCard title={t(m.mobileBotDevices)}>
+      <GroupedCard title={t("mobileBotDevices")}>
         <GroupedRow
-          title={t(m.mobilePermissions)}
-          detail={rules.data && t(mobileRuleCount, { count: rules.data.length })}
+          title={t("mobilePermissions")}
+          detail={rules.data && t("mobileRuleCount", { count: rules.data.length })}
           icon={Shield01Icon}
           onPress={() => router.push("/settings/approvals")}
         />
         <GroupedRow
-          title={t(m.mobileManageDevices)}
-          detail={online === undefined ? undefined : t(consoleOnline, { count: online })}
+          title={t("mobileManageDevices")}
+          detail={online === undefined ? undefined : t("consoleOnline", { count: online })}
           icon={LaptopPhoneSyncIcon}
           onPress={() => router.push("/settings/runners")}
         />
         <GroupedRow
-          title={t(m.mobileMemoryLibrary)}
+          title={t("mobileMemoryLibrary")}
           icon={Bookmark01Icon}
           onPress={() => router.push("/settings/memory")}
         />
       </GroupedCard>
 
-      <GroupedCard title={t(m.mobilePreferences)}>
+      <GroupedCard title={t("mobilePreferences")}>
         <GroupedRow
-          title={t(m.inboxQuiet)}
+          title={t("inboxQuiet")}
           icon={Notification01Icon}
           onPress={() => router.push("/settings/quiet-hours")}
         />
         <GroupedRow
-          title={t(m.mobilePushNotifications)}
+          title={t("mobilePushNotifications")}
           icon={Notification01Icon}
           accessory={
             <Switch
-              accessibilityLabel={t(m.mobilePushNotifications)}
+              accessibilityLabel={t("mobilePushNotifications")}
               disabled={notifications.isPending || registered.isPending || logout.isPending}
               hitSlop={8}
               value={registered.data ?? false}
@@ -189,7 +187,7 @@ export function MeScreen() {
         {notifications.isError && (
           <View style={styles.error}>
             <Body tone="danger">
-              {t(notifications.variables ? m.mobileNotifyError : m.mobilePushDisableError)}
+              {t(notifications.variables ? "mobileNotifyError" : "mobilePushDisableError")}
             </Body>
           </View>
         )}
@@ -198,14 +196,14 @@ export function MeScreen() {
             <Body tone="muted">
               {t(
                 notifications.data === "denied"
-                  ? m.mobileNotifyDisabled
-                  : m.mobileNotifyUnavailable,
+                  ? "mobileNotifyDisabled"
+                  : "mobileNotifyUnavailable",
               )}
             </Body>
           </View>
         )}
         <GroupedRow
-          title={t(m.appearance)}
+          title={t("appearance")}
           value={t(appearanceLabels[preferences.theme])}
           icon={ContrastIcon}
           onPress={() => setExpanded(expanded === "theme" ? undefined : "theme")}
@@ -224,7 +222,7 @@ export function MeScreen() {
             />
           ))}
         <GroupedRow
-          title={t(m.language)}
+          title={t("language")}
           value={languageLabels[preferences.language]}
           icon={Globe02Icon}
           onPress={() => setExpanded(expanded === "language" ? undefined : "language")}
@@ -243,11 +241,11 @@ export function MeScreen() {
             />
           ))}
         <GroupedRow
-          title={t(m.mobileHaptics)}
+          title={t("mobileHaptics")}
           icon={VibrateIcon}
           accessory={
             <Switch
-              accessibilityLabel={t(m.mobileHaptics)}
+              accessibilityLabel={t("mobileHaptics")}
               disabled={!loaded}
               hitSlop={8}
               value={preferences.haptics}
@@ -257,54 +255,54 @@ export function MeScreen() {
         />
         {saveFailed && (
           <View style={styles.error}>
-            <Body tone="danger">{t(m.mobilePreferenceSaveFailed)}</Body>
+            <Body tone="danger">{t("mobilePreferenceSaveFailed")}</Body>
           </View>
         )}
       </GroupedCard>
 
       <GroupedCard>
         <GroupedRow
-          title={t(m.mobileAccountSecurity)}
+          title={t("mobileAccountSecurity")}
           icon={SquareLock02Icon}
           onPress={() => router.push("/settings/account")}
         />
       </GroupedCard>
 
-      <GroupedCard title={t(m.mobileAbout)}>
-        <GroupedRow title={t(m.mobileOnboardingReplay)} icon={HelpCircleIcon} onPress={replay} />
+      <GroupedCard title={t("mobileAbout")}>
+        <GroupedRow title={t("mobileOnboardingReplay")} icon={HelpCircleIcon} onPress={replay} />
         <GroupedRow
-          title={t(m.publicDocsTitle)}
+          title={t("publicDocsTitle")}
           icon={ArrowUpRight01Icon}
           onPress={() => openPublicPage("docs")}
         />
         <GroupedRow
-          title={t(m.publicPrivacyTitle)}
+          title={t("publicPrivacyTitle")}
           icon={ArrowUpRight01Icon}
           onPress={() => openPublicPage("privacy")}
         />
         <GroupedRow
-          title={t(m.publicTermsTitle)}
+          title={t("publicTermsTitle")}
           icon={ArrowUpRight01Icon}
           onPress={() => openPublicPage("terms")}
         />
         {linkFailed && (
           <View style={styles.error}>
-            <Body tone="danger">{t(m.mobileLoadError)}</Body>
+            <Body tone="danger">{t("mobileLoadError")}</Body>
           </View>
         )}
         <GroupedRow
-          title={t(m.mobileVersion)}
+          title={t("mobileVersion")}
           value={Constants.expoConfig?.version ?? "—"}
           icon={InformationCircleIcon}
         />
         <GroupedRow
-          title={t(m.mobileLogout)}
+          title={t("mobileLogout")}
           icon={Logout01Icon}
           onPress={logout.isPending || notifications.isPending ? undefined : () => logout.mutate()}
         />
         {logout.isError && (
           <View style={styles.error}>
-            <Body tone="danger">{t(m.mobileLogoutError)}</Body>
+            <Body tone="danger">{t("mobileLogoutError")}</Body>
           </View>
         )}
       </GroupedCard>

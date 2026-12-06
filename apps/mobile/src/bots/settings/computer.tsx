@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations, type AppStaticMessageKey } from "@kipivo/i18n";
 import { keys } from "@kipivo/client/react";
 import type { RpcOutput } from "@kipivo/protocol";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -10,16 +9,16 @@ import { SettingsError, type BotSettingsProps } from "./controls";
 const scopes = ["local", "team", "private"] as const;
 type Scope = (typeof scopes)[number];
 const scopeCopy = {
-  local: { label: m.computerLocal, hint: m.computerLocalHint },
-  team: { label: m.computerTeam, hint: m.computerTeamHint },
-  private: { label: m.computerPrivate, hint: m.computerPrivateHint },
-} satisfies Record<Scope, { label: typeof m.computerLocal; hint: typeof m.computerLocalHint }>;
+  local: { label: "computerLocal", hint: "computerLocalHint" },
+  team: { label: "computerTeam", hint: "computerTeamHint" },
+  private: { label: "computerPrivate", hint: "computerPrivateHint" },
+} satisfies Record<Scope, { label: AppStaticMessageKey; hint: AppStaticMessageKey }>;
 const stateLabels = {
-  suspended: m.computerStateSuspended,
-  starting: m.computerStateStarting,
-  running: m.computerStateRunning,
-  failed: m.computerStateFailed,
-};
+  suspended: "computerStateSuspended",
+  starting: "computerStateStarting",
+  running: "computerStateRunning",
+  failed: "computerStateFailed",
+} as const;
 
 export function ComputerSettings({
   client,
@@ -29,7 +28,7 @@ export function ComputerSettings({
 }: BotSettingsProps & {
   bot: RpcOutput["bots"]["get"];
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const cache = useQueryClient();
   const [draft, setDraft] = useState<Scope>();
   const computers = useQuery({
@@ -54,11 +53,11 @@ export function ComputerSettings({
   if (computers.isError) return <LoadError retry={computers.refetch} />;
   return (
     <Section>
-      <Body tone="muted">{t(m.botSettingsComputerHint)}</Body>
-      {bot.sandboxComputerId && !computer && <Body tone="muted">{t(m.computerUnavailable)}</Body>}
+      <Body tone="muted">{t("botSettingsComputerHint")}</Body>
+      {bot.sandboxComputerId && !computer && <Body tone="muted">{t("computerUnavailable")}</Body>}
       {computer && (
         <Body>
-          {t(m.computerCurrent)}: {computer.name} · {t(stateLabels[computer.state])}
+          {t("computerCurrent")}: {computer.name} · {t(stateLabels[computer.state])}
         </Body>
       )}
       {scopes.map((scope) => (
@@ -69,14 +68,14 @@ export function ComputerSettings({
           selected={scope === selected}
           disabled={save.isPending}
           badge={
-            scope === current ? <Badge label={t(m.computerSelected)} tone="accent" /> : undefined
+            scope === current ? <Badge label={t("computerSelected")} tone="accent" /> : undefined
           }
           onPress={() => setDraft(scope)}
         />
       ))}
       <SettingsError error={save.error} />
       <Action
-        label={t(save.isPending ? m.botSettingsSaving : m.botSettingsSave)}
+        label={t(save.isPending ? "botSettingsSaving" : "botSettingsSave")}
         disabled={!selected || selected === current || save.isPending}
         onPress={() => {
           if (selected) save.mutate(selected);

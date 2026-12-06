@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useI18n } from "@kipivo/i18n";
 import { Button, Notice } from "@kipivo/ui";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useHost } from "../host";
@@ -7,14 +6,14 @@ import { useConsole } from "./context";
 
 type Offer = { type: "plan" | "top_up"; id: string };
 const planLabels = {
-  free: m.billingPlanFree,
-  pro: m.billingPlanPro,
-  team: m.billingPlanTeam,
-};
+  free: "billingPlanFree",
+  pro: "billingPlanPro",
+  team: "billingPlanTeam",
+} as const;
 
 export function BillingSettings({ workspaceId }: { workspaceId: string }) {
   const { client } = useConsole();
-  const { locale, t } = useLocale();
+  const { locale, t } = useI18n("app");
   const host = useHost();
   const overview = useQuery({
     queryKey: ["billing", workspaceId],
@@ -39,20 +38,20 @@ export function BillingSettings({ workspaceId }: { workspaceId: string }) {
   const money = (microcents: number) => cash.format(microcents / 100_000_000);
   const display = (value: number) => value.toLocaleString(locale, { maximumFractionDigits: 2 });
   const counters = [
-    [t(m.billingBots), usage.bots, plan.maxBots],
-    [t(m.billingRuns), usage.runs, plan.maxConcurrentRuns],
-    [t(m.billingSandbox), usage.sandboxSeconds / 60, plan.sandboxMinutes],
+    [t("billingBots"), usage.bots, plan.maxBots],
+    [t("billingRuns"), usage.runs, plan.maxConcurrentRuns],
+    [t("billingSandbox"), usage.sandboxSeconds / 60, plan.sandboxMinutes],
   ] as const;
   return (
     <section className="grid gap-3 rounded-panel border border-border bg-card p-4 sm:p-5">
-      <h2 className="font-semibold">{t(m.billingTitle)}</h2>
+      <h2 className="font-semibold">{t("billingTitle")}</h2>
       <p>{t(planLabels[plan.code])}</p>
-      <p>{t(m.billingCredits, { amount: money(credits.available) })}</p>
-      {credits.refundDebt > 0 && <Notice>{t(m.billingRefundHold)}</Notice>}
+      <p>{t("billingCredits", { amount: money(credits.available) })}</p>
+      {credits.refundDebt > 0 && <Notice>{t("billingRefundHold")}</Notice>}
       <ul className="grid gap-2 rounded-control bg-muted p-3 text-sm tabular-nums sm:grid-cols-3">
         {counters.map(([label, used, total]) => (
           <li key={label}>
-            {t(m.billingUsage, { label, used: display(used), total: display(total) })}
+            {t("billingUsage", { label, used: display(used), total: display(total) })}
           </li>
         ))}
       </ul>
@@ -76,7 +75,7 @@ export function BillingSettings({ workspaceId }: { workspaceId: string }) {
               disabled={redirect.isPending}
               onClick={() => redirect.mutate({ type: "top_up", id })}
             >
-              {t(m.billingPack, {
+              {t("billingPack", {
                 cost: cash.format(amountMinor / 100),
                 amount: money(microcents),
               })}
@@ -88,12 +87,12 @@ export function BillingSettings({ workspaceId }: { workspaceId: string }) {
               disabled={redirect.isPending}
               onClick={() => redirect.mutate(undefined)}
             >
-              {t(m.billingPortal)}
+              {t("billingPortal")}
             </Button>
           )}
         </div>
       )}
-      {redirect.isError && <Notice>{t(m.billingFailed)}</Notice>}
+      {redirect.isError && <Notice>{t("billingFailed")}</Notice>}
     </section>
   );
 }

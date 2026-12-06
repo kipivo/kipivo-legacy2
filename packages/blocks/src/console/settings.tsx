@@ -1,4 +1,3 @@
-import * as m from "@kipivo/i18n/messages";
 import {
   BotIcon,
   CreditCardIcon,
@@ -8,7 +7,7 @@ import {
   Shield01Icon,
   UserGroupIcon,
 } from "@kipivo/ui/icons";
-import { useLocale } from "@kipivo/i18n";
+import { useTranslations, useI18n, type AppStaticMessageKey } from "@kipivo/i18n";
 import { approvalMode, thinkingLevel, type RpcOutput } from "@kipivo/protocol";
 import { Button, Card, Input, Notice, Select, Tabs } from "@kipivo/ui";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -44,24 +43,24 @@ const sectionIcons = {
   data: Database01Icon,
 } as const;
 const sectionLabels = {
-  general: m.settingsSectionGeneral,
-  team: m.settingsSectionTeam,
-  billing: m.settingsSectionBilling,
-  security: m.settingsSectionSecurity,
-  models: m.settingsSectionModels,
-  data: m.settingsSectionData,
-} satisfies Record<Section, typeof m.settingsSectionGeneral>;
+  general: "settingsSectionGeneral",
+  team: "settingsSectionTeam",
+  billing: "settingsSectionBilling",
+  security: "settingsSectionSecurity",
+  models: "settingsSectionModels",
+  data: "settingsSectionData",
+} satisfies Record<Section, AppStaticMessageKey>;
 const thinkingLabels = {
-  off: m.settingsOff,
-  low: m.settingsLow,
-  medium: m.settingsMedium,
-  high: m.settingsHigh,
-} satisfies Record<(typeof thinkingLevel.options)[number], typeof m.settingsOff>;
+  off: "settingsOff",
+  low: "settingsLow",
+  medium: "settingsMedium",
+  high: "settingsHigh",
+} satisfies Record<(typeof thinkingLevel.options)[number], AppStaticMessageKey>;
 const approvalLabels = {
-  ask: m.settingsAsk,
-  auto: m.settingsAuto,
-  never: m.settingsNever,
-} satisfies Record<(typeof approvalMode.options)[number], typeof m.settingsAsk>;
+  ask: "settingsAsk",
+  auto: "settingsAuto",
+  never: "settingsNever",
+} satisfies Record<(typeof approvalMode.options)[number], AppStaticMessageKey>;
 const media = "(min-width: 64rem)";
 const subscribe = (update: () => void) => {
   const query = window.matchMedia(media);
@@ -74,7 +73,7 @@ const panel = "min-w-0 space-y-4 sm:space-y-5";
 
 export function AccountSettings({ workspaceId, focus }: { workspaceId: string; focus?: string }) {
   const { client } = useConsole();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const scope = useQuery(client.queries.workspaces()).data?.find(({ id }) => id === workspaceId);
   const canManage = scope?.role === "owner";
   const isTeam = scope?.isPersonal === false;
@@ -95,7 +94,7 @@ export function AccountSettings({ workspaceId, focus }: { workspaceId: string; f
   return (
     <section className="mx-auto grid w-full min-w-0 max-w-7xl gap-6">
       <h1 className="border-b border-border pb-4 text-3xl font-semibold tracking-tight">
-        {t(m.settingsTitle)}
+        {t("settingsTitle")}
       </h1>
       <Tabs.Root
         value={isTeam || section !== "team" ? section : "general"}
@@ -104,7 +103,7 @@ export function AccountSettings({ workspaceId, focus }: { workspaceId: string; f
         className="grid min-w-0 items-start gap-4 data-vertical:grid-cols-[13rem_minmax(0,1fr)] data-vertical:gap-7"
       >
         <Tabs.List
-          aria-label={t(m.settingsTitle)}
+          aria-label={t("settingsTitle")}
           className="max-w-full overflow-x-auto rounded-panel border border-sidebar-border bg-sidebar p-1.5 no-scrollbar data-vertical:sticky data-vertical:top-4"
         >
           {sections
@@ -123,14 +122,14 @@ export function AccountSettings({ workspaceId, focus }: { workspaceId: string; f
         </Tabs.List>
         <Tabs.Panel value="general" className={panel}>
           <Card className="grid gap-4 p-4 shadow-none sm:p-5">
-            <h2 className="font-semibold">{t(m.settingsSectionGeneral)}</h2>
+            <h2 className="font-semibold">{t("settingsSectionGeneral")}</h2>
             <div className="flex flex-wrap items-end gap-4">
               <AppearanceSelect />
               <SettingsLanguage />
               <DiagnosticsSetting />
             </div>
           </Card>
-          {(preferences.isError || credentials.isError) && <Notice>{t(m.settingsFailed)}</Notice>}
+          {(preferences.isError || credentials.isError) && <Notice>{t("settingsFailed")}</Notice>}
           {preferences.data && credentials.data && (
             <>
               <PreferencesForm
@@ -166,7 +165,7 @@ export function AccountSettings({ workspaceId, focus }: { workspaceId: string; f
           <AccountSecurity workspaceId={workspaceId} />
         </Tabs.Panel>
         <Tabs.Panel value="models" className={panel}>
-          {credentials.isError && <Notice>{t(m.settingsFailed)}</Notice>}
+          {credentials.isError && <Notice>{t("settingsFailed")}</Notice>}
           {credentials.data && (
             <ModelCredentials credentials={credentials.data} refresh={refresh} />
           )}
@@ -184,10 +183,10 @@ export function AccountSettings({ workspaceId, focus }: { workspaceId: string; f
 }
 
 function SettingsLanguage() {
-  const { locale, setLocale, t } = useLocale();
+  const { locale, setLocale, t } = useI18n("app");
   return (
     <Select
-      label={t(m.language)}
+      label={t("language")}
       value={locale}
       items={[
         { value: "en", label: "English", lang: "en" },
@@ -203,7 +202,7 @@ function SettingsProjectRules({ workspaceId }: { workspaceId: string }) {
     client,
     navigation: { Link },
   } = useConsole();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const { data: projects = [] } = useQuery(client.queries.projects(workspaceId));
   const [projectId, setProjectId] = useState<string>();
   const project = projects.find(({ id }) => id === projectId) ?? projects[0];
@@ -214,11 +213,11 @@ function SettingsProjectRules({ workspaceId }: { workspaceId: string }) {
           href={consolePaths.integrations(workspaceId)}
           className="w-fit font-semibold text-accent-foreground underline-offset-4 hover:underline"
         >
-          {t(m.connectorsCatalog)}
+          {t("connectorsCatalog")}
         </Link>
         {project && (
           <Select
-            label={t(m.commandProject)}
+            label={t("commandProject")}
             value={project.id}
             items={projects.map(({ id, name }) => ({ value: id, label: name }))}
             onValueChange={setProjectId}
@@ -234,7 +233,7 @@ function SettingsProjectRules({ workspaceId }: { workspaceId: string }) {
 
 function WorkspaceBackup({ workspaceId, canExport }: { workspaceId: string; canExport: boolean }) {
   const { client } = useConsole();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const backup = useMutation({
     mutationFn: async () => {
       const file = await client.exportWorkspace(workspaceId);
@@ -243,20 +242,20 @@ function WorkspaceBackup({ workspaceId, canExport }: { workspaceId: string; canE
   });
   return (
     <Card className="grid gap-3 p-4 shadow-none sm:p-5">
-      <h2 className="font-semibold">{t(m.backupTitle)}</h2>
-      <p className="text-sm text-muted-foreground">{t(m.backupDisclosure)}</p>
+      <h2 className="font-semibold">{t("backupTitle")}</h2>
+      <p className="text-sm text-muted-foreground">{t("backupDisclosure")}</p>
       {canExport ? (
         <Button
           className="justify-self-start"
           disabled={backup.isPending}
           onClick={() => backup.mutate()}
         >
-          {t(m.backupDownload)}
+          {t("backupDownload")}
         </Button>
       ) : (
-        <p className="text-sm text-muted-foreground">{t(m.settingsOwnerExport)}</p>
+        <p className="text-sm text-muted-foreground">{t("settingsOwnerExport")}</p>
       )}
-      {backup.isError && <Notice>{t(m.settingsFailed)}</Notice>}
+      {backup.isError && <Notice>{t("settingsFailed")}</Notice>}
     </Card>
   );
 }
@@ -275,7 +274,7 @@ function PreferencesForm({
   refresh: () => Promise<void>;
 }) {
   const { client } = useConsole();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const save = useMutation({
     mutationFn: (form: FormData) => {
       const value = (key: string) => String(form.get(key) ?? "").trim() || null;
@@ -301,29 +300,29 @@ function PreferencesForm({
         save.mutate(new FormData(event.currentTarget));
       }}
     >
-      <h2 className="font-semibold">{t(account ? m.settingsAccount : m.settingsWorkspace)}</h2>
+      <h2 className="font-semibold">{t(account ? "settingsAccount" : "settingsWorkspace")}</h2>
       <div className="grid gap-3 sm:grid-cols-2">
         <Select
-          label={t(m.settingsCredential)}
+          label={t("settingsCredential")}
           name="credential"
           defaultValue={credentials.find(({ id }) => id === defaults.credentialId)?.id ?? ""}
           items={[
-            { value: "", label: t(m.settingsInherit) },
+            { value: "", label: t("settingsInherit") },
             ...credentials.map(({ id, label, keyHint }) => ({
               value: id,
               label: `${label} ${keyHint}`,
             })),
           ]}
         />
-        <SettingsField label={t(m.settingsModel)}>
+        <SettingsField label={t("settingsModel")}>
           {(id) => <Input id={id} name="model" defaultValue={defaults.defaultModel ?? ""} />}
         </SettingsField>
         <Select
-          label={t(m.settingsThinking)}
+          label={t("settingsThinking")}
           name="thinking"
           defaultValue={defaults.defaultThinkingLevel ?? ""}
           items={[
-            { value: "", label: t(m.settingsInherit) },
+            { value: "", label: t("settingsInherit") },
             ...thinkingLevel.options.map((value) => ({
               value,
               label: t(thinkingLabels[value]),
@@ -331,18 +330,18 @@ function PreferencesForm({
           ]}
         />
         <Select
-          label={t(m.settingsApproval)}
+          label={t("settingsApproval")}
           name="approval"
           defaultValue={defaults.defaultApprovalMode ?? ""}
           items={[
-            { value: "", label: t(m.settingsInherit) },
+            { value: "", label: t("settingsInherit") },
             ...approvalMode.options.map((value) => ({
               value,
               label: t(approvalLabels[value]),
             })),
           ]}
         />
-        <SettingsField label={t(m.settingsDaily)}>
+        <SettingsField label={t("settingsDaily")}>
           {(id) => (
             <Input
               type="number"
@@ -355,7 +354,7 @@ function PreferencesForm({
           )}
         </SettingsField>
         {"monthlySpendLimitCents" in defaults && (
-          <SettingsField label={t(m.settingsMonthly)}>
+          <SettingsField label={t("settingsMonthly")}>
             {(id) => (
               <Input
                 type="number"
@@ -369,10 +368,10 @@ function PreferencesForm({
           </SettingsField>
         )}
       </div>
-      <p className="text-sm text-muted-foreground">{t(m.settingsBudgetHint)}</p>
-      {save.isError && <Notice>{t(m.settingsFailed)}</Notice>}
+      <p className="text-sm text-muted-foreground">{t("settingsBudgetHint")}</p>
+      {save.isError && <Notice>{t("settingsFailed")}</Notice>}
       <Button type="submit" className="justify-self-start" disabled={save.isPending}>
-        {t(m.settingsSave)}
+        {t("settingsSave")}
       </Button>
     </form>
   );

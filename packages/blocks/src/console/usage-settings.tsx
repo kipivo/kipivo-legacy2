@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useI18n, type AppStaticMessageKey } from "@kipivo/i18n";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Button, Notice, Select } from "@kipivo/ui";
@@ -13,34 +12,34 @@ import { saveDownloadedFile } from "@kipivo/diff/attachments";
 import { useConsole } from "./context";
 
 const periodLabels = {
-  day: m.usageDay,
-  week: m.usageWeek,
-  month: m.usageMonth,
-} satisfies Record<UsagePeriod, typeof m.usageDay>;
+  day: "usageDay",
+  week: "usageWeek",
+  month: "usageMonth",
+} satisfies Record<UsagePeriod, AppStaticMessageKey>;
 const dimensionLabels = {
-  bot: m.usageBot,
-  model: m.usageModel,
-  member: m.usageMember,
-} satisfies Record<UsageDimension, typeof m.usageBot>;
+  bot: "usageBot",
+  model: "usageModel",
+  member: "usageMember",
+} satisfies Record<UsageDimension, AppStaticMessageKey>;
 const quotaLabels = {
-  bots: m.billingBots,
-  runs: m.billingRuns,
-  sandbox: m.billingSandbox,
-};
+  bots: "billingBots",
+  runs: "billingRuns",
+  sandbox: "billingSandbox",
+} as const;
 const columnLabels = {
-  input: m.usageInput,
-  output: m.usageOutput,
-  cacheRead: m.usageCacheRead,
-  cacheWrite: m.usageCacheWrite,
-  reasoning: m.usageReasoning,
-  sandboxSeconds: m.usageSandboxSeconds,
-  storageBytes: m.usageStorageBytes,
-  microcents: m.usageMicrocents,
-};
+  input: "usageInput",
+  output: "usageOutput",
+  cacheRead: "usageCacheRead",
+  cacheWrite: "usageCacheWrite",
+  reasoning: "usageReasoning",
+  sandboxSeconds: "usageSandboxSeconds",
+  storageBytes: "usageStorageBytes",
+  microcents: "usageMicrocents",
+} as const;
 
 export function UsageSettings({ workspaceId }: { workspaceId: string }) {
   const { client } = useConsole();
-  const { locale, t } = useLocale();
+  const { locale, t } = useI18n("app");
   const [period, setPeriod] = useState<UsagePeriod>("month");
   const [dimension, setDimension] = useState<UsageDimension>("bot");
   const report = useQuery({
@@ -76,10 +75,10 @@ export function UsageSettings({ workspaceId }: { workspaceId: string }) {
     key === "microcents" ? currency.format(value[key] / 100_000_000) : number.format(value[key]);
   return (
     <section className="grid gap-4 rounded-panel border border-border bg-card p-4 sm:p-5">
-      <h2 className="font-semibold">{t(m.usageTitle)}</h2>
+      <h2 className="font-semibold">{t("usageTitle")}</h2>
       <div className="flex flex-wrap items-end gap-3">
         <Select
-          label={t(m.usagePeriod)}
+          label={t("usagePeriod")}
           value={period}
           items={usagePeriod.options.map((value) => ({
             value,
@@ -88,7 +87,7 @@ export function UsageSettings({ workspaceId }: { workspaceId: string }) {
           onValueChange={setPeriod}
         />
         <Select
-          label={t(m.usageDimension)}
+          label={t("usageDimension")}
           value={dimension}
           items={usageDimension.options.map((value) => ({
             value,
@@ -97,10 +96,10 @@ export function UsageSettings({ workspaceId }: { workspaceId: string }) {
           onValueChange={setDimension}
         />
         <Button variant="secondary" disabled={download.isPending} onClick={() => download.mutate()}>
-          {t(m.usageExport)}
+          {t("usageExport")}
         </Button>
       </div>
-      {(report.isError || download.isError) && <Notice>{t(m.settingsFailed)}</Notice>}
+      {(report.isError || download.isError) && <Notice>{t("settingsFailed")}</Notice>}
       {report.data && (
         <>
           {report.data.quota && (
@@ -126,7 +125,7 @@ export function UsageSettings({ workspaceId }: { workspaceId: string }) {
             </ul>
           )}
           <figure className="grid gap-2">
-            <figcaption className="text-sm font-medium">{t(m.usageTrend)}</figcaption>
+            <figcaption className="text-sm font-medium">{t("usageTrend")}</figcaption>
             {report.data.trend.length ? (
               <ul className="grid gap-1">
                 {report.data.trend.map((point) => (
@@ -146,7 +145,7 @@ export function UsageSettings({ workspaceId }: { workspaceId: string }) {
                 ))}
               </ul>
             ) : (
-              <p className="text-sm text-muted-foreground">{t(m.settingsNoUsage)}</p>
+              <p className="text-sm text-muted-foreground">{t("settingsNoUsage")}</p>
             )}
           </figure>
           <div className="overflow-x-auto">
@@ -164,7 +163,7 @@ export function UsageSettings({ workspaceId }: { workspaceId: string }) {
               <tbody>
                 {report.data.rows.map((item) => (
                   <tr className="border-b" key={item.key}>
-                    <th scope="row">{item.label || t(m.settingsNoBot)}</th>
+                    <th scope="row">{item.label || t("settingsNoBot")}</th>
                     {columns.map((key) => (
                       <td className="px-2 tabular-nums" key={key}>
                         {format(key, item)}
@@ -175,7 +174,7 @@ export function UsageSettings({ workspaceId }: { workspaceId: string }) {
               </tbody>
               <tfoot>
                 <tr>
-                  <th scope="row">{t(m.usageTotal)}</th>
+                  <th scope="row">{t("usageTotal")}</th>
                   {columns.map((key) => (
                     <td className="px-2 tabular-nums" key={key}>
                       {format(key, report.data.totals)}

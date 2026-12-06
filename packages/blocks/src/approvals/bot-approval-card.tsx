@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as messages from "@kipivo/i18n/messages";
+import { useI18n, type AppStaticMessageKey } from "@kipivo/i18n";
 import { keys } from "@kipivo/client/react";
 import { actionErrorMessage } from "@kipivo/i18n/errors";
 import type { RpcOutput } from "@kipivo/protocol";
@@ -33,31 +32,31 @@ const approvalState = {
   resolved_locally: "idle",
 } as const;
 const kindLabels = {
-  merge_diff: messages.approvalKindMergeDiff,
-  shell_command: messages.approvalKindShellCommand,
-  external_action: messages.approvalKindExternalAction,
-  human_takeover: messages.approvalKindHumanTakeover,
-  agent_question: messages.approvalKindAgentQuestion,
-  plan_review: messages.approvalKindPlanReview,
-} satisfies Record<Approval["kind"], typeof messages.approvalKindMergeDiff>;
+  merge_diff: "approvalKindMergeDiff",
+  shell_command: "approvalKindShellCommand",
+  external_action: "approvalKindExternalAction",
+  human_takeover: "approvalKindHumanTakeover",
+  agent_question: "approvalKindAgentQuestion",
+  plan_review: "approvalKindPlanReview",
+} satisfies Record<Approval["kind"], AppStaticMessageKey>;
 const statusLabels = {
-  pending: messages.approvalStatusPending,
-  approved: messages.approvalStatusApproved,
-  rejected: messages.approvalStatusRejected,
-  expired: messages.approvalStatusExpired,
-  resolved_locally: messages.approvalStatusResolvedLocally,
-} satisfies Record<Approval["status"], typeof messages.approvalStatusPending>;
+  pending: "approvalStatusPending",
+  approved: "approvalStatusApproved",
+  rejected: "approvalStatusRejected",
+  expired: "approvalStatusExpired",
+  resolved_locally: "approvalStatusResolvedLocally",
+} satisfies Record<Approval["status"], AppStaticMessageKey>;
 const targetLabels = {
-  tool: messages.approvalTargetTool,
-  command: messages.approvalTargetCommand,
-  domain: messages.approvalTargetDomain,
-};
+  tool: "approvalTargetTool",
+  command: "approvalTargetCommand",
+  domain: "approvalTargetDomain",
+} as const;
 const takeoverReasonLabels = {
-  login: messages.computerReasonLogin,
-  captcha: messages.computerReasonCaptcha,
-  passkey: messages.computerReasonPasskey,
-  payment: messages.computerReasonPayment,
-};
+  login: "computerReasonLogin",
+  captcha: "computerReasonCaptcha",
+  passkey: "computerReasonPasskey",
+  payment: "computerReasonPayment",
+} as const;
 
 export function ApprovalCard({
   approval,
@@ -69,7 +68,7 @@ export function ApprovalCard({
   onOpenRun?: (runId: string, trigger: HTMLButtonElement) => void;
 }) {
   const { client } = useConsole();
-  const { locale, t } = useLocale();
+  const { locale, t } = useI18n("app");
   const cache = useQueryClient();
   const toast = useToast();
   const reduced = useReducedMotion();
@@ -100,14 +99,14 @@ export function ApprovalCard({
       );
       if (updated.status === "approved" && input.decision === "approve") {
         toast({
-          title: t(input.addAllow ? messages.approvalAllowed : messages.approvalRecorded),
+          title: t(input.addAllow ? "approvalAllowed" : "approvalRecorded"),
         });
       } else if (updated.status === "rejected" && input.decision === "reject") {
-        toast({ title: t(messages.approvalRejected) });
+        toast({ title: t("approvalRejected") });
       } else if (updated.status !== "pending") {
         toast({
           kind: "error",
-          title: t(messages.approvalFailed),
+          title: t("approvalFailed"),
           description: t(statusLabels[updated.status]),
         });
       }
@@ -115,7 +114,7 @@ export function ApprovalCard({
     },
     onError: (error) => {
       const description = actionErrorMessage(error, locale);
-      toast({ kind: "error", title: t(messages.approvalFailed), description });
+      toast({ kind: "error", title: t("approvalFailed"), description });
       void cache.invalidateQueries({ queryKey: keys.workspace(approval.workspaceId) });
     },
   });
@@ -147,7 +146,7 @@ export function ApprovalCard({
     ...(headSha
       ? [
           {
-            label: t(messages.reviewHead),
+            label: t("reviewHead"),
             value: <code title={headSha}>{headSha.slice(0, 12)}</code>,
             mono: true,
           },
@@ -156,23 +155,21 @@ export function ApprovalCard({
     ...(approval.payload.minApproverRole === "owner"
       ? [
           {
-            label: t(messages.teamRole),
-            value: (
-              <span className="font-medium text-warning">{t(messages.approvalOwnerRequired)}</span>
-            ),
+            label: t("teamRole"),
+            value: <span className="font-medium text-warning">{t("approvalOwnerRequired")}</span>,
           },
         ]
       : []),
     ...(approval.status === "pending" && approval.expiresAt
       ? [
           {
-            label: t(messages.approvalExpires),
+            label: t("approvalExpires"),
             value: (
               <ApprovalCountdown
                 expiresAt={approval.expiresAt}
                 locale={locale || undefined}
-                formatLabel={(time) => t(messages.approvalExpiresIn, { time })}
-                expiredLabel={t(messages.approvalExpiredNow)}
+                formatLabel={(time) => t("approvalExpiresIn", { time })}
+                expiredLabel={t("approvalExpiredNow")}
               />
             ),
           },
@@ -199,7 +196,7 @@ export function ApprovalCard({
             {approval.status === "pending" && risk === "high" && (
               <Badge tone="danger" className="gap-1">
                 <Icon icon={Alert02Icon} size={12} aria-hidden />
-                {t(messages.approvalRiskHigh)}
+                {t("approvalRiskHigh")}
               </Badge>
             )}
           </div>
@@ -243,11 +240,11 @@ export function ApprovalCard({
               size="sm"
               onClick={() =>
                 void focusTerminal(approval.id).catch(() =>
-                  toast({ kind: "error", title: t(messages.approvalFocusFailed) }),
+                  toast({ kind: "error", title: t("approvalFocusFailed") }),
                 )
               }
             >
-              {t(messages.approvalFocusTerminal)}
+              {t("approvalFocusTerminal")}
             </Button>
           )}
         </div>
@@ -260,7 +257,7 @@ export function ApprovalCard({
             aria-haspopup="dialog"
             onClick={(event) => onOpenRun(runId, event.currentTarget)}
           >
-            {t(messages.botReviewRun)}
+            {t("botReviewRun")}
           </Button>
         </div>
       )}
@@ -273,7 +270,7 @@ export function ApprovalCard({
             aria-haspopup="dialog"
             onClick={() => setRoomOpen(true)}
           >
-            {t(messages.computerOpenRoom)}
+            {t("computerOpenRoom")}
           </Button>
         </div>
       )}
@@ -281,7 +278,7 @@ export function ApprovalCard({
         <Suspense
           fallback={
             <p role="status" className="mt-2 text-sm">
-              {t(messages.computerScreenLoading)}
+              {t("computerScreenLoading")}
             </p>
           }
         >

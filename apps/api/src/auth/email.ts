@@ -1,5 +1,5 @@
-import { teamInvitationEmailBody, teamInvitationEmailSubject } from "@kipivo/i18n/messages";
 import { integrationFetch } from "../integrations/network";
+import { getAppTranslator } from "@kipivo/i18n/sync";
 
 export interface EmailAdapter {
   sendPasswordReset(message: { to: string; url: string }): Promise<void>;
@@ -36,10 +36,10 @@ export function resendEmail(
     sendWorkspaceInvitation: ({ to, workspaceName: name, url }) =>
       send(
         to,
-        teamInvitationEmailSubject({}, { locale: "en" }),
+        getAppTranslator("en")("teamInvitationEmailSubject"),
         [
-          teamInvitationEmailBody({ name, url }, { locale: "en" }),
-          teamInvitationEmailBody({ name, url }, { locale: "zh" }),
+          getAppTranslator("en")("teamInvitationEmailBody", { name, url }),
+          getAppTranslator("zh")("teamInvitationEmailBody", { name, url }),
         ].join("\n\n"),
       ),
   };

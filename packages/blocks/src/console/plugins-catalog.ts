@@ -1,4 +1,3 @@
-import * as m from "@kipivo/i18n/messages";
 import {
   ClipboardIcon,
   Database01Icon,
@@ -13,9 +12,9 @@ import {
 } from "@kipivo/ui/icons";
 
 export const categories = [
-  { id: "featured", label: m.pluginsCategoryFeatured },
-  { id: "engineering", label: m.pluginsCategoryEngineering },
-  { id: "productivity", label: m.pluginsCategoryProductivity },
+  { id: "featured", label: "pluginsCategoryFeatured" },
+  { id: "engineering", label: "pluginsCategoryEngineering" },
+  { id: "productivity", label: "pluginsCategoryProductivity" },
 ] as const;
 
 export const pluginCatalog = [
@@ -25,7 +24,7 @@ export const pluginCatalog = [
     category: "featured",
     icon: GitPullRequestIcon,
     tone: "bg-foreground/8 text-foreground",
-    description: m.pluginDescGithub,
+    description: "pluginDescGithub",
   },
   {
     id: "slack",
@@ -33,7 +32,7 @@ export const pluginCatalog = [
     category: "featured",
     icon: SentIcon,
     tone: "bg-info/12 text-info",
-    description: m.pluginDescSlack,
+    description: "pluginDescSlack",
   },
   {
     id: "figma",
@@ -41,7 +40,7 @@ export const pluginCatalog = [
     category: "featured",
     icon: PaintBoardIcon,
     tone: "bg-destructive/10 text-destructive",
-    description: m.pluginDescFigma,
+    description: "pluginDescFigma",
   },
   {
     id: "linear",
@@ -49,7 +48,7 @@ export const pluginCatalog = [
     category: "featured",
     icon: TaskDone01Icon,
     tone: "bg-accent text-accent-foreground",
-    description: m.pluginDescLinear,
+    description: "pluginDescLinear",
   },
   {
     id: "sentry",
@@ -57,7 +56,7 @@ export const pluginCatalog = [
     category: "engineering",
     icon: Shield01Icon,
     tone: "bg-destructive/10 text-destructive",
-    description: m.pluginDescSentry,
+    description: "pluginDescSentry",
   },
   {
     id: "postgres",
@@ -65,7 +64,7 @@ export const pluginCatalog = [
     category: "engineering",
     icon: Database01Icon,
     tone: "bg-info/12 text-info",
-    description: m.pluginDescPostgres,
+    description: "pluginDescPostgres",
   },
   {
     id: "cloudflare",
@@ -73,7 +72,7 @@ export const pluginCatalog = [
     category: "engineering",
     icon: Globe02Icon,
     tone: "bg-warning/15 text-warning",
-    description: m.pluginDescCloudflare,
+    description: "pluginDescCloudflare",
   },
   {
     id: "datadog",
@@ -81,7 +80,7 @@ export const pluginCatalog = [
     category: "engineering",
     icon: Pulse01Icon,
     tone: "bg-accent text-accent-foreground",
-    description: m.pluginDescDatadog,
+    description: "pluginDescDatadog",
   },
   {
     id: "notion",
@@ -89,7 +88,7 @@ export const pluginCatalog = [
     category: "productivity",
     icon: File01Icon,
     tone: "bg-foreground/8 text-foreground",
-    description: m.pluginDescNotion,
+    description: "pluginDescNotion",
   },
   {
     id: "feishu",
@@ -97,7 +96,7 @@ export const pluginCatalog = [
     category: "productivity",
     icon: SentIcon,
     tone: "bg-success/12 text-success",
-    description: m.pluginDescFeishu,
+    description: "pluginDescFeishu",
   },
   {
     id: "google-drive",
@@ -105,7 +104,7 @@ export const pluginCatalog = [
     category: "productivity",
     icon: ClipboardIcon,
     tone: "bg-warning/15 text-warning",
-    description: m.pluginDescGoogleDrive,
+    description: "pluginDescGoogleDrive",
   },
   {
     id: "jira",
@@ -113,6 +112,6 @@ export const pluginCatalog = [
     category: "productivity",
     icon: TaskDone01Icon,
     tone: "bg-info/12 text-info",
-    description: m.pluginDescJira,
+    description: "pluginDescJira",
   },
 ] as const;

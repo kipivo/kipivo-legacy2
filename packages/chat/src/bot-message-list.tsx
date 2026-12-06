@@ -1,5 +1,4 @@
-import * as m from "@kipivo/i18n/messages";
-import { useLocale, describeCheckpointRestore } from "@kipivo/i18n";
+import { describeCheckpointRestore, useTranslations, useI18n } from "@kipivo/i18n";
 import { botLimitMessage } from "@kipivo/i18n/errors";
 import type { RpcOutput } from "@kipivo/protocol";
 import { Badge } from "@kipivo/ui";
@@ -35,11 +34,11 @@ export function BotMessageList({
   targetMessage,
   ...row
 }: MessageListProps) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   return (
     <div
       role="log"
-      aria-label={t(m.botMessages)}
+      aria-label={t("botMessages")}
       aria-relevant="additions"
       aria-live={loadingOlder ? "off" : "polite"}
     >
@@ -91,7 +90,7 @@ function ExecutionGroupDisclosure({
   active: number;
   children: ReactNode;
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const [open, setOpen] = useState(autoOpen);
   const [prevAutoOpen, setPrevAutoOpen] = useState(autoOpen);
   if (autoOpen !== prevAutoOpen) {
@@ -104,11 +103,11 @@ function ExecutionGroupDisclosure({
       instant={instant}
       onOpenChange={setOpen}
       active={active > 0}
-      title={t(m.botExecutionSummary, { count })}
+      title={t("botExecutionSummary", { count })}
       badge={
         active > 0 ? (
           <Badge tone="info" pulse>
-            {t(m.botExecutionActive, { count: active })}
+            {t("botExecutionActive", { count: active })}
           </Badge>
         ) : undefined
       }
@@ -131,9 +130,9 @@ function MessageRow({
   focused: boolean;
 }) {
   const { client } = useConsole();
-  const { locale, t } = useLocale();
+  const { locale, t } = useI18n("app");
   const user = message.role === "user";
-  const author = user ? t(m.botYou) : message.role === "assistant" ? bot.name : t(m.botSystem);
+  const author = user ? t("botYou") : message.role === "assistant" ? bot.name : t("botSystem");
   const when = new Date(message.createdAt);
   const fullTime = when.toLocaleString(locale);
   const time = when.toLocaleTimeString(locale, { hour: "numeric", minute: "2-digit" });
@@ -169,7 +168,7 @@ function MessageRow({
           run={{
             id: message.runId,
             botId: bot.id,
-            title: active?.title ?? (message.content || t(m.botBackgroundRun)),
+            title: active?.title ?? (message.content || t("botBackgroundRun")),
           }}
           liveStatus={active?.status}
           compact
@@ -184,7 +183,7 @@ function MessageRow({
       ) : message.kind === "external_question" ? (
         <div className="w-fit max-w-full rounded-control bg-muted px-3 py-2 text-sm wrap-anywhere">
           <p className="font-medium">
-            {t(message.role === "assistant" ? m.channelsExternalReply : m.channelsExternalQuestion)}
+            {t(message.role === "assistant" ? "channelsExternalReply" : "channelsExternalQuestion")}
           </p>
           <p className="whitespace-pre-wrap">{message.content}</p>
         </div>
@@ -202,7 +201,7 @@ function MessageRow({
         >
           {message.failureCode
             ? botLimitMessage(message.failureCode, locale)
-            : message.content || (message.kind === "approval_card" ? t(m.approvalUnavailable) : "")}
+            : message.content || (message.kind === "approval_card" ? t("approvalUnavailable") : "")}
         </p>
       )}
       {message.fileIds?.length ? (
@@ -222,7 +221,7 @@ function MessageRow({
           )}
           {copyable && (
             <span className="focus-within:opacity-100 pointer-fine:opacity-0 group-focus-within/message:opacity-100 group-hover/message:opacity-100 motion-safe:transition-opacity">
-              <CopyTextButton text={message.content} label={t(m.copyMessage)} iconOnly />
+              <CopyTextButton text={message.content} label={t("copyMessage")} iconOnly />
             </span>
           )}
         </div>

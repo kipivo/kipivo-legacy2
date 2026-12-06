@@ -1,11 +1,11 @@
-import { MotionRoot } from "@kipivo/ui/motion";
-import { LocaleProvider, useLocale } from "@kipivo/i18n";
-import { publicNotFound } from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
+import { LocaleProvider } from "@kipivo/i18n/sync";
 import { NotFoundNotice } from "@kipivo/ui";
+import { MotionRoot } from "@kipivo/ui/motion";
 import { createRootRoute, Outlet } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { DesktopDocument } from "../layouts/document";
-import { saveLocale } from "../locale";
+import { desktopLocaleStorageKey } from "../locale";
 import appCss from "../app.css?url";
 
 export const Route = createRootRoute({
@@ -25,7 +25,7 @@ export const Route = createRootRoute({
 
 function RootDocument({ children }: { children: ReactNode }) {
   return (
-    <LocaleProvider onLocaleChange={saveLocale}>
+    <LocaleProvider storageKey={desktopLocaleStorageKey} storage="localStorage" syncDocument>
       <DesktopDocument>
         <MotionRoot>{children}</MotionRoot>
       </DesktopDocument>
@@ -34,6 +34,6 @@ function RootDocument({ children }: { children: ReactNode }) {
 }
 
 function NotFound() {
-  const { t } = useLocale();
-  return <NotFoundNotice message={t(publicNotFound)} />;
+  const t = useTranslations("public");
+  return <NotFoundNotice message={t("publicNotFound")} />;
 }

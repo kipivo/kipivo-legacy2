@@ -1,7 +1,6 @@
 import { availableExecutorProfiles, availableRunFlows } from "@kipivo/protocol";
 import { keys } from "@kipivo/client/react";
-import { useLocale } from "@kipivo/i18n";
-import { commandLoading, commandLoadFailed, commonTryAgain } from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { useQueryClient } from "@tanstack/react-query";
 import { useRef, type RefObject } from "react";
 import { CommandBar, type DispatchInput, type DispatchProject } from "../command-bar";
@@ -35,7 +34,7 @@ export function Dispatch({
   draftRef?: RefObject<DispatchDraft | undefined>;
 }) {
   const { client } = useConsole();
-  const messages = { locale: useLocale().locale };
+  const t = useTranslations("app");
   const inventory = useInventory(workspaceId);
   const {
     navigation: { navigate },
@@ -115,11 +114,11 @@ export function Dispatch({
   }
   if (inventory.error)
     return (
-      <Notice retry={inventory.refresh} retryLabel={commonTryAgain({}, messages)}>
-        {commandLoadFailed({}, messages)}
+      <Notice retry={inventory.refresh} retryLabel={t("commonTryAgain")}>
+        {t("commandLoadFailed")}
       </Notice>
     );
-  if (inventory.pending) return <Notice>{commandLoading({}, messages)}</Notice>;
+  if (inventory.pending) return <Notice>{t("commandLoading")}</Notice>;
   return (
     <CommandBar
       projects={projects}

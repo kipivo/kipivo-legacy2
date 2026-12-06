@@ -1,13 +1,6 @@
 import type { Db } from "@kipivo/db/factory";
+import { getAppTranslator } from "@kipivo/i18n/sync";
 import { approvals, projects, pushTokens, runs, tasks, workspaces } from "@kipivo/db/schema";
-import {
-  approvalNotificationBody,
-  approvalNotificationTerminal,
-  inboxApproval,
-  inboxRunCompleted,
-  inboxRunFailed,
-  runCompletionNotification,
-} from "@kipivo/i18n/messages";
 import type { approvalPushData, RpcInput, runProgressData } from "@kipivo/protocol";
 import { and, eq } from "drizzle-orm";
 import type { z } from "zod";
@@ -121,13 +114,13 @@ export function createRunPush(db: Db, options: PushOptions = {}) {
           : run.status === "failed"
             ? "run_failed"
             : "approval_pending";
-      const title = (
+      const title = getAppTranslator("en")(
         kind === "run_completed"
-          ? inboxRunCompleted
+          ? "inboxRunCompleted"
           : kind === "run_failed"
-            ? inboxRunFailed
-            : inboxApproval
-      )({}, { locale: "en" });
+            ? "inboxRunFailed"
+            : "inboxApproval",
+      );
       if (
         !(await noticeDelivery(
           db,
@@ -160,7 +153,7 @@ export function createRunPush(db: Db, options: PushOptions = {}) {
         .where(eq(tasks.id, run.taskId));
       const body =
         run.status === "completed"
-          ? (locale: Device["locale"]) => runCompletionNotification({}, { locale })
+          ? (locale: Device["locale"]) => getAppTranslator(locale)("runCompletionNotification")
           : run.status === "awaiting_review"
             ? "A run is ready for review."
             : "A run failed.";
@@ -191,7 +184,7 @@ function createBotApprovalPush(
     const failure = (code: string | number) =>
       warn({ event: "expo_approval_push_failed", approvalId: approval.approvalId, code });
     try {
-      const title = inboxApproval({}, { locale: "en" });
+      const title = getAppTranslator("en")("inboxApproval");
       if (
         !(await noticeDelivery(
           db,
@@ -225,7 +218,7 @@ function createBotApprovalPush(
         !card.payload.patchTruncated;
       const notice =
         card?.source === "terminal_hook"
-          ? (locale: Device["locale"]) => approvalNotificationTerminal({}, { locale })
+          ? (locale: Device["locale"]) => getAppTranslator(locale)("approvalNotificationTerminal")
           : body;
       await push(devices, notice, { type: "approval.requested", ...approval }, failure, {
         actionable,
@@ -240,7 +233,7 @@ export function createApprovalPush(db: Db, options: PushOptions = {}) {
   return createBotApprovalPush(
     db,
     options,
-    (locale) => approvalNotificationBody({}, { locale }),
+    (locale) => getAppTranslator(locale)("approvalNotificationBody"),
     "approval_pending",
   );
 }

@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Action, Body, Field, Section } from "../../ui";
@@ -17,18 +16,18 @@ import {
 import { newMemory, visibleMemories, type MemoryScope } from "./scoped-memory";
 
 const scopes = [
-  { value: "bot", label: m.memoryScopeBot, hint: m.memoryScopeBotHint },
-  { value: "workspace", label: m.memoryScopeWorkspace, hint: m.memoryScopeWorkspaceHint },
+  { value: "bot", label: "memoryScopeBot", hint: "memoryScopeBotHint" },
+  { value: "workspace", label: "memoryScopeWorkspace", hint: "memoryScopeWorkspaceHint" },
 ] as const;
 
 export function MemorySettings(props: BotSettingsProps) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const [scope, setScope] = useState<MemoryScope>("bot");
   const [locked, setLocked] = useState(false);
   return (
     <>
       <SettingsOptions
-        label={t(m.memoryScope)}
+        label={t("memoryScope")}
         options={scopes.map(({ value, label, hint }) => ({
           value,
           label: t(label),
@@ -54,7 +53,7 @@ export function MemoryScopePanel({
   scope: MemoryScope;
   lockScope?: (lock: boolean) => void;
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const confirmRemove = useConfirmRemove();
   const [draft, setDraft] = useState<string>();
   const context = { workspaceId, botId, scope };
@@ -77,10 +76,10 @@ export function MemoryScopePanel({
   return (
     <>
       <Section>
-        <Body tone="muted">{t(m.memoryContextHint)}</Body>
+        <Body tone="muted">{t("memoryContextHint")}</Body>
         {draft === undefined ? (
           <Action
-            label={t(m.memoryAdd)}
+            label={t("memoryAdd")}
             disabled={remove.isPending}
             onPress={() => {
               create.reset();
@@ -92,7 +91,7 @@ export function MemoryScopePanel({
           <>
             <Field
               editable={!create.isPending}
-              label={t(m.memoryContent)}
+              label={t("memoryContent")}
               multiline
               maxLength={16_000}
               value={draft}
@@ -101,12 +100,12 @@ export function MemoryScopePanel({
             <SettingsError error={create.error} />
             <SettingsActions>
               <Action
-                label={t(create.isPending ? m.botSettingsSaving : m.memoryAdd)}
+                label={t(create.isPending ? "botSettingsSaving" : "memoryAdd")}
                 disabled={create.isPending || !draft.trim()}
                 onPress={() => create.mutate(draft, { onSuccess: closeEditor })}
               />
               <Action
-                label={t(m.botSettingsCancel)}
+                label={t("botSettingsCancel")}
                 kind="secondary"
                 disabled={create.isPending}
                 onPress={closeEditor}
@@ -115,7 +114,7 @@ export function MemoryScopePanel({
           </>
         )}
       </Section>
-      <SettingsList query={query} empty={t(m.memoryEmpty)}>
+      <SettingsList query={query} empty={t("memoryEmpty")}>
         {(memories) =>
           memories.map((memory) => (
             <SettingsItem key={memory.id}>
@@ -125,15 +124,15 @@ export function MemoryScopePanel({
                 <Action
                   label={t(
                     remove.isPending && remove.variables === memory.id
-                      ? m.botSettingsRemoving
-                      : m.memoryClear,
+                      ? "botSettingsRemoving"
+                      : "memoryClear",
                   )}
                   kind="secondary"
                   disabled={remove.isPending || draft !== undefined}
                   onPress={() =>
                     confirmRemove(
-                      t(m.memoryClear),
-                      t(scope === "workspace" ? m.memoryClearWorkspaceHint : m.memoryClearBotHint),
+                      t("memoryClear"),
+                      t(scope === "workspace" ? "memoryClearWorkspaceHint" : "memoryClearBotHint"),
                       () => remove.mutate(memory.id),
                     )
                   }

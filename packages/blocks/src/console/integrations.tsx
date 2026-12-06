@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import type { RpcOutput } from "@kipivo/protocol";
 import { Button } from "@kipivo/ui";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -13,7 +12,7 @@ import { Title } from "./presentation";
 
 export function Integrations({ workspaceId }: { workspaceId: string }) {
   const { client } = useConsole();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const cache = useQueryClient();
   const list = useQuery({ queryKey: ["mcp", workspaceId], queryFn: () => client.rpc.mcp.list({}) });
   const workspaces = useQuery(client.queries.workspaces());
@@ -29,11 +28,11 @@ export function Integrations({ workspaceId }: { workspaceId: string }) {
   return (
     <section className="grid max-w-5xl gap-6">
       <div>
-        <Title>{t(m.mcpTitle)}</Title>
-        <p className="mt-1 text-sm text-muted-foreground">{t(m.mcpDescription)}</p>
+        <Title>{t("mcpTitle")}</Title>
+        <p className="mt-1 text-sm text-muted-foreground">{t("mcpDescription")}</p>
       </div>
       <section className="grid gap-3 rounded-panel border border-border bg-card p-4 sm:p-5">
-        <h2 className="font-semibold">{t(m.connectorsCatalog)}</h2>
+        <h2 className="font-semibold">{t("connectorsCatalog")}</h2>
         <div className="flex flex-wrap gap-2">
           {(Object.keys(connectorTemplates) as Connector[]).map((key) => (
             <Button
@@ -45,18 +44,18 @@ export function Integrations({ workspaceId }: { workspaceId: string }) {
                 setEditing(undefined);
               }}
             >
-              {key === "postgres" ? t(m.connectorsReadOnlyPostgres) : connectorTemplates[key].name}
+              {key === "postgres" ? t("connectorsReadOnlyPostgres") : connectorTemplates[key].name}
             </Button>
           ))}
         </div>
         {template && (
           <p className="text-sm text-muted-foreground">
-            {t(template === "postgres" ? m.connectorsPostgresHint : m.connectorsEndpointHint)}
+            {t(template === "postgres" ? "connectorsPostgresHint" : "connectorsEndpointHint")}
           </p>
         )}
         <div className="grid gap-1">
-          <h3 className="font-medium">{t(m.connectorsTriageSkill)}</h3>
-          <p className="text-sm text-muted-foreground">{t(m.connectorsTriageDescription)}</p>
+          <h3 className="font-medium">{t("connectorsTriageSkill")}</h3>
+          <p className="text-sm text-muted-foreground">{t("connectorsTriageDescription")}</p>
           <Button
             className="w-fit"
             size="sm"
@@ -65,15 +64,15 @@ export function Integrations({ workspaceId }: { workspaceId: string }) {
               void skill.perform(async () => {
                 await client.rpc.skills.create({
                   workspaceId,
-                  name: t(m.connectorsTriageSkill),
-                  instructions: t(m.connectorsTriageBody),
+                  name: t("connectorsTriageSkill"),
+                  instructions: t("connectorsTriageBody"),
                 });
                 setSkillSaved(true);
                 await cache.invalidateQueries({ queryKey: ["workspace", workspaceId] });
               })
             }
           >
-            {t(skillSaved ? m.connectorsSkillAdded : m.connectorsAddSkill)}
+            {t(skillSaved ? "connectorsSkillAdded" : "connectorsAddSkill")}
           </Button>
           <SettingsError error={skill.error} />
         </div>
@@ -112,7 +111,7 @@ export function Integrations({ workspaceId }: { workspaceId: string }) {
           ))}
         </ul>
       ) : (
-        list.data && <p className="text-sm text-muted-foreground">{t(m.mcpEmpty)}</p>
+        list.data && <p className="text-sm text-muted-foreground">{t("mcpEmpty")}</p>
       )}
     </section>
   );
@@ -128,7 +127,7 @@ function ServerRow({
   refresh: () => Promise<void>;
 }) {
   const { client } = useConsole();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const action = useAction();
   const [tools, setTools] = useState<RpcOutput["mcp"]["discover"]>();
 
@@ -141,7 +140,7 @@ function ServerRow({
       <div className="flex flex-wrap gap-2">
         {!server.provider && (
           <Button variant="secondary" size="sm" onClick={edit}>
-            {t(m.mcpEdit)}
+            {t("mcpEdit")}
           </Button>
         )}
         <Button
@@ -155,10 +154,10 @@ function ServerRow({
             })
           }
         >
-          {t(m.mcpDiscover)}
+          {t("mcpDiscover")}
         </Button>
         <RemoveSetting
-          label={t(m.mcpRemove)}
+          label={t("mcpRemove")}
           item={server.name}
           remove={() => client.rpc.mcp.remove({ serverId: server.id })}
           onRemoved={refresh}
@@ -177,7 +176,7 @@ function ServerRow({
           </ul>
         ) : (
           <p role="status" className="text-sm text-muted-foreground">
-            {t(m.mcpNoTools)}
+            {t("mcpNoTools")}
           </p>
         ))}
     </li>

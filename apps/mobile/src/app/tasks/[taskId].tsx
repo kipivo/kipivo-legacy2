@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { CommandLineIcon } from "@kipivo/icons";
 import { useRuns } from "@kipivo/client/react";
 import { useQuery } from "@tanstack/react-query";
@@ -39,7 +38,7 @@ function Runs({ taskId, projectId }: { taskId: string; projectId?: string }) {
     ...client.queries.tasks(workspaceId, projectId ?? taskId),
     enabled: Boolean(projectId),
   });
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const router = useRouter();
   const online = useConnectionAvailable();
   const cachedTasks = useCachedEvidence(
@@ -56,7 +55,7 @@ function Runs({ taskId, projectId }: { taskId: string; projectId?: string }) {
 
   return (
     <Section>
-      <Stack.Screen options={{ title: task?.title ?? t(m.runTaskTitle) }} />
+      <Stack.Screen options={{ title: task?.title ?? t("runTaskTitle") }} />
       {task && task.prompt !== task.title && (
         <GroupedCard title={task.title}>
           <View style={styles.promptBox}>
@@ -66,14 +65,14 @@ function Runs({ taskId, projectId }: { taskId: string; projectId?: string }) {
       )}
       {projectId && (
         <Action
-          label={t(m.mobileStartRun)}
+          label={t("mobileStartRun")}
           onPress={() => router.push({ pathname: "/dispatch", params: { projectId, taskId } })}
         />
       )}
       {!recorded.length ? (
-        <EmptyState title={t(m.runHistory)} detail={t(m.mobileEmptyRuns)} />
+        <EmptyState title={t("runHistory")} detail={t("mobileEmptyRuns")} />
       ) : (
-        <GroupedCard title={`${t(m.runHistory)} (${recorded.length})`}>
+        <GroupedCard title={`${t("runHistory")} (${recorded.length})`}>
           {recorded.map((run, index) => {
             const sha = (run.mergedSha ?? run.headSha)?.slice(0, 8);
             const detail = [run.model, run.branch, sha, new Date(run.createdAt).toLocaleString()]
@@ -83,7 +82,7 @@ function Runs({ taskId, projectId }: { taskId: string; projectId?: string }) {
               <GroupedRow
                 key={run.id}
                 icon={CommandLineIcon}
-                title={`${t(m.runHistoryItem, { number: recorded.length - index })} · ${run.executor}`}
+                title={`${t("runHistoryItem", { number: recorded.length - index })} · ${run.executor}`}
                 detail={detail}
                 detailLines={2}
                 last={index === recorded.length - 1}

@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { Button, Dialog, Input, Notice } from "@kipivo/ui";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRef, useState } from "react";
@@ -20,7 +19,7 @@ export function CreateWorkspace({
   const input = useRef<HTMLInputElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const { client, navigation } = useConsole();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const cache = useQueryClient();
   const create = useMutation({
     mutationFn: (name: string) => client.rpc.workspaces.create({ name }),
@@ -31,7 +30,7 @@ export function CreateWorkspace({
       close?.();
     },
   });
-  const label = t(m.teamCreate);
+  const label = t("teamCreate");
   const iconButton = compact || iconOnly;
   return (
     <>
@@ -71,10 +70,10 @@ export function CreateWorkspace({
             }}
           >
             <label className="grid gap-1 text-sm">
-              {t(m.teamName)}
+              {t("teamName")}
               <Input ref={input} name="name" required maxLength={200} />
             </label>
-            {create.isError && <Notice>{t(m.teamActionFailed)}</Notice>}
+            {create.isError && <Notice>{t("teamActionFailed")}</Notice>}
             <Button variant="primary" type="submit" disabled={create.isPending}>
               {label}
             </Button>

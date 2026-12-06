@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { reviewCommentInput, type RpcInput, type RpcOutput } from "@kipivo/protocol";
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
@@ -23,7 +22,7 @@ export function NativeCommentEditor({
   onSave: (comment: ReviewComment) => void;
   onCancel: () => void;
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const [side, setSide] = useState(selection.comment.side);
   const [start, setStart] = useState(String(selection.comment.lineStart));
   const [end, setEnd] = useState(String(selection.comment.lineEnd));
@@ -37,45 +36,45 @@ export function NativeCommentEditor({
     body,
   });
   return (
-    <Section title={t(m.reviewAddComment)}>
+    <Section title={t("reviewAddComment")}>
       <Body tone="muted">{filePath}</Body>
       {selection.oldPath && selection.newPath && (
         <View style={styles.actions}>
           <Action
-            label={t(m.reviewOld)}
+            label={t("reviewOld")}
             kind={side === "old" ? "primary" : "secondary"}
             onPress={() => setSide("old")}
           />
           <Action
-            label={t(m.reviewNew)}
+            label={t("reviewNew")}
             kind={side === "new" ? "primary" : "secondary"}
             onPress={() => setSide("new")}
           />
         </View>
       )}
       <Field
-        label={t(m.reviewLineStart)}
+        label={t("reviewLineStart")}
         keyboardType="number-pad"
         value={start}
         onChangeText={setStart}
       />
       <Field
-        label={t(m.reviewLineEnd)}
+        label={t("reviewLineEnd")}
         keyboardType="number-pad"
         value={end}
         onChangeText={setEnd}
       />
       <Field
-        label={t(m.reviewCommentBody)}
+        label={t("reviewCommentBody")}
         multiline
         maxLength={reviewCommentInput.shape.body.maxLength ?? undefined}
         value={body}
         onChangeText={setBody}
       />
       <View style={styles.actions}>
-        <Action label={t(m.reviewCancel)} kind="secondary" onPress={onCancel} />
+        <Action label={t("reviewCancel")} kind="secondary" onPress={onCancel} />
         <Action
-          label={t(m.reviewSaveComment)}
+          label={t("reviewSaveComment")}
           disabled={!candidate.success}
           onPress={() => {
             if (candidate.success) onSave(candidate.data);
@@ -97,13 +96,13 @@ export function NativeCommentList({
   onEdit: (comment: CommentDraft) => void;
   onDelete: (key: number) => void;
 }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const renderNote = (comment: ReviewComment) => (
     <>
       <Body tone="muted">
         {comment.filePath}:{comment.lineStart}
         {comment.lineEnd !== comment.lineStart ? `–${comment.lineEnd}` : ""} ·{" "}
-        {t(comment.side === "old" ? m.reviewOld : m.reviewNew)}
+        {t(comment.side === "old" ? "reviewOld" : "reviewNew")}
       </Body>
       <Body>{comment.body}</Body>
     </>
@@ -111,19 +110,19 @@ export function NativeCommentList({
   return (
     <>
       {!!drafts.length && (
-        <Section title={t(m.reviewCommentDrafts)}>
+        <Section title={t("reviewCommentDrafts")}>
           {drafts.map((comment) => (
             <View key={comment.key} style={styles.note}>
               {renderNote(comment)}
               <View style={styles.actions}>
                 <Action
                   kind="secondary"
-                  label={t(m.reviewEditComment)}
+                  label={t("reviewEditComment")}
                   onPress={() => onEdit(comment)}
                 />
                 <Action
                   kind="secondary"
-                  label={t(m.reviewDeleteComment)}
+                  label={t("reviewDeleteComment")}
                   onPress={() => onDelete(comment.key)}
                 />
               </View>
@@ -132,7 +131,7 @@ export function NativeCommentList({
         </Section>
       )}
       {!!history?.length && (
-        <Section title={t(m.reviewCommentHistory)}>
+        <Section title={t("reviewCommentHistory")}>
           {history.map((comment) => (
             <View key={comment.id} style={styles.note}>
               {renderNote(comment)}

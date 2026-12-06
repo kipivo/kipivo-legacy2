@@ -1,7 +1,6 @@
 import { keys } from "@kipivo/client/react";
-import { useLocale } from "@kipivo/i18n";
+import { useI18n } from "@kipivo/i18n";
 import { actionErrorMessage } from "@kipivo/i18n/errors";
-import * as m from "@kipivo/i18n/messages";
 import { Badge, Button, Notice } from "@kipivo/ui";
 import { ArrowUpRight01Icon, Icon } from "@kipivo/ui/icons";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -27,7 +26,7 @@ export function WorkspaceRoutines({ workspaceId }: { workspaceId: string }) {
     client,
     navigation: { Link },
   } = useConsole();
-  const { t, locale } = useLocale();
+  const { t, locale } = useI18n("app");
   const cache = useQueryClient();
 
   const routinesQuery = useQuery(client.queries.workspaceRoutines(workspaceId));
@@ -59,7 +58,7 @@ export function WorkspaceRoutines({ workspaceId }: { workspaceId: string }) {
 
   return (
     <section
-      aria-label={t(m.routinesTitle)}
+      aria-label={t("routinesTitle")}
       className="grid min-h-[min(46rem,calc(100dvh-8.5rem))] grid-cols-1 overflow-hidden rounded-panel border border-border bg-card lg:grid-cols-[17.5rem_minmax(0,1fr)]"
     >
       <RoutinesRail
@@ -79,12 +78,12 @@ export function WorkspaceRoutines({ workspaceId }: { workspaceId: string }) {
           botsQuery.isPending ? (
             <div className="flex flex-1 items-center justify-center p-6">
               <p role="status" className="text-sm text-muted-foreground">
-                {t(m.mobileLoading)}
+                {t("mobileLoading")}
               </p>
             </div>
           ) : botsQuery.isError ? (
             <div className="mx-auto flex w-full max-w-xl flex-1 flex-col justify-center gap-3 p-6">
-              <Notice retry={() => void botsQuery.refetch()} retryLabel={t(m.botSettingsRefresh)}>
+              <Notice retry={() => void botsQuery.refetch()} retryLabel={t("botSettingsRefresh")}>
                 {actionErrorMessage(botsQuery.error, locale)}
               </Notice>
             </div>
@@ -141,13 +140,13 @@ export function WorkspaceRoutines({ workspaceId }: { workspaceId: string }) {
                 </div>
                 <div className="flex items-center gap-2">
                   <Button size="sm" variant="ghost" onClick={() => setPane({ kind: "welcome" })}>
-                    {t(m.routinesBackToTemplates)}
+                    {t("routinesBackToTemplates")}
                   </Button>
                   <Link
                     href={consolePaths.bot(workspaceId, selectedReport.botId)}
                     className="inline-flex h-8 items-center gap-1 rounded-full bg-primary px-3.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
                   >
-                    {t(m.routinesOpenBot)}
+                    {t("routinesOpenBot")}
                     <Icon icon={ArrowUpRight01Icon} size={14} aria-hidden />
                   </Link>
                 </div>

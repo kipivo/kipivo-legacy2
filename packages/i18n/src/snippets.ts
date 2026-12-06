@@ -1,31 +1,25 @@
-import {
-  snippetsAddTests,
-  snippetsAddTestsPrompt,
-  snippetsFixCi,
-  snippetsFixCiPrompt,
-  snippetsReviewSecurity,
-  snippetsReviewSecurityPrompt,
-} from "../generated/messages.js";
 import type { Locale } from "./runtime";
+import { getAppTranslator } from "./sync";
 
 export function builtInSnippets(
   locale: Locale,
 ): { slug: string; title: string; template: string }[] {
+  const t = getAppTranslator(locale);
   return [
     {
       slug: "fix-ci",
-      title: snippetsFixCi({}, { locale }),
-      template: snippetsFixCiPrompt({}, { locale }),
+      title: t("snippetsFixCi"),
+      template: t("snippetsFixCiPrompt"),
     },
     {
       slug: "add-tests",
-      title: snippetsAddTests({}, { locale }),
-      template: snippetsAddTestsPrompt({}, { locale }),
+      title: t("snippetsAddTests"),
+      template: t("snippetsAddTestsPrompt"),
     },
     {
       slug: "review-security",
-      title: snippetsReviewSecurity({}, { locale }),
-      template: snippetsReviewSecurityPrompt({}, { locale }),
+      title: t("snippetsReviewSecurity"),
+      template: t("snippetsReviewSecurityPrompt"),
     },
   ];
 }

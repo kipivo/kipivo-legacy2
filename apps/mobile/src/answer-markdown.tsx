@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { fromMarkdown } from "mdast-util-from-markdown";
 import { memo, useMemo } from "react";
 import { Linking, ScrollView, StyleSheet, Text, View } from "react-native";
@@ -72,15 +71,15 @@ function InlineContent({ nodes }: { nodes: readonly Inline[] }) {
 }
 
 function CodeBlock({ code, language }: { code: string; language?: string | null }) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const theme = useTheme();
   return (
     <View style={[styles.code, { borderColor: theme.line, backgroundColor: theme.sunken }]}>
       <View style={styles.codeHeader}>
         <Text style={{ color: theme.muted, fontFamily: theme.mono }}>
-          {language || t(m.markdownCode)}
+          {language || t("markdownCode")}
         </Text>
-        <CopyTextAction label={t(m.copyCode)} text={code} />
+        <CopyTextAction label={t("copyCode")} text={code} />
       </View>
       <ScrollView horizontal nestedScrollEnabled>
         <Text selectable style={{ color: theme.ink, fontFamily: theme.mono }}>

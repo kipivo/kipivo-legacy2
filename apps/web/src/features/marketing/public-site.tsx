@@ -1,5 +1,5 @@
-import * as m from "@kipivo/i18n/messages";
 import { isLocale, type Locale } from "@kipivo/i18n/runtime";
+import { getPublicTranslator, type PublicStaticMessageKey } from "@kipivo/i18n";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -32,14 +32,14 @@ export function parsePublicParams({ lang }: { lang: string }) {
 }
 
 const workflow = [
-  [ArrowRight02Icon, m.publicWorkflowDispatch, m.publicWorkflowDispatchDetail],
-  [CommandLineIcon, m.publicWorkflowIsolate, m.publicWorkflowIsolateDetail],
-  [GitPullRequestIcon, m.publicWorkflowReview, m.publicWorkflowReviewDetail],
+  [ArrowRight02Icon, "publicWorkflowDispatch", "publicWorkflowDispatchDetail"],
+  [CommandLineIcon, "publicWorkflowIsolate", "publicWorkflowIsolateDetail"],
+  [GitPullRequestIcon, "publicWorkflowReview", "publicWorkflowReviewDetail"],
 ] as const;
 
-type PublicCopy = (message: typeof m.publicDocsTitle) => string;
+type PublicCopy = (message: PublicStaticMessageKey) => string;
 
-const languageLabels = { en: m.publicEnglishLabel, zh: m.publicChineseLabel };
+const languageLabels = { en: "publicEnglishLabel", zh: "publicChineseLabel" } as const;
 
 export function PublicSite({
   locale,
@@ -59,7 +59,8 @@ export function PublicSite({
   androidApkUrl?: string;
 }) {
   const hydrated = useHydrated();
-  const copy: PublicCopy = (message) => message({}, { locale });
+  const t = getPublicTranslator(locale);
+  const copy: PublicCopy = (message) => t(message);
   const docsHref = docsUrlFor(locale, docsOrigin);
   const webHref = signedIn ? "/console" : "/sign-in";
   return (
@@ -74,10 +75,10 @@ export function PublicSite({
         </a>
         <nav
           className="flex flex-wrap items-center gap-3 text-xs font-medium sm:gap-6 sm:text-sm"
-          aria-label={copy(m.publicNav)}
+          aria-label={copy("publicNav")}
         >
           <a href={docsHref} className="underline-offset-4 hover:underline">
-            {copy(m.publicDocsLabel)}
+            {copy("publicDocsLabel")}
           </a>
           <DropdownMenu modal={false}>
             <DropdownMenuTrigger
@@ -85,7 +86,7 @@ export function PublicSite({
               className="inline-flex min-h-10 items-center gap-1.5 rounded-control px-1.5 text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-expanded:bg-muted aria-expanded:text-foreground sm:min-h-8"
             >
               <Icon icon={Globe02Icon} size={16} aria-hidden />
-              <span className="sr-only">{copy(m.language)}: </span>
+              <span className="sr-only">{copy("language")}: </span>
               <span className="sr-only sm:not-sr-only" lang={locale}>
                 {copy(languageLabels[locale])}
               </span>
@@ -117,7 +118,7 @@ export function PublicSite({
                 href="/console"
                 className="inline-flex items-center gap-1.5 rounded-full bg-primary px-3.5 py-1.5 font-semibold text-primary-foreground transition-opacity hover:opacity-90 sm:px-4"
               >
-                {copy(m.publicEnterConsole)}
+                {copy("publicEnterConsole")}
                 <Icon icon={ArrowRight01Icon} size={15} aria-hidden />
               </a>
             ) : (
@@ -125,7 +126,7 @@ export function PublicSite({
                 href="/sign-in"
                 className="rounded-full border border-input px-3.5 py-1.5 font-semibold transition-colors hover:bg-muted sm:px-4"
               >
-                {copy(m.publicEmailSignIn)}
+                {copy("publicEmailSignIn")}
               </a>
             ))}
         </nav>
@@ -137,38 +138,38 @@ export function PublicSite({
           className="grid max-w-[70ch] content-start gap-5 py-12 leading-relaxed sm:py-16"
         >
           <h1 className="text-4xl font-semibold tracking-tight">
-            {copy(page === "privacy" ? m.publicPrivacyTitle : m.publicTermsTitle)}
+            {copy(page === "privacy" ? "publicPrivacyTitle" : "publicTermsTitle")}
           </h1>
           {(page === "privacy"
-            ? [m.publicPrivacyIntro, m.publicPrivacyProcessing, m.publicPrivacyDeletion]
-            : [m.publicTermsIntro, m.publicTermsService, m.publicTermsEnd]
+            ? (["publicPrivacyIntro", "publicPrivacyProcessing", "publicPrivacyDeletion"] as const)
+            : (["publicTermsIntro", "publicTermsService", "publicTermsEnd"] as const)
           ).map((message) => (
-            <p key={message.name}>{copy(message)}</p>
+            <p key={message}>{copy(message)}</p>
           ))}
         </main>
       ) : (
         <main id="main" tabIndex={-1} className="min-w-0">
           <section className="grid gap-6 pt-12 pb-10 sm:gap-9 sm:pt-20 lg:pt-24 lg:pb-14">
             <h1 className="max-w-[20ch] text-[clamp(2.75rem,7.2vw,6rem)] leading-[1.01] font-semibold tracking-[-.04em] text-balance">
-              {copy(m.publicHeadline)}
+              {copy("publicHeadline")}
             </h1>
             <div className="flex flex-wrap items-end justify-between gap-6">
               <p className="max-w-[48ch] text-base leading-relaxed text-muted-foreground sm:text-xl">
-                {copy(m.publicDescription)}
+                {copy("publicDescription")}
               </p>
               <div className="flex flex-wrap items-center gap-2.5">
                 <a
                   href={webHref}
                   className="inline-flex min-h-11 items-center gap-3 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
                 >
-                  {copy(signedIn ? m.publicEnterConsole : m.publicEmailSignIn)}
+                  {copy(signedIn ? "publicEnterConsole" : "publicEmailSignIn")}
                   <Icon icon={ArrowRight01Icon} size={18} aria-hidden />
                 </a>
                 <a
                   href={docsHref}
                   className="inline-flex min-h-11 items-center rounded-full border border-border bg-card px-5 text-sm font-semibold transition-colors hover:bg-muted"
                 >
-                  {copy(m.publicDocsTitle)}
+                  {copy("publicDocsTitle")}
                 </a>
               </div>
             </div>
@@ -182,12 +183,12 @@ export function PublicSite({
                 id="workflow"
                 className="max-w-[18ch] text-3xl font-semibold tracking-tight text-balance sm:text-5xl"
               >
-                {copy(m.publicWorkflowTitle)}
+                {copy("publicWorkflowTitle")}
               </h2>
               <ol className="divide-y divide-border border-y border-border">
                 {workflow.map(([icon, title, detail]) => (
                   <li
-                    key={title.name}
+                    key={title}
                     className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-4 py-5"
                   >
                     <span className="grid size-10 place-items-center rounded-control bg-accent text-accent-foreground">
@@ -223,11 +224,11 @@ export function PublicSite({
           >
             <div className="grid gap-1.5">
               <h2 id="closing-cta" className="text-xl font-semibold tracking-tight sm:text-2xl">
-                {copy(signedIn ? m.publicSignedInHeading : m.publicGetStarted)}
+                {copy(signedIn ? "publicSignedInHeading" : "publicGetStarted")}
               </h2>
               {signedIn && (
                 <p className="max-w-[56ch] text-sm leading-relaxed text-muted-foreground">
-                  {copy(m.publicSignedInBody)}
+                  {copy("publicSignedInBody")}
                 </p>
               )}
             </div>
@@ -236,7 +237,7 @@ export function PublicSite({
                 href={webHref}
                 className="inline-flex min-h-11 items-center gap-3 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
               >
-                {copy(signedIn ? m.publicEnterConsole : m.publicEmailSignIn)}
+                {copy(signedIn ? "publicEnterConsole" : "publicEmailSignIn")}
                 <Icon icon={ArrowRight01Icon} size={18} aria-hidden />
               </a>
               {!signedIn && (
@@ -244,7 +245,7 @@ export function PublicSite({
                   href="/sign-up"
                   className="inline-flex min-h-11 items-center rounded-full border border-border bg-card px-5 text-sm font-semibold transition-colors hover:bg-muted"
                 >
-                  {copy(m.publicCreateAccount)}
+                  {copy("publicCreateAccount")}
                 </a>
               )}
             </div>
@@ -272,14 +273,14 @@ function GetKipivo({
   androidApkUrl?: string;
 }) {
   const targets = [
-    [Globe02Icon, m.publicWebLabel, webHref],
-    [LaptopIcon, m.publicDesktopDownload, "https://github.com/kipivo/kipivo/releases"],
+    [Globe02Icon, "publicWebLabel", webHref],
+    [LaptopIcon, "publicDesktopDownload", "https://github.com/kipivo/kipivo/releases"],
     [
       SmartPhone01Icon,
-      androidApkUrl ? m.publicDocsAndroidDownload : m.publicDocsAndroid,
+      androidApkUrl ? "publicDocsAndroidDownload" : "publicDocsAndroid",
       androidApkUrl ?? `${docsHref}/quickstart`,
     ],
-    [GitPullRequestIcon, m.publicSourceCode, "https://github.com/kipivo/kipivo"],
+    [GitPullRequestIcon, "publicSourceCode", "https://github.com/kipivo/kipivo"],
   ] as const;
   return (
     <section
@@ -288,7 +289,7 @@ function GetKipivo({
     >
       <div>
         <h2 id="get-kipivo" className="text-3xl font-semibold tracking-tight sm:text-4xl">
-          {copy(m.publicGetKipivo)}
+          {copy("publicGetKipivo")}
         </h2>
         <ul className="mt-5 max-w-md divide-y divide-border border-y border-border">
           {targets.map(([icon, title, href]) => (

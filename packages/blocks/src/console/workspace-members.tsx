@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { keys } from "@kipivo/client/react";
 import { workspaceRole, type RpcOutput } from "@kipivo/protocol";
 import { Button, Checkbox, Dialog, Input, Notice, Select } from "@kipivo/ui";
@@ -17,15 +16,15 @@ type Action =
   | { type: "delete" };
 
 const roleLabels = {
-  owner: m.teamRoleOwner,
-  maintainer: m.teamRoleMaintainer,
-  member: m.teamRoleMember,
+  owner: "teamRoleOwner",
+  maintainer: "teamRoleMaintainer",
+  member: "teamRoleMember",
 } as const;
 
 export function WorkspaceMembers({ workspaceId }: { workspaceId: string }) {
   const { client, navigation } = useConsole();
   const account = useHost().account;
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const cache = useQueryClient();
   const [confirm, setConfirm] = useState<Action>();
   const workspaces = useQuery(client.queries.workspaces());
@@ -66,16 +65,16 @@ export function WorkspaceMembers({ workspaceId }: { workspaceId: string }) {
     },
   });
   if (!isTeam) return null;
-  const confirmationTitle = confirm?.type === "delete" ? t(m.teamDelete) : t(m.teamTransfer);
+  const confirmationTitle = confirm?.type === "delete" ? t("teamDelete") : t("teamTransfer");
   return (
     <section className="grid gap-3 rounded-panel border border-border bg-card p-4 sm:p-5">
-      <h2 className="font-semibold">{t(m.teamMembers)}</h2>
+      <h2 className="font-semibold">{t("teamMembers")}</h2>
       {members.isError && (
-        <Notice retry={() => void members.refetch()}>{t(m.teamActionFailed)}</Notice>
+        <Notice retry={() => void members.refetch()}>{t("teamActionFailed")}</Notice>
       )}
       {members.isPending && (
         <p role="status" className="text-sm text-muted-foreground">
-          {t(m.mobileLoading)}
+          {t("mobileLoading")}
         </p>
       )}
       <ul className="grid gap-2">
@@ -97,7 +96,7 @@ export function WorkspaceMembers({ workspaceId }: { workspaceId: string }) {
                   <Select
                     size="sm"
                     className="w-auto"
-                    aria-label={`${t(m.teamRole)} — ${member.name}`}
+                    aria-label={`${t("teamRole")} — ${member.name}`}
                     value={member.role}
                     disabled={write.isPending}
                     items={workspaceRole.options.map((value) => ({
@@ -110,7 +109,7 @@ export function WorkspaceMembers({ workspaceId }: { workspaceId: string }) {
                   />
                 ) : (
                   <span className="text-sm text-muted-foreground">
-                    {t(primary ? m.teamPrimaryOwner : roleLabels[member.role])}
+                    {t(primary ? "teamPrimaryOwner" : roleLabels[member.role])}
                   </span>
                 )}
                 {!primary && current.isPrimaryOwner && member.role === "owner" && (
@@ -118,7 +117,7 @@ export function WorkspaceMembers({ workspaceId }: { workspaceId: string }) {
                     size="sm"
                     onClick={() => setConfirm({ type: "transfer", userId: member.userId })}
                   >
-                    {t(m.teamTransfer)}
+                    {t("teamTransfer")}
                   </Button>
                 )}
                 {!primary && (isOwner || self) && (
@@ -127,7 +126,7 @@ export function WorkspaceMembers({ workspaceId }: { workspaceId: string }) {
                     disabled={write.isPending}
                     onClick={() => write.mutate({ type: "remove", userId: member.userId, self })}
                   >
-                    {t(self ? m.teamLeave : m.teamRemove)}
+                    {t(self ? "teamLeave" : "teamRemove")}
                   </Button>
                 )}
               </div>
@@ -142,10 +141,10 @@ export function WorkspaceMembers({ workspaceId }: { workspaceId: string }) {
           size="sm"
           onClick={() => setConfirm({ type: "delete" })}
         >
-          {t(m.teamDelete)}
+          {t("teamDelete")}
         </Button>
       )}
-      {write.isError && !confirm && <Notice>{t(m.teamActionFailed)}</Notice>}
+      {write.isError && !confirm && <Notice>{t("teamActionFailed")}</Notice>}
       {confirm && (
         <Dialog
           open
@@ -153,12 +152,12 @@ export function WorkspaceMembers({ workspaceId }: { workspaceId: string }) {
             if (!open) setConfirm(undefined);
           }}
           title={confirmationTitle}
-          description={t(confirm.type === "delete" ? m.teamDeleteNotice : m.teamTransferNotice)}
+          description={t(confirm.type === "delete" ? "teamDeleteNotice" : "teamTransferNotice")}
         >
           <Button disabled={write.isPending} onClick={() => write.mutate(confirm)}>
             {confirmationTitle}
           </Button>
-          {write.isError && <Notice>{t(m.teamActionFailed)}</Notice>}
+          {write.isError && <Notice>{t("teamActionFailed")}</Notice>}
         </Dialog>
       )}
     </section>
@@ -168,7 +167,7 @@ export function WorkspaceMembers({ workspaceId }: { workspaceId: string }) {
 function InvitationForm({ workspaceId }: { workspaceId: string }) {
   const { client } = useConsole();
   const { copyText } = useHost();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
   const invite = useMutation({
@@ -192,31 +191,31 @@ function InvitationForm({ workspaceId }: { workspaceId: string }) {
     >
       <div className="grid gap-2 sm:grid-cols-2">
         <label className="grid gap-1 text-sm">
-          {t(m.teamEmail)}
+          {t("teamEmail")}
           <Input type="email" name="email" required />
         </label>
         <Select
-          label={t(m.teamRole)}
+          label={t("teamRole")}
           name="role"
           defaultValue="member"
           items={[
-            { value: "member", label: t(m.teamRoleMember) },
-            { value: "maintainer", label: t(m.teamRoleMaintainer) },
+            { value: "member", label: t("teamRoleMember") },
+            { value: "maintainer", label: t("teamRoleMaintainer") },
           ]}
         />
       </div>
       <label className="flex cursor-pointer items-center gap-2 text-sm">
         <Checkbox name="sendEmail" />
-        {t(m.teamSendEmail)}
+        {t("teamSendEmail")}
       </label>
       <Button type="submit" className="justify-self-start" disabled={invite.isPending}>
-        {t(m.teamInvite)}
+        {t("teamInvite")}
       </Button>
-      {invite.isError && <Notice>{t(m.teamActionFailed)}</Notice>}
+      {invite.isError && <Notice>{t("teamActionFailed")}</Notice>}
       {invite.data && (
         <div className="grid gap-2 text-sm">
-          <p role="status">{t(invite.data.emailSent ? m.teamEmailSent : m.teamInvitationReady)}</p>
-          <Input readOnly aria-label={t(m.teamInvitationTitle)} value={invite.data.url} />
+          <p role="status">{t(invite.data.emailSent ? "teamEmailSent" : "teamInvitationReady")}</p>
+          <Input readOnly aria-label={t("teamInvitationTitle")} value={invite.data.url} />
           {copyText && (
             <Button
               className="justify-self-start"
@@ -237,11 +236,11 @@ function InvitationForm({ workspaceId }: { workspaceId: string }) {
                   );
               }}
             >
-              {t(m.teamCopyInvite)}
+              {t("teamCopyInvite")}
             </Button>
           )}
-          {copied && <p role="status">{t(m.teamCopied)}</p>}
-          {copyError && <Notice>{t(m.teamActionFailed)}</Notice>}
+          {copied && <p role="status">{t("teamCopied")}</p>}
+          {copyError && <Notice>{t("teamActionFailed")}</Notice>}
         </div>
       )}
     </form>

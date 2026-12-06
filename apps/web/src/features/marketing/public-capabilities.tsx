@@ -1,5 +1,5 @@
-import * as m from "@kipivo/i18n/messages";
 import type { Locale } from "@kipivo/i18n/runtime";
+import { getPublicTranslator } from "@kipivo/i18n";
 import {
   BotIcon,
   CheckmarkCircle02Icon,
@@ -13,7 +13,7 @@ import {
 } from "@kipivo/ui/icons";
 
 export function PublicCapabilities({ locale }: { locale: Locale }) {
-  const copy = (message: typeof m.publicDocsTitle) => message({}, { locale });
+  const copy = getPublicTranslator(locale);
 
   return (
     <section
@@ -24,7 +24,7 @@ export function PublicCapabilities({ locale }: { locale: Locale }) {
         id="capabilities"
         className="max-w-[24ch] text-3xl font-semibold tracking-tight text-balance sm:text-5xl"
       >
-        {copy(m.publicCapabilitiesTitle)}
+        {copy("publicCapabilitiesTitle")}
       </h2>
 
       <div className="grid gap-4 lg:grid-cols-12">
@@ -35,10 +35,10 @@ export function PublicCapabilities({ locale }: { locale: Locale }) {
               <Icon icon={Shield01Icon} size={20} aria-hidden />
             </span>
             <h3 className="text-xl font-semibold tracking-tight sm:text-2xl">
-              {copy(m.publicCapBoundaryTitle)}
+              {copy("publicCapBoundaryTitle")}
             </h3>
             <p className="max-w-[58ch] text-sm leading-relaxed text-muted-foreground sm:text-base">
-              {copy(m.publicCapBoundaryDetail)}
+              {copy("publicCapBoundaryDetail")}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2 border-t border-border pt-4 font-mono text-xs text-muted-foreground">
@@ -61,10 +61,10 @@ export function PublicCapabilities({ locale }: { locale: Locale }) {
               <Icon icon={Globe02Icon} size={20} aria-hidden />
             </span>
             <h3 className="text-xl font-semibold tracking-tight sm:text-2xl">
-              {copy(m.publicCapSurfacesTitle)}
+              {copy("publicCapSurfacesTitle")}
             </h3>
             <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-              {copy(m.publicCapSurfacesDetail)}
+              {copy("publicCapSurfacesDetail")}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3 border-t border-sidebar-border pt-4 text-xs font-medium text-muted-foreground">
@@ -94,10 +94,10 @@ export function PublicCapabilities({ locale }: { locale: Locale }) {
               <Icon icon={CheckmarkCircle02Icon} size={20} aria-hidden />
             </span>
             <h3 className="text-xl font-semibold tracking-tight">
-              {copy(m.publicCapApprovalsTitle)}
+              {copy("publicCapApprovalsTitle")}
             </h3>
             <p className="text-sm leading-relaxed text-muted-foreground sm:text-base">
-              {copy(m.publicCapApprovalsDetail)}
+              {copy("publicCapApprovalsDetail")}
             </p>
           </div>
           <div className="flex flex-wrap gap-2 border-t border-sidebar-border pt-4 font-mono text-xs text-muted-foreground">
@@ -120,10 +120,10 @@ export function PublicCapabilities({ locale }: { locale: Locale }) {
               <Icon icon={BotIcon} size={20} aria-hidden />
             </span>
             <h3 className="text-xl font-semibold tracking-tight">
-              {copy(m.publicCapRuntimeTitle)}
+              {copy("publicCapRuntimeTitle")}
             </h3>
             <p className="max-w-[58ch] text-sm leading-relaxed text-muted-foreground sm:text-base">
-              {copy(m.publicCapRuntimeDetail)}
+              {copy("publicCapRuntimeDetail")}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3 border-t border-border pt-4 text-xs text-muted-foreground">

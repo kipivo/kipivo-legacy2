@@ -1,6 +1,5 @@
 import { keys } from "@kipivo/client/react";
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { type RpcOutput } from "@kipivo/protocol";
 import {
   Button,
@@ -41,7 +40,7 @@ export function Projects({ workspaceId }: { workspaceId: string }) {
 function WorkspaceProjects({ workspaceId }: { workspaceId: string }) {
   const { client } = useConsole();
   const { bindLocalRepository } = useHost();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const cache = useQueryClient();
   const projects = useQuery(client.queries.projects(workspaceId));
   const action = useAction();
@@ -58,7 +57,7 @@ function WorkspaceProjects({ workspaceId }: { workspaceId: string }) {
     if (!bindLocalRepository) return;
     void action.perform(async () => {
       setLinked(false);
-      const projectId = await bindLocalRepository(workspaceId, t(m.projectLink));
+      const projectId = await bindLocalRepository(workspaceId, t("projectLink"));
       if (!projectId) return;
       await Promise.all([
         cache.invalidateQueries({ queryKey: keys.projects(workspaceId), exact: true }),
@@ -72,7 +71,7 @@ function WorkspaceProjects({ workspaceId }: { workspaceId: string }) {
   const filtered = (projects.data ?? []).filter((project) =>
     query
       ? project.name.toLocaleLowerCase().includes(query) ||
-        (project.defaultBranch ?? t(m.projectKindDirectory)).toLocaleLowerCase().includes(query)
+        (project.defaultBranch ?? t("projectKindDirectory")).toLocaleLowerCase().includes(query)
       : true,
   );
   const canBindLocal = Boolean(bindLocalRepository || scan.available);
@@ -80,7 +79,7 @@ function WorkspaceProjects({ workspaceId }: { workspaceId: string }) {
   return (
     <section className="mx-auto grid w-full max-w-4xl min-w-0 gap-5 wrap-anywhere">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <Title>{t(m.workspaceProjects)}</Title>
+        <Title>{t("workspaceProjects")}</Title>
         <div className="flex min-w-0 flex-wrap items-center gap-2">
           <div className="flex h-9 w-full min-w-44 items-center gap-2 rounded-full border border-border bg-card px-3 focus-within:border-ring sm:w-56">
             <Icon
@@ -91,8 +90,8 @@ function WorkspaceProjects({ workspaceId }: { workspaceId: string }) {
             />
             <input
               type="search"
-              aria-label={t(m.projectSearchPlaceholder)}
-              placeholder={t(m.projectSearchPlaceholder)}
+              aria-label={t("projectSearchPlaceholder")}
+              placeholder={t("projectSearchPlaceholder")}
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               className="min-w-0 flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden"
@@ -100,7 +99,7 @@ function WorkspaceProjects({ workspaceId }: { workspaceId: string }) {
             {search && (
               <button
                 type="button"
-                aria-label={t(m.approvalCancel)}
+                aria-label={t("approvalCancel")}
                 onClick={() => setSearch("")}
                 className="flex size-5 cursor-pointer items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
               >
@@ -120,18 +119,18 @@ function WorkspaceProjects({ workspaceId }: { workspaceId: string }) {
                       disabled={action.pending || scan.pending}
                     >
                       <Icon icon={Folder01Icon} size={15} aria-hidden />
-                      {t(action.pending ? m.projectLinkPending : m.projectLink)}
+                      {t(action.pending ? "projectLinkPending" : "projectLink")}
                     </Button>
                   }
                 />
                 <DropdownMenuContent align="end">
                   <DropdownMenuItem onClick={link}>
                     <Icon icon={Folder01Icon} size={15} aria-hidden />
-                    {t(m.projectLink)}
+                    {t("projectLink")}
                   </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => void scan.scan()}>
                     <Icon icon={Search01Icon} size={15} aria-hidden />
-                    {t(m.projectScanLocal)}
+                    {t("projectScanLocal")}
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -144,7 +143,7 @@ function WorkspaceProjects({ workspaceId }: { workspaceId: string }) {
                 onClick={link}
               >
                 <Icon icon={Folder01Icon} size={15} aria-hidden />
-                {t(action.pending ? m.projectLinkPending : m.projectLink)}
+                {t(action.pending ? "projectLinkPending" : "projectLink")}
               </Button>
             ) : (
               <Button
@@ -155,7 +154,7 @@ function WorkspaceProjects({ workspaceId }: { workspaceId: string }) {
                 onClick={() => void scan.scan()}
               >
                 <Icon icon={Search01Icon} size={15} aria-hidden />
-                {t(m.projectScanLocal)}
+                {t("projectScanLocal")}
               </Button>
             ))}
           <Button
@@ -166,7 +165,7 @@ function WorkspaceProjects({ workspaceId }: { workspaceId: string }) {
             onClick={() => setDispatchTarget({ open: true })}
           >
             <Icon icon={Add01Icon} size={15} aria-hidden />
-            {t(m.commandDispatch)}
+            {t("commandDispatch")}
           </Button>
         </div>
       </div>
@@ -180,22 +179,22 @@ function WorkspaceProjects({ workspaceId }: { workspaceId: string }) {
       )}
       {linked && (
         <p role="status" className="text-sm text-success">
-          {t(m.projectLinkSucceeded)}
+          {t("projectLinkSucceeded")}
         </p>
       )}
 
       {projects.isPending ? (
-        <Notice>{t(m.projectListLoading)}</Notice>
+        <Notice>{t("projectListLoading")}</Notice>
       ) : projects.isError ? (
-        <Notice retry={() => void projects.refetch()} retryLabel={t(m.commonTryAgain)}>
-          {t(m.projectListFailed)}
+        <Notice retry={() => void projects.refetch()} retryLabel={t("commonTryAgain")}>
+          {t("projectListFailed")}
         </Notice>
       ) : projects.data.length ? (
         filtered.length ? (
           <div className="min-w-0">
             <div className="flex items-center justify-between gap-3 border-b border-border/80 px-2 pb-2 text-xs font-medium text-muted-foreground">
-              <span>{t(m.botName)}</span>
-              <span className="pr-18">{t(m.botBranch)}</span>
+              <span>{t("botName")}</span>
+              <span className="pr-18">{t("botBranch")}</span>
             </div>
             <ul className="divide-y divide-border/60">
               {filtered.map((project) => (
@@ -209,16 +208,16 @@ function WorkspaceProjects({ workspaceId }: { workspaceId: string }) {
             </ul>
           </div>
         ) : (
-          <EmptyState title={t(m.projectSearchEmpty)} />
+          <EmptyState title={t("projectSearchEmpty")} />
         )
       ) : (
-        <EmptyState title={t(m.projectListEmpty)}>
-          {t(bindLocalRepository ? m.projectLinkEmpty : m.projectLinkWithCli)}
+        <EmptyState title={t("projectListEmpty")}>
+          {t(bindLocalRepository ? "projectLinkEmpty" : "projectLinkWithCli")}
         </EmptyState>
       )}
 
       <Dialog
-        title={t(m.commandDispatch)}
+        title={t("commandDispatch")}
         open={dispatchTarget.open}
         onOpenChange={(open) => setDispatchTarget((current) => ({ ...current, open }))}
         returnFocus={dispatchTrigger}
@@ -238,15 +237,15 @@ function WorkspaceProjects({ workspaceId }: { workspaceId: string }) {
 function linkError(error: unknown) {
   switch (error) {
     case "invalidRepository":
-      return m.projectLinkInvalidRepository;
+      return "projectLinkInvalidRepository";
     case "runnerUnavailable":
-      return m.projectLinkRunnerUnavailable;
+      return "projectLinkRunnerUnavailable";
     case "workspaceMismatch":
-      return m.projectLinkWorkspaceMismatch;
+      return "projectLinkWorkspaceMismatch";
     case "signInRequired":
-      return m.projectLinkSignInRequired;
+      return "projectLinkSignInRequired";
     default:
-      return m.projectLinkFailed;
+      return "projectLinkFailed";
   }
 }
 
@@ -262,7 +261,7 @@ function ProjectRow({
   const {
     navigation: { Link },
   } = useConsole();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   return (
     <li className="group flex min-w-0 items-center gap-2 rounded-control px-2 py-2.5 transition-colors hover:bg-accent/55">
       <Link
@@ -280,7 +279,7 @@ function ProjectRow({
         </span>
         {project.kind === "directory" || !project.defaultBranch ? (
           <span className="inline-flex shrink-0 items-center rounded-full bg-muted/70 px-2 py-0.5 text-xs text-muted-foreground">
-            {t(m.projectKindDirectory)}
+            {t("projectKindDirectory")}
           </span>
         ) : (
           <span
@@ -297,8 +296,8 @@ function ProjectRow({
           size="sm"
           variant="ghost"
           className="size-8 px-0 text-muted-foreground opacity-75 transition-opacity group-hover:opacity-100 hover:text-foreground"
-          aria-label={`${t(m.commandDispatch)} · ${project.name}`}
-          title={t(m.commandDispatch)}
+          aria-label={`${t("commandDispatch")} · ${project.name}`}
+          title={t("commandDispatch")}
           onClick={onDispatch}
         >
           <Icon icon={SentIcon} size={15} aria-hidden />

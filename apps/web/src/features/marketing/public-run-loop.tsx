@@ -1,5 +1,5 @@
-import * as m from "@kipivo/i18n/messages";
 import type { Locale } from "@kipivo/i18n/runtime";
+import { getPublicTranslator } from "@kipivo/i18n";
 import { Badge } from "@kipivo/ui";
 import { GitPullRequestIcon, Icon } from "@kipivo/ui/icons";
 import { useMemo, useRef, useState, type KeyboardEvent } from "react";
@@ -21,7 +21,7 @@ function arrowHead(x: number) {
 }
 
 export function PublicRunLoop({ locale }: { locale: Locale }) {
-  const copy = (message: typeof m.publicLoopLabel) => message({}, { locale });
+  const copy = getPublicTranslator(locale);
   const { steps, loops, artifacts } = useMemo(() => buildPublicRunLoopData(locale), [locale]);
   const [hover, setHover] = useState<{ step?: PublicLoopStepId; loop?: string } | null>(null);
   const stepRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -63,7 +63,7 @@ export function PublicRunLoop({ locale }: { locale: Locale }) {
 
   return (
     <figure
-      aria-label={copy(m.publicLoopLabel)}
+      aria-label={copy("publicLoopLabel")}
       className="min-w-0 overflow-hidden rounded-panel border border-border bg-card text-card-foreground shadow-card"
     >
       <figcaption className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-sidebar-border bg-sidebar px-4 py-3 text-sidebar-foreground sm:px-5">
@@ -75,16 +75,16 @@ export function PublicRunLoop({ locale }: { locale: Locale }) {
               aria-hidden
               className="shrink-0 text-accent-foreground"
             />
-            <span className="truncate">{copy(m.publicLoopTitle)}</span>
+            <span className="truncate">{copy("publicLoopTitle")}</span>
           </span>
-          <span className="font-mono text-xs text-muted-foreground">{copy(m.publicLoopRepo)}</span>
+          <span className="font-mono text-xs text-muted-foreground">{copy("publicLoopRepo")}</span>
         </div>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
           <span className="font-mono text-muted-foreground tabular-nums">
-            {m.publicLoopIteration({ count: 3 }, { locale })} · 1m 18s
+            {getPublicTranslator(locale)("publicLoopIteration", { count: 3 })} · 1m 18s
           </span>
           <Badge tone="info" pulse>
-            {copy(m.publicLoopStatusActive)}
+            {copy("publicLoopStatusActive")}
           </Badge>
         </div>
       </figcaption>
@@ -171,7 +171,7 @@ export function PublicRunLoop({ locale }: { locale: Locale }) {
 
         <div className="grid gap-3 border-t border-border pt-4">
           <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
-            <span>{copy(m.publicLoopArtifacts)}</span>
+            <span>{copy("publicLoopArtifacts")}</span>
             <span className="font-mono tabular-nums">{artifacts.length}</span>
           </div>
           <ul className="grid gap-3 md:grid-cols-3">

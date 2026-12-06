@@ -1,14 +1,14 @@
 import type { Locale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { getAppTranslator } from "@kipivo/i18n/sync";
 
 export function runnerStatusLabel(status: string, locale: Locale): string {
   switch (status) {
     case "checking":
-      return m.desktopRunnerChecking({}, { locale });
+      return getAppTranslator(locale)("desktopRunnerChecking");
     case "reused":
-      return m.desktopRunnerReused({}, { locale });
+      return getAppTranslator(locale)("desktopRunnerReused");
     case "started":
-      return m.desktopRunnerStarted({}, { locale });
+      return getAppTranslator(locale)("desktopRunnerStarted");
     default:
       return status;
   }

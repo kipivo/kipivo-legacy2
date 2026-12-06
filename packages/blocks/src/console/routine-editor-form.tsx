@@ -1,6 +1,5 @@
-import { useLocale } from "@kipivo/i18n";
+import { useI18n } from "@kipivo/i18n";
 import { actionErrorMessage } from "@kipivo/i18n/errors";
-import * as m from "@kipivo/i18n/messages";
 import type { RpcOutput } from "@kipivo/protocol";
 import { Button, Checkbox, Input, Select, Textarea } from "@kipivo/ui";
 import { useId, type FormEvent, type ReactNode, type RefObject } from "react";
@@ -10,15 +9,15 @@ import type { RoutineDraft } from "./routine-welcome";
 export type Bot = RpcOutput["bots"]["list"][number];
 
 const modeCopy = {
-  in_chat: { label: m.routineModeInChat, hint: m.routineModeInChatHint },
-  alongside: { label: m.routineModeAlongside, hint: m.routineModeAlongsideHint },
+  in_chat: { label: "routineModeInChat", hint: "routineModeInChatHint" },
+  alongside: { label: "routineModeAlongside", hint: "routineModeAlongsideHint" },
 } as const;
 
 const cronPresets = [
-  { cron: "0 9 * * 1-5", label: m.routinesPresetWeekdays },
-  { cron: "0 9 * * *", label: m.routinesPresetDaily },
-  { cron: "0 10 * * 1", label: m.routinesPresetWeeklyMon },
-  { cron: "0 */6 * * *", label: m.routinesPresetEvery6h },
+  { cron: "0 9 * * 1-5", label: "routinesPresetWeekdays" },
+  { cron: "0 9 * * *", label: "routinesPresetDaily" },
+  { cron: "0 10 * * 1", label: "routinesPresetWeeklyMon" },
+  { cron: "0 */6 * * *", label: "routinesPresetEvery6h" },
 ] as const;
 
 function Field({
@@ -92,19 +91,19 @@ export function RoutineEditorForm({
   onCancel: () => void;
   onSave: (event: FormEvent<HTMLFormElement>) => void;
 }) {
-  const { t, locale } = useLocale();
+  const { t, locale } = useI18n("app");
 
   return (
-    <form aria-label={t(routine ? m.routineEdit : m.routineAdd)} onSubmit={onSave}>
+    <form aria-label={t(routine ? "routineEdit" : "routineAdd")} onSubmit={onSave}>
       <fieldset className="grid min-w-0 gap-4" disabled={saving}>
         {!routine && (
-          <Field label={t(m.routinesBotLabel)}>
+          <Field label={t("routinesBotLabel")}>
             {(props) => (
               <Select
                 {...props}
                 name="botId"
                 value={botId}
-                placeholder={t(m.routinesBotPlaceholder)}
+                placeholder={t("routinesBotPlaceholder")}
                 items={bots.map((bot) => ({ value: bot.id, label: bot.name }))}
                 onValueChange={onBotChange}
               />
@@ -112,7 +111,7 @@ export function RoutineEditorForm({
           </Field>
         )}
 
-        <Field label={t(m.routineName)}>
+        <Field label={t("routineName")}>
           {(props) => (
             <Input
               {...props}
@@ -126,7 +125,7 @@ export function RoutineEditorForm({
         </Field>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label={t(m.routineCron)} hint={t(m.routineCronHint)}>
+          <Field label={t("routineCron")} hint={t("routineCronHint")}>
             {(props) => (
               <div className="grid gap-2">
                 <Input
@@ -164,7 +163,7 @@ export function RoutineEditorForm({
             )}
           </Field>
 
-          <Field label={t(m.routineTimezone)} hint={t(m.routineTimezoneHint)}>
+          <Field label={t("routineTimezone")} hint={t("routineTimezoneHint")}>
             {(props) => (
               <Input
                 {...props}
@@ -178,7 +177,7 @@ export function RoutineEditorForm({
           </Field>
         </div>
 
-        <Field label={t(m.routinePrompt)}>
+        <Field label={t("routinePrompt")}>
           {(props) => (
             <Textarea
               {...props}
@@ -192,7 +191,7 @@ export function RoutineEditorForm({
         </Field>
 
         <div className="grid gap-4 sm:grid-cols-2">
-          <Field label={t(m.routineMode)} hint={t(modeCopy[mode].hint)}>
+          <Field label={t("routineMode")} hint={t(modeCopy[mode].hint)}>
             {(props) => (
               <Select
                 {...props}
@@ -206,7 +205,7 @@ export function RoutineEditorForm({
               />
             )}
           </Field>
-          <Field label={t(m.routineEndsAtUtc)}>
+          <Field label={t("routineEndsAtUtc")}>
             {(props) => (
               <Input
                 {...props}
@@ -227,7 +226,7 @@ export function RoutineEditorForm({
               disabled={!canEnable}
               onCheckedChange={(next) => onEnabledChange(Boolean(next))}
             />
-            {t(m.routineEnabled)}
+            {t("routineEnabled")}
           </label>
           <label className="inline-flex w-fit cursor-pointer items-center gap-2 text-sm text-foreground">
             <Checkbox
@@ -235,7 +234,7 @@ export function RoutineEditorForm({
               checked={onlyNotifyOnChange}
               onCheckedChange={(next) => onOnlyNotifyOnChange(Boolean(next))}
             />
-            {t(m.routineOnlyNotify)}
+            {t("routineOnlyNotify")}
           </label>
         </div>
 
@@ -247,10 +246,10 @@ export function RoutineEditorForm({
 
         <div className="flex flex-wrap justify-end gap-2 pt-2">
           <Button type="button" variant="ghost" onClick={onCancel}>
-            {t(m.botSettingsCancel)}
+            {t("botSettingsCancel")}
           </Button>
           <Button type="submit" variant="primary" disabled={!routine && !botId}>
-            {t(m.botSettingsSave)}
+            {t("botSettingsSave")}
           </Button>
         </div>
       </fieldset>

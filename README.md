@@ -95,21 +95,21 @@ kipivo logs --follow
 
 ## Repository Layout
 
-| Path                | Description                                                                |
-| ------------------- | -------------------------------------------------------------------------- |
-| `apps/api`          | Control plane (Bun, Hono, oRPC, Drizzle ORM, Better Auth, Postgres, Redis) |
-| `apps/web`          | Web application (TanStack Start SSR, marketing/legal/auth + `/console`)    |
-| `docs`              | Standalone static docs site (`docs.kipivo.com`, TanStack Start + Fumadocs) |
-| `apps/desktop`      | Desktop application (Tauri 2 + shared web console)                         |
-| `apps/mobile`       | Mobile application (Expo / React Native)                                   |
-| `crates/runner`     | Local execution engine (`kipivod`), git worktrees, executors, WS client    |
-| `crates/cli`        | `kipivo` CLI (`login`, `link`, `daemon`, `doctor`, `logs`, `backup`)       |
-| `packages/protocol` | Shared Zod contracts, run state machine, and Runner WS wire fixtures       |
-| `packages/client`   | Platform-agnostic oRPC + SSE client and TanStack Query helpers             |
-| `packages/i18n`     | Bilingual (`en` / `zh`) Paraglide message catalog                          |
-| `packages/ui`       | Shared Web/Desktop UI primitives (`@base-ui/react`, Tailwind v4, `motion`) |
-| `packages/blocks`   | Shared Web/Desktop console workflows (Bots, Diff review, Settings, Inbox)  |
-| `infra/`            | Self-host Compose/Caddy, Railway deployment guides, sandbox runtime        |
+| Path                | Description                                                                   |
+| ------------------- | ----------------------------------------------------------------------------- |
+| `apps/api`          | Control plane (Bun, Hono, oRPC, Drizzle ORM, Better Auth, Postgres, Redis)    |
+| `apps/web`          | Web application (TanStack Start SSR, marketing/legal/auth + `/console`)       |
+| `docs`              | Standalone static docs site (`docs.kipivo.com`, TanStack Start + Fumadocs)    |
+| `apps/desktop`      | Desktop application (Tauri 2 + shared web console)                            |
+| `apps/mobile`       | Mobile application (Expo / React Native)                                      |
+| `crates/runner`     | Local execution engine (`kipivod`), git worktrees, executors, WS client       |
+| `crates/cli`        | `kipivo` CLI (`login`, `link`, `daemon`, `doctor`, `logs`, `backup`)          |
+| `packages/protocol` | Shared Zod contracts, run state machine, and Runner WS wire fixtures          |
+| `packages/client`   | Platform-agnostic oRPC + SSE client and TanStack Query helpers                |
+| `packages/i18n`     | Bilingual (`en` / `zh`) `@voidmix/intl` ICU message catalogs (`public`/`app`) |
+| `packages/ui`       | Shared Web/Desktop UI primitives (`@base-ui/react`, Tailwind v4, `motion`)    |
+| `packages/blocks`   | Shared Web/Desktop console workflows (Bots, Diff review, Settings, Inbox)     |
+| `infra/`            | Self-host Compose/Caddy, Railway deployment guides, sandbox runtime           |
 
 ---
 

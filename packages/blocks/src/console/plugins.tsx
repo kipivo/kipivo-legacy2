@@ -1,6 +1,5 @@
-import { useLocale } from "@kipivo/i18n";
+import { useI18n } from "@kipivo/i18n";
 import { actionErrorMessage } from "@kipivo/i18n/errors";
-import * as m from "@kipivo/i18n/messages";
 import { Badge, Button, Notice, useToast } from "@kipivo/ui";
 import {
   Add01Icon,
@@ -26,7 +25,7 @@ export function Plugins({ workspaceId }: { workspaceId: string }) {
     client,
     navigation: { Link },
   } = useConsole();
-  const { t, locale } = useLocale();
+  const { t, locale } = useI18n("app");
   const toast = useToast();
 
   const [tab, setTab] = useState<SectionTab>("plugins");
@@ -60,13 +59,13 @@ export function Plugins({ workspaceId }: { workspaceId: string }) {
 
   return (
     <section
-      aria-label={t(m.pluginsTitle)}
+      aria-label={t("pluginsTitle")}
       className="grid min-h-[min(46rem,calc(100dvh-8.5rem))] grid-cols-1 overflow-hidden rounded-panel border border-border bg-card lg:grid-cols-[15.5rem_minmax(0,1fr)]"
     >
       <aside className="flex min-h-0 flex-col border-b border-border bg-muted/20 lg:border-e lg:border-b-0">
         <div className="grid gap-1 px-3 pt-3.5 pb-3">
           <div className="px-2 pb-1.5 text-sm font-semibold tracking-tight text-foreground">
-            {t(m.pluginsCustomize)}
+            {t("pluginsCustomize")}
           </div>
           <button
             type="button"
@@ -78,7 +77,7 @@ export function Plugins({ workspaceId }: { workspaceId: string }) {
             }`}
           >
             <Icon icon={PuzzleIcon} size={15} aria-hidden />
-            <span>{t(m.pluginsTitle)}</span>
+            <span>{t("pluginsTitle")}</span>
           </button>
           <button
             type="button"
@@ -90,7 +89,7 @@ export function Plugins({ workspaceId }: { workspaceId: string }) {
             }`}
           >
             <Icon icon={Wrench01Icon} size={15} aria-hidden />
-            <span>{t(m.pluginsSkills)}</span>
+            <span>{t("pluginsSkills")}</span>
             {workspaceSkills.length > 0 && (
               <span className="ms-auto text-xs tabular-nums text-muted-foreground">
                 {workspaceSkills.length}
@@ -101,11 +100,11 @@ export function Plugins({ workspaceId }: { workspaceId: string }) {
 
         <div className="min-h-0 flex-1 overflow-y-auto border-t border-border px-3 py-3">
           <p className="px-2 pb-1.5 text-xs font-medium text-muted-foreground">
-            {t(m.pluginsInstalled)}
+            {t("pluginsInstalled")}
           </p>
           {mcpQuery.isPending ? (
             <p role="status" className="px-2 py-1 text-xs text-muted-foreground">
-              {t(m.mobileLoading)}
+              {t("mobileLoading")}
             </p>
           ) : mcpQuery.isError ? (
             <div className="grid gap-1.5 px-2 py-1">
@@ -118,11 +117,11 @@ export function Plugins({ workspaceId }: { workspaceId: string }) {
                 className="h-7 w-fit px-2 text-xs"
                 onClick={() => void mcpQuery.refetch()}
               >
-                {t(m.botSettingsRefresh)}
+                {t("botSettingsRefresh")}
               </Button>
             </div>
           ) : installedServers.length === 0 ? (
-            <p className="px-2 py-1 text-xs text-muted-foreground">{t(m.pluginsInstalledEmpty)}</p>
+            <p className="px-2 py-1 text-xs text-muted-foreground">{t("pluginsInstalledEmpty")}</p>
           ) : (
             <ul role="list" className="grid gap-0.5">
               {installedServers.map((server) => (
@@ -153,11 +152,11 @@ export function Plugins({ workspaceId }: { workspaceId: string }) {
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <h1 className="text-xl font-semibold tracking-tight text-foreground">
-                    {t(m.pluginsTitle)}
+                    {t("pluginsTitle")}
                   </h1>
-                  <Badge tone="neutral">{t(m.pluginsComingSoon)}</Badge>
+                  <Badge tone="neutral">{t("pluginsComingSoon")}</Badge>
                 </div>
-                <p className="mt-1 text-sm text-muted-foreground">{t(m.pluginsSubtitle)}</p>
+                <p className="mt-1 text-sm text-muted-foreground">{t("pluginsSubtitle")}</p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 <div className="flex h-9 w-full min-w-44 items-center gap-2 rounded-full border border-border bg-card px-3 focus-within:border-ring sm:w-56">
@@ -169,8 +168,8 @@ export function Plugins({ workspaceId }: { workspaceId: string }) {
                   />
                   <input
                     type="search"
-                    aria-label={t(m.pluginsSearchPlaceholder)}
-                    placeholder={t(m.pluginsSearchPlaceholder)}
+                    aria-label={t("pluginsSearchPlaceholder")}
+                    placeholder={t("pluginsSearchPlaceholder")}
                     value={search}
                     onChange={(event) => setSearch(event.target.value)}
                     className="min-w-0 flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground [&::-webkit-search-cancel-button]:hidden"
@@ -178,7 +177,7 @@ export function Plugins({ workspaceId }: { workspaceId: string }) {
                   {search && (
                     <button
                       type="button"
-                      aria-label={t(m.approvalCancel)}
+                      aria-label={t("approvalCancel")}
                       onClick={() => setSearch("")}
                       className="flex size-5 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-foreground"
                     >
@@ -190,7 +189,7 @@ export function Plugins({ workspaceId }: { workspaceId: string }) {
                   href={consolePaths.integrations(workspaceId)}
                   className="inline-flex h-9 items-center gap-1.5 rounded-full bg-primary px-3.5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
                 >
-                  <span>{t(m.pluginsManageMcp)}</span>
+                  <span>{t("pluginsManageMcp")}</span>
                   <Icon icon={ArrowUpRight01Icon} size={14} aria-hidden />
                 </Link>
               </div>
@@ -199,7 +198,7 @@ export function Plugins({ workspaceId }: { workspaceId: string }) {
             <div className="flex flex-wrap items-center gap-1.5">
               {(
                 [
-                  ["all", m.pluginsFilterAll],
+                  ["all", "pluginsFilterAll"],
                   ...categories.map((item) => [item.id, item.label] as const),
                 ] as const
               ).map(([id, label]) => {
@@ -223,12 +222,12 @@ export function Plugins({ workspaceId }: { workspaceId: string }) {
             </div>
 
             <p className="rounded-control border border-border bg-muted/35 px-4 py-2.5 text-xs leading-relaxed text-muted-foreground">
-              {t(m.pluginsPlaceholderBanner)}
+              {t("pluginsPlaceholderBanner")}
             </p>
 
             {visibleGroups.length === 0 ? (
               <p className="py-10 text-center text-sm text-muted-foreground">
-                {t(m.pluginsSearchEmpty)}
+                {t("pluginsSearchEmpty")}
               </p>
             ) : (
               <div className="grid gap-7">
@@ -260,11 +259,11 @@ export function Plugins({ workspaceId }: { workspaceId: string }) {
                             size="sm"
                             variant="ghost"
                             className="size-8 shrink-0 rounded-full px-0 text-muted-foreground hover:bg-card hover:text-foreground"
-                            aria-label={`${plugin.name} — ${t(m.pluginsComingSoon)}`}
-                            title={t(m.pluginsComingSoon)}
+                            aria-label={`${plugin.name} — ${t("pluginsComingSoon")}`}
+                            title={t("pluginsComingSoon")}
                             onClick={() =>
                               toast({
-                                title: t(m.pluginsComingSoonToast, { name: plugin.name }),
+                                title: t("pluginsComingSoonToast", { name: plugin.name }),
                               })
                             }
                           >
@@ -284,32 +283,32 @@ export function Plugins({ workspaceId }: { workspaceId: string }) {
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <h1 className="text-xl font-semibold tracking-tight text-foreground">
-                    {t(m.pluginsSkills)}
+                    {t("pluginsSkills")}
                   </h1>
-                  <Badge tone="neutral">{t(m.pluginsComingSoon)}</Badge>
+                  <Badge tone="neutral">{t("pluginsComingSoon")}</Badge>
                 </div>
-                <p className="mt-1 text-sm text-muted-foreground">{t(m.pluginsSkillsSubtitle)}</p>
+                <p className="mt-1 text-sm text-muted-foreground">{t("pluginsSkillsSubtitle")}</p>
               </div>
               <Link
                 href={consolePaths.integrations(workspaceId)}
                 className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border bg-card px-3.5 text-sm font-medium text-foreground transition-colors hover:bg-muted/60"
               >
-                <span>{t(m.mcpTitle)}</span>
+                <span>{t("mcpTitle")}</span>
                 <Icon icon={ArrowUpRight01Icon} size={14} aria-hidden />
               </Link>
             </header>
 
             {skillsQuery.isPending ? (
               <p role="status" className="py-6 text-sm text-muted-foreground">
-                {t(m.mobileLoading)}
+                {t("mobileLoading")}
               </p>
             ) : skillsQuery.isError ? (
-              <Notice retry={() => void skillsQuery.refetch()} retryLabel={t(m.botSettingsRefresh)}>
+              <Notice retry={() => void skillsQuery.refetch()} retryLabel={t("botSettingsRefresh")}>
                 {actionErrorMessage(skillsQuery.error, locale)}
               </Notice>
             ) : workspaceSkills.length === 0 ? (
               <div className="rounded-panel border border-dashed border-border bg-card/60 px-6 py-12 text-center">
-                <p className="text-sm text-muted-foreground">{t(m.pluginsSkillsEmpty)}</p>
+                <p className="text-sm text-muted-foreground">{t("pluginsSkillsEmpty")}</p>
               </div>
             ) : (
               <ul

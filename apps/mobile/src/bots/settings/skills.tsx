@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { maxSkillInstructions } from "@kipivo/protocol";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
@@ -21,7 +20,7 @@ export function SkillSettings({
   client,
   workspaceId,
 }: Pick<BotSettingsProps, "client" | "workspaceId">) {
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const confirmRemove = useConfirmRemove();
   const [draft, setDraft] = useState<SkillDraft>();
   const [source, setSource] = useState<string>();
@@ -39,10 +38,10 @@ export function SkillSettings({
   return (
     <>
       <Section>
-        <Body tone="muted">{t(m.botSettingsSkillsHint)}</Body>
+        <Body tone="muted">{t("botSettingsSkillsHint")}</Body>
         {!draft ? (
           <Action
-            label={t(m.skillAdd)}
+            label={t("skillAdd")}
             disabled={remove.isPending}
             onPress={() => {
               create.reset();
@@ -53,14 +52,14 @@ export function SkillSettings({
           <>
             <Field
               editable={!create.isPending}
-              label={t(m.skillName)}
+              label={t("skillName")}
               maxLength={200}
               value={draft.name}
               onChangeText={(name) => setDraft({ ...draft, name })}
             />
             <Field
               editable={!create.isPending}
-              label={t(m.skillInstructions)}
+              label={t("skillInstructions")}
               multiline
               maxLength={maxSkillInstructions}
               value={draft.instructions}
@@ -69,12 +68,12 @@ export function SkillSettings({
             <SettingsError error={create.error} />
             <SettingsActions>
               <Action
-                label={t(create.isPending ? m.botSettingsSaving : m.skillAdd)}
+                label={t(create.isPending ? "botSettingsSaving" : "skillAdd")}
                 disabled={create.isPending || !draft.name.trim() || !draft.instructions.trim()}
                 onPress={() => create.mutate(draft, { onSuccess: () => setDraft(undefined) })}
               />
               <Action
-                label={t(m.botSettingsCancel)}
+                label={t("botSettingsCancel")}
                 kind="secondary"
                 disabled={create.isPending}
                 onPress={() => setDraft(undefined)}
@@ -83,10 +82,10 @@ export function SkillSettings({
           </>
         )}
       </Section>
-      <Section title={t(m.skillImportTitle)}>
-        <Body tone="muted">{t(m.skillImportHint)}</Body>
+      <Section title={t("skillImportTitle")}>
+        <Body tone="muted">{t("skillImportHint")}</Body>
         <Field
-          label={t(m.skillImportSource)}
+          label={t("skillImportSource")}
           value={source ?? ""}
           onChangeText={setSource}
           autoCapitalize="none"
@@ -95,17 +94,17 @@ export function SkillSettings({
           maxLength={2000}
         />
         <SettingsError error={importSkill.error} />
-        {importSkill.isSuccess && <Body>{t(m.skillImportSuccess)}</Body>}
+        {importSkill.isSuccess && <Body>{t("skillImportSuccess")}</Body>}
         <Action
           kind="secondary"
-          label={t(importSkill.isPending ? m.skillImportPending : m.skillImportAction)}
+          label={t(importSkill.isPending ? "skillImportPending" : "skillImportAction")}
           disabled={importSkill.isPending || !source?.trim()}
           onPress={() => {
             if (source) importSkill.mutate(source, { onSuccess: () => setSource("") });
           }}
         />
       </Section>
-      <SettingsList query={query} empty={t(m.skillEmpty)}>
+      <SettingsList query={query} empty={t("skillEmpty")}>
         {(skills) =>
           skills.map((skill) => (
             <SettingsItem key={skill.id}>
@@ -116,13 +115,13 @@ export function SkillSettings({
                 <Action
                   label={t(
                     remove.isPending && remove.variables === skill.id
-                      ? m.botSettingsRemoving
-                      : m.skillRemove,
+                      ? "botSettingsRemoving"
+                      : "skillRemove",
                   )}
                   kind="secondary"
                   disabled={remove.isPending || !!draft}
                   onPress={() =>
-                    confirmRemove(t(m.skillRemove), t(m.skillRemoveHint), () =>
+                    confirmRemove(t("skillRemove"), t("skillRemoveHint"), () =>
                       remove.mutate(skill.id),
                     )
                   }

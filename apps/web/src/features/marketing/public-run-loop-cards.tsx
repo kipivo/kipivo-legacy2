@@ -1,5 +1,5 @@
-import * as m from "@kipivo/i18n/messages";
 import type { Locale } from "@kipivo/i18n/runtime";
+import { getPublicTranslator } from "@kipivo/i18n";
 import {
   Badge,
   Popover,
@@ -67,7 +67,7 @@ export function StepCard({
   onHover: (inside: boolean) => void;
   onKeyDown: (event: KeyboardEvent) => void;
 }) {
-  const copy = (message: typeof m.publicLoopLabel) => message({}, { locale });
+  const copy = getPublicTranslator(locale);
   const running = step.status === "running";
   const StepIcon = stepIcons[step.id];
 
@@ -145,10 +145,10 @@ export function StepCard({
         <PopoverContent className="w-72 p-3.5">
           <div className="flex items-center justify-between gap-2">
             <Badge tone={running ? "info" : "positive"} dot={running} pulse={running}>
-              {copy(running ? m.publicLoopStatusRunning : m.publicLoopStatusDone)}
+              {copy(running ? "publicLoopStatusRunning" : "publicLoopStatusDone")}
             </Badge>
             <PopoverClose
-              aria-label={copy(m.publicLoopDetailClose)}
+              aria-label={copy("publicLoopDetailClose")}
               className="grid size-6 cursor-pointer place-items-center rounded-control text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
             >
               <Icon icon={Cancel01Icon} size={13} aria-hidden />
@@ -162,15 +162,15 @@ export function StepCard({
           </PopoverDescription>
           <dl className="mt-3 grid grid-cols-3 gap-2 border-t border-border pt-2.5 text-xs">
             <div>
-              <dt className="text-muted-foreground">{copy(m.publicLoopDetailTime)}</dt>
+              <dt className="text-muted-foreground">{copy("publicLoopDetailTime")}</dt>
               <dd className="font-mono font-medium tabular-nums">{step.duration}</dd>
             </div>
             <div>
-              <dt className="text-muted-foreground">{copy(m.publicLoopDetailRuns)}</dt>
+              <dt className="text-muted-foreground">{copy("publicLoopDetailRuns")}</dt>
               <dd className="font-mono font-medium tabular-nums">{step.runs}×</dd>
             </div>
             <div>
-              <dt className="text-muted-foreground">{copy(m.publicLoopDetailExecutor)}</dt>
+              <dt className="text-muted-foreground">{copy("publicLoopDetailExecutor")}</dt>
               <dd className="truncate font-mono font-medium">{step.executor}</dd>
             </div>
           </dl>
@@ -214,7 +214,7 @@ export function LoopPill({
   positioned: boolean;
   onHover: (inside: boolean) => void;
 }) {
-  const copy = (message: typeof m.publicLoopLabel) => message({}, { locale });
+  const copy = getPublicTranslator(locale);
   const fromLabel = stepById.get(loop.from)?.label ?? loop.from;
   const toLabel = stepById.get(loop.to)?.label ?? loop.to;
 
@@ -255,9 +255,9 @@ export function LoopPill({
       />
       <PopoverContent className="w-72 p-3.5">
         <div className="flex items-center justify-between gap-2">
-          <Badge tone="warning">{copy(m.publicLoopReturnedLabel)}</Badge>
+          <Badge tone="warning">{copy("publicLoopReturnedLabel")}</Badge>
           <PopoverClose
-            aria-label={copy(m.publicLoopDetailClose)}
+            aria-label={copy("publicLoopDetailClose")}
             className="grid size-6 cursor-pointer place-items-center rounded-control text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
           >
             <Icon icon={Cancel01Icon} size={13} aria-hidden />
@@ -269,7 +269,7 @@ export function LoopPill({
         <p className="mt-1 text-xs font-medium text-muted-foreground">
           {fromLabel} → {toLabel} ·{" "}
           <span className="font-mono tabular-nums">
-            {m.publicLoopRunsCount({ count: loop.count }, { locale })}
+            {getPublicTranslator(locale)("publicLoopRunsCount", { count: loop.count })}
           </span>
         </p>
         <PopoverDescription className="mt-2.5 border-t border-border pt-2.5 text-xs leading-relaxed text-foreground">
@@ -292,7 +292,7 @@ export function ArtifactCard({
   locale: Locale;
   highlighted: boolean;
 }) {
-  const copy = (message: typeof m.publicLoopLabel) => message({}, { locale });
+  const copy = getPublicTranslator(locale);
   return (
     <li className="min-w-0">
       <Popover>
@@ -323,7 +323,7 @@ export function ArtifactCard({
                     {artifact.kindLabel} · {stepLabel}
                   </p>
                 </div>
-                <Badge tone="positive">{copy(m.publicLoopArtifactPass)}</Badge>
+                <Badge tone="positive">{copy("publicLoopArtifactPass")}</Badge>
               </div>
             </button>
           }
@@ -332,10 +332,10 @@ export function ArtifactCard({
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5">
               <Badge tone="neutral">{artifact.kindLabel}</Badge>
-              <Badge tone="positive">{copy(m.publicLoopArtifactPass)}</Badge>
+              <Badge tone="positive">{copy("publicLoopArtifactPass")}</Badge>
             </div>
             <PopoverClose
-              aria-label={copy(m.publicLoopDetailClose)}
+              aria-label={copy("publicLoopDetailClose")}
               className="grid size-6 cursor-pointer place-items-center rounded-control text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring"
             >
               <Icon icon={Cancel01Icon} size={13} aria-hidden />

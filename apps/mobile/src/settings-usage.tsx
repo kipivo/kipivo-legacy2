@@ -1,20 +1,19 @@
-import * as m from "@kipivo/i18n/messages";
-import { useLocale } from "@kipivo/i18n";
+import { useI18n, type AppStaticMessageKey } from "@kipivo/i18n";
 import { approvalMode } from "@kipivo/protocol";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useSession } from "./session";
 import { Action, Body, LoadError, Pending, Section } from "./ui";
 
 const quotaLabels = {
-  bots: m.billingBots,
-  runs: m.billingRuns,
-  sandbox: m.billingSandbox,
-};
+  bots: "billingBots",
+  runs: "billingRuns",
+  sandbox: "billingSandbox",
+} as const;
 const approvalModeLabels = {
-  ask: m.settingsAsk,
-  auto: m.settingsAuto,
-  never: m.settingsNever,
-} satisfies Record<(typeof approvalMode.options)[number], typeof m.settingsAsk>;
+  ask: "settingsAsk",
+  auto: "settingsAuto",
+  never: "settingsNever",
+} satisfies Record<(typeof approvalMode.options)[number], AppStaticMessageKey>;
 
 export function useAccountUsage(enabled = true) {
   const { client, workspaceId } = useSession();
@@ -34,7 +33,7 @@ export function AccountUsageSettings({
   showApproval?: boolean;
 }) {
   const { client, workspaceId } = useSession();
-  const { locale, t } = useLocale();
+  const { locale, t } = useI18n("app");
   const cache = useQueryClient();
   const preferencesKey = ["settings", workspaceId] as const;
   const preferences = useQuery({
@@ -60,12 +59,12 @@ export function AccountUsageSettings({
     const formatted = currency.format(used / 100);
     return limit == null
       ? formatted
-      : t(m.settingsBudgetStatus, { used: formatted, limit: currency.format(limit / 100) });
+      : t("settingsBudgetStatus", { used: formatted, limit: currency.format(limit / 100) });
   }
   return (
     <>
       {showUsage && (
-        <Section title={t(m.settingsUsage)}>
+        <Section title={t("settingsUsage")}>
           {usage.isPending ? (
             <Pending />
           ) : usage.isError ? (
@@ -73,7 +72,7 @@ export function AccountUsageSettings({
           ) : (
             <>
               <Body>
-                {t(m.settingsToday, {
+                {t("settingsToday", {
                   amount: amount(
                     usage.data.todayCents,
                     preferences.data?.account.dailySpendLimitCents,
@@ -81,7 +80,7 @@ export function AccountUsageSettings({
                 })}
               </Body>
               <Body>
-                {t(m.settingsMonth, {
+                {t("settingsMonth", {
                   amount: amount(
                     usage.data.monthCents,
                     preferences.data?.account.monthlySpendLimitCents,
@@ -89,7 +88,7 @@ export function AccountUsageSettings({
                 })}
               </Body>
               <Body>
-                {t(m.settingsWorkspaceToday, {
+                {t("settingsWorkspaceToday", {
                   amount: amount(
                     usage.data.workspaceTodayCents,
                     preferences.data?.workspace.dailySpendLimitCents,
@@ -101,13 +100,13 @@ export function AccountUsageSettings({
         </Section>
       )}
       {showUsage && day && month && (
-        <Section title={t(m.usageTitle)}>
+        <Section title={t("usageTitle")}>
           <Body>
-            {t(m.usageDay)} {t(m.usageTokens)}:{" "}
+            {t("usageDay")} {t("usageTokens")}:{" "}
             {(day.totals.input + day.totals.output).toLocaleString(locale)}
           </Body>
           <Body>
-            {t(m.usageMonth)} {t(m.usageTokens)}:{" "}
+            {t("usageMonth")} {t("usageTokens")}:{" "}
             {(month.totals.input + month.totals.output).toLocaleString(locale)}
           </Body>
           {month.quota &&
@@ -122,7 +121,7 @@ export function AccountUsageSettings({
         </Section>
       )}
       {showApproval && (
-        <Section title={t(m.settingsApproval)}>
+        <Section title={t("settingsApproval")}>
           {preferences.isPending ? (
             <Pending />
           ) : preferences.isError ? (
@@ -141,7 +140,7 @@ export function AccountUsageSettings({
               );
             })
           )}
-          {save.isError && <Body tone="danger">{t(m.settingsFailed)}</Body>}
+          {save.isError && <Body tone="danger">{t("settingsFailed")}</Body>}
         </Section>
       )}
     </>

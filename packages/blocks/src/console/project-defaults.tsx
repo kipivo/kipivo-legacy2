@@ -1,5 +1,4 @@
-import { useLocale } from "@kipivo/i18n";
-import * as m from "@kipivo/i18n/messages";
+import { useTranslations } from "@kipivo/i18n";
 import { useState } from "react";
 import { parseLabelInput, RunnerLabelsInput } from "../runner-labels";
 import { keys } from "@kipivo/client/react";
@@ -9,11 +8,11 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useConsole } from "./context";
 
 type Project = RpcOutput["projects"]["list"][number];
-const modeLabel = { ask: m.settingsAsk, auto: m.settingsAuto, never: m.settingsNever } as const;
+const modeLabel = { ask: "settingsAsk", auto: "settingsAuto", never: "settingsNever" } as const;
 
 export function ProjectDefaults({ project }: { project: Project }) {
   const { client } = useConsole();
-  const { t } = useLocale();
+  const t = useTranslations("app");
   const cache = useQueryClient();
   const [labels, setLabels] = useState(project.requiredLabels?.join(" ") ?? "");
   const requiredLabels = parseLabelInput(labels);
@@ -41,15 +40,15 @@ export function ProjectDefaults({ project }: { project: Project }) {
       <Card className="grid gap-3 p-4">
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,13rem),1fr))] gap-3">
           <label className="grid gap-1.5 text-xs font-semibold text-muted-foreground">
-            {t(m.projectDefaultModel)}
+            {t("projectDefaultModel")}
             <Input name="model" defaultValue={project.defaultModel ?? ""} maxLength={160} />
           </label>
           <Select
-            label={t(m.projectDefaultApproval)}
+            label={t("projectDefaultApproval")}
             name="approval"
             defaultValue={project.defaultApprovalMode ?? ""}
             items={[
-              { value: "", label: t(m.projectUseDefault) },
+              { value: "", label: t("projectUseDefault") },
               ...approvalMode.options.map((value) => ({
                 value,
                 label: t(modeLabel[value]),
@@ -64,11 +63,11 @@ export function ProjectDefaults({ project }: { project: Project }) {
           className="justify-self-start"
           disabled={save.isPending || !requiredLabels.success}
         >
-          {t(m.botSettingsSave)}
+          {t("botSettingsSave")}
         </Button>
         {save.isError && (
           <p role="alert" className="text-sm text-destructive">
-            {t(m.settingsFailed)}
+            {t("settingsFailed")}
           </p>
         )}
       </Card>
