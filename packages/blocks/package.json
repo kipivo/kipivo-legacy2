@@ -29,8 +29,8 @@
     "@kipivo/ui": "workspace:*",
     "@simplewebauthn/browser": "catalog:",
     "@tanstack/react-query": "catalog:",
+    "@voidmix/themes": "catalog:",
     "qrcode": "catalog:",
-    "tsr-themes": "catalog:",
     "zod": "catalog:",
     "zustand": "catalog:"
   },

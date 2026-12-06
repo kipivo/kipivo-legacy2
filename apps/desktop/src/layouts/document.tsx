@@ -3,7 +3,7 @@ import { isLocale } from "@kipivo/i18n/runtime";
 import { LanguageFooter, SkipLink } from "@kipivo/ui";
 import { HeadContent, Scripts, useLocation } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
-import { ThemeProvider } from "tsr-themes";
+import { ThemeProvider } from "@voidmix/themes/tanstack";
 import { DesktopDispatchWindow } from "../features/desktop/quick-dispatch";
 import { DesktopUpdate } from "../features/desktop/desktop-update";
 import { useInitializeLocale } from "../locale";

@@ -20,9 +20,9 @@
     "@tauri-apps/api": "catalog:",
     "@tauri-apps/plugin-http": "catalog:",
     "@voidmix/intl": "catalog:",
+    "@voidmix/themes": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "tsr-themes": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {

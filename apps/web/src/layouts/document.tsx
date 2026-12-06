@@ -2,8 +2,8 @@ import { getPublicTranslator, isLocale, useLocale } from "@kipivo/i18n";
 import { SkipLink } from "@kipivo/ui";
 import { HeadContent, Scripts, useMatches } from "@tanstack/react-router";
 import type { ReactNode } from "react";
-import { ThemeProvider } from "tsr-themes";
-import { getHtmlThemeProps } from "tsr-themes/server";
+import { ThemeProvider } from "@voidmix/themes/tanstack";
+import { getHtmlThemeProps } from "@voidmix/themes/server";
 import { themeStorageKey } from "../theme";
 
 export function WebDocument({

@@ -20,10 +20,10 @@
     "@simplewebauthn/browser": "catalog:",
     "@tanstack/react-router": "catalog:",
     "@tanstack/react-start": "catalog:",
+    "@voidmix/themes": "catalog:",
     "evlog": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "tsr-themes": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {

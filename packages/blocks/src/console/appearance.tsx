@@ -1,6 +1,6 @@
 import { useTranslations, type AppStaticMessageKey } from "@kipivo/i18n";
 import { Select } from "@kipivo/ui";
-import { useTheme } from "tsr-themes";
+import { useTheme } from "@voidmix/themes";
 
 export const appearanceThemes = ["system", "light", "dark"] as const;
 export type AppearanceTheme = (typeof appearanceThemes)[number];
