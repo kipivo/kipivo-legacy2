@@ -14,13 +14,13 @@ import {
 } from "@kipivo/ui";
 import { useState } from "react";
 import { useHost } from "../host";
-import { appearanceLabels, appearanceThemes, saveTheme, useAppearanceTheme } from "./appearance";
+import { appearanceLabels, appearanceThemes, useAppearanceTheme } from "./appearance";
 import { SidebarIcon } from "./sidebar-icon";
 
 export function AccountMenu({ compact = false }: { compact?: boolean }) {
   const { account, signOut } = useHost();
   const { t } = useLocale();
-  const theme = useAppearanceTheme();
+  const { theme, setTheme } = useAppearanceTheme();
   const [signingOut, setSigningOut] = useState(false);
   const [signOutError, setSignOutError] = useState(false);
   const name = account?.name || account?.email || t(m.consoleAccount);
@@ -89,7 +89,7 @@ export function AccountMenu({ compact = false }: { compact?: boolean }) {
           <DropdownMenuSeparator className="my-1" />
           <DropdownMenuGroup>
             <DropdownMenuLabel>{t(m.appearance)}</DropdownMenuLabel>
-            <DropdownMenuRadioGroup value={theme} onValueChange={saveTheme}>
+            <DropdownMenuRadioGroup value={theme} onValueChange={setTheme}>
               {appearanceThemes.map((value) => (
                 <DropdownMenuRadioItem key={value} value={value} closeOnClick>
                   {t(appearanceLabels[value])}

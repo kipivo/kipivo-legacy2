@@ -2,9 +2,9 @@ import { useLocale } from "@kipivo/i18n";
 import { language, publicSkip } from "@kipivo/i18n/messages";
 import { isLocale } from "@kipivo/i18n/runtime";
 import { LanguageFooter, SkipLink } from "@kipivo/ui";
-import { useSystemTheme } from "@kipivo/ui/hooks/document-theme";
 import { HeadContent, Scripts, useLocation } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
+import { ThemeProvider } from "tsr-themes";
 import { DesktopDispatchWindow } from "../features/desktop/quick-dispatch";
 import { DesktopUpdate } from "../features/desktop/desktop-update";
 import { useInitializeLocale } from "../locale";
@@ -39,7 +39,6 @@ function DesktopLanguageControl() {
 }
 
 export function DesktopDocument({ children }: { children: ReactNode }) {
-  useSystemTheme();
   const { locale, t } = useLocale();
   useInitializeLocale();
   const [dispatch, setDispatch] = useState(false);
@@ -51,24 +50,32 @@ export function DesktopDocument({ children }: { children: ReactNode }) {
       .catch(() => undefined);
   }, []);
   return (
-    <html lang={locale}>
+    <html lang={locale} suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
       <body>
-        <SkipLink href="#main" label={t(publicSkip)} />
-        <DesktopSessionProvider>
-          {dispatch ? (
-            <DesktopDispatchWindow />
-          ) : (
-            <>
-              <DesktopTitlebar />
-              <DesktopUpdate />
-              {children}
-              <DesktopLanguageControl />
-            </>
-          )}
-        </DesktopSessionProvider>
+        <ThemeProvider
+          attribute="data-theme"
+          storageKey="kipivo_theme"
+          storage="localStorage"
+          defaultTheme="system"
+          disableTransitionOnChange
+        >
+          <SkipLink href="#main" label={t(publicSkip)} />
+          <DesktopSessionProvider>
+            {dispatch ? (
+              <DesktopDispatchWindow />
+            ) : (
+              <>
+                <DesktopTitlebar />
+                <DesktopUpdate />
+                {children}
+                <DesktopLanguageControl />
+              </>
+            )}
+          </DesktopSessionProvider>
+        </ThemeProvider>
         <Scripts />
       </body>
     </html>

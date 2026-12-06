@@ -30,6 +30,7 @@
     "@simplewebauthn/browser": "catalog:",
     "@tanstack/react-query": "catalog:",
     "qrcode": "catalog:",
+    "tsr-themes": "catalog:",
     "zod": "catalog:",
     "zustand": "catalog:"
   },

@@ -2,12 +2,19 @@ import { useLocale } from "@kipivo/i18n";
 import { publicSkip } from "@kipivo/i18n/messages";
 import { isLocale } from "@kipivo/i18n/runtime";
 import { SkipLink } from "@kipivo/ui";
-import { useSystemTheme } from "@kipivo/ui/hooks/document-theme";
 import { HeadContent, Scripts, useMatches } from "@tanstack/react-router";
 import type { ReactNode } from "react";
+import { ThemeProvider } from "tsr-themes";
+import { getHtmlThemeProps } from "tsr-themes/server";
+import { themeStorageKey } from "../theme";
 
-export function WebDocument({ children }: { children: ReactNode }) {
-  useSystemTheme();
+export function WebDocument({
+  initialTheme,
+  children,
+}: {
+  initialTheme?: string;
+  children: ReactNode;
+}) {
   const { locale: preference } = useLocale();
   const publicLanguage = useMatches({
     select: (matches) => {
@@ -17,14 +24,24 @@ export function WebDocument({ children }: { children: ReactNode }) {
     },
   });
   const locale = publicLanguage ?? preference;
+  const htmlThemeProps = getHtmlThemeProps(initialTheme, { attribute: "data-theme" });
   return (
-    <html lang={locale}>
+    <html lang={locale} {...htmlThemeProps} suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
       <body>
-        <SkipLink href="#main" label={publicSkip({}, { locale })} />
-        {children}
+        <ThemeProvider
+          attribute="data-theme"
+          storageKey={themeStorageKey}
+          storage="both"
+          defaultTheme="system"
+          initialTheme={initialTheme}
+          disableTransitionOnChange
+        >
+          <SkipLink href="#main" label={publicSkip({}, { locale })} />
+          {children}
+        </ThemeProvider>
         <Scripts />
       </body>
     </html>

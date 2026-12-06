@@ -460,3 +460,21 @@ test("unsupported locale docs route returns 404", async () => {
   assert.equal(response.status, 404);
   await response.body?.cancel();
 });
+
+test("dynamic documents SSR-apply the theme cookie while localized public pages stay cookie-independent", async () => {
+  const dynamicPage = await request("/sign-in", { cookie: "kipivo_theme=dark" });
+  assert.equal(dynamicPage.status, 200);
+  const dynamicHtml = await dynamicPage.text();
+  assert.match(dynamicHtml, /<html lang="en"[^>]*data-theme="dark"[^>]*>/);
+  assert.match(dynamicHtml, /kipivo_theme/);
+
+  const cachedPage = await request("/en", { cookie: "kipivo_theme=dark" });
+  assert.equal(cachedPage.status, 200);
+  assert.equal(
+    cachedPage.headers.get("cache-control"),
+    "public, max-age=300, stale-while-revalidate=86400",
+  );
+  assert.equal(cachedPage.headers.get("vary")?.includes("Cookie"), undefined);
+  const cachedHtml = await cachedPage.text();
+  assert.doesNotMatch(cachedHtml, /<html[^>]*data-theme=/);
+});

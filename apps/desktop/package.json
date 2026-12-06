@@ -21,6 +21,7 @@
     "@tauri-apps/plugin-http": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
+    "tsr-themes": "catalog:",
     "zod": "catalog:"
   },
   "devDependencies": {

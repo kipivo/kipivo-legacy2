@@ -6,10 +6,14 @@ import type { ReactNode } from "react";
 import { WebDocument } from "../layouts/document";
 import { WebLanguageFooter } from "../components/language-footer";
 import { requestLocale, saveLocale } from "../locale";
+import { requestTheme } from "../theme";
 import appCss from "../app.css?url";
 
 export const Route = createRootRoute({
-  loader: () => requestLocale(),
+  loader: async () => {
+    const [locale, theme] = await Promise.all([requestLocale(), requestTheme()]);
+    return { locale, theme };
+  },
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -30,10 +34,10 @@ export const Route = createRootRoute({
 });
 
 function RootDocument({ children }: { children: ReactNode }) {
-  const initialLocale = Route.useLoaderData();
+  const { locale: initialLocale, theme: initialTheme } = Route.useLoaderData();
   return (
     <LocaleProvider initialLocale={initialLocale} onLocaleChange={saveLocale}>
-      <WebDocument>{children}</WebDocument>
+      <WebDocument initialTheme={initialTheme}>{children}</WebDocument>
     </LocaleProvider>
   );
 }

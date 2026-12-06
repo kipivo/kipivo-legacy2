@@ -9,7 +9,6 @@ import { useHost } from "../host";
 import { useConsolePrefs, useHydrateConsolePrefs } from "../store/console-prefs";
 import { WorkspaceCommand } from "../workspace-command";
 import { useWorkspaceApprovalActions } from "./approval-actions";
-import { useConsoleAppearance } from "./appearance";
 import { useConsole } from "./context";
 import { Dispatch } from "./dispatch";
 import { CommandTrigger, MobileNav } from "./mobile-nav";
@@ -41,7 +40,6 @@ export function ConsoleLayout({
   children: ReactNode;
 }) {
   useHydrateConsolePrefs();
-  useConsoleAppearance();
   const {
     client,
     navigation: { navigate },

@@ -3,9 +3,6 @@ import { useEffect } from "react";
 import { create } from "zustand";
 import { createJSONStorage, persist, type StateStorage } from "zustand/middleware";
 
-export const appearanceThemes = ["system", "light", "dark"] as const;
-export type AppearanceTheme = (typeof appearanceThemes)[number];
-
 const storageKey = "kipivo.console.prefs";
 
 const noopStorage: StateStorage = {
@@ -23,15 +20,10 @@ function browserStorage(): StateStorage {
   }
 }
 
-function readLegacyPrefs(): Partial<
-  Pick<ConsolePrefsState, "theme" | "runFlowMode" | "diagnosticsEnabled">
-> {
+function readLegacyPrefs(): Partial<Pick<ConsolePrefsState, "runFlowMode" | "diagnosticsEnabled">> {
   if (typeof window === "undefined") return {};
   try {
-    const out: Partial<Pick<ConsolePrefsState, "theme" | "runFlowMode" | "diagnosticsEnabled">> =
-      {};
-    const theme = window.localStorage.getItem("kipivo.appearance");
-    if (theme === "light" || theme === "dark") out.theme = theme;
+    const out: Partial<Pick<ConsolePrefsState, "runFlowMode" | "diagnosticsEnabled">> = {};
     const flow = runFlowMode.safeParse(window.localStorage.getItem("kipivo.runFlowMode"));
     if (flow.success) out.runFlowMode = flow.data;
     if (window.localStorage.getItem("kipivo:detailed-diagnostics") === "1")
@@ -45,13 +37,11 @@ function readLegacyPrefs(): Partial<
 export interface ConsolePrefsState {
   sidebarCompact: boolean;
   contextInspectorOpen: boolean;
-  theme: AppearanceTheme;
   runFlowMode: RunFlowMode;
   diagnosticsEnabled: boolean;
   setSidebarCompact: (compact: boolean) => void;
   toggleSidebarCompact: () => void;
   setContextInspectorOpen: (open: boolean) => void;
-  setTheme: (theme: AppearanceTheme) => void;
   setRunFlowMode: (mode: RunFlowMode) => void;
   setDiagnosticsEnabled: (enabled: boolean) => void;
 }
@@ -61,13 +51,11 @@ export const useConsolePrefs = create<ConsolePrefsState>()(
     (set) => ({
       sidebarCompact: false,
       contextInspectorOpen: true,
-      theme: "system",
       runFlowMode: "run",
       diagnosticsEnabled: false,
       setSidebarCompact: (sidebarCompact) => set({ sidebarCompact }),
       toggleSidebarCompact: () => set((state) => ({ sidebarCompact: !state.sidebarCompact })),
       setContextInspectorOpen: (contextInspectorOpen) => set({ contextInspectorOpen }),
-      setTheme: (theme) => set({ theme }),
       setRunFlowMode: (mode) => set({ runFlowMode: mode }),
       setDiagnosticsEnabled: (diagnosticsEnabled) => set({ diagnosticsEnabled }),
     }),
@@ -77,17 +65,12 @@ export const useConsolePrefs = create<ConsolePrefsState>()(
       partialize: (state) => ({
         sidebarCompact: state.sidebarCompact,
         contextInspectorOpen: state.contextInspectorOpen,
-        theme: state.theme,
         runFlowMode: state.runFlowMode,
         diagnosticsEnabled: state.diagnosticsEnabled,
       }),
       merge(persisted, current) {
         if (persisted && typeof persisted === "object") {
           const data = persisted as Partial<ConsolePrefsState>;
-          const theme =
-            data.theme === "light" || data.theme === "dark" || data.theme === "system"
-              ? data.theme
-              : current.theme;
           const flow = runFlowMode.safeParse(data.runFlowMode);
           return {
             ...current,
@@ -99,7 +82,6 @@ export const useConsolePrefs = create<ConsolePrefsState>()(
               typeof data.contextInspectorOpen === "boolean"
                 ? data.contextInspectorOpen
                 : current.contextInspectorOpen,
-            theme,
             runFlowMode: flow.success ? flow.data : current.runFlowMode,
             diagnosticsEnabled:
               typeof data.diagnosticsEnabled === "boolean"
