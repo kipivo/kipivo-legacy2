@@ -2,7 +2,7 @@ FROM oven/bun:1.4.5-alpine AS build
 WORKDIR /app
 COPY . .
 RUN bun install --frozen-lockfile --ignore-scripts
-RUN bun --filter @kipivo/i18n compile && bun --filter @kipivo/web build
+RUN bun --filter @kipivo/web build
 
 FROM oven/bun:1.4.5-alpine AS runtime
 WORKDIR /app/apps/web

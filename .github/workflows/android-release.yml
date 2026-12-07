@@ -104,7 +104,6 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       - run: bun install --frozen-lockfile
-      - run: bunx turbo run compile --filter=@kipivo/i18n
 
       - name: Prebuild Android project
         id: prebuild

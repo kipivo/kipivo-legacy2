@@ -2,7 +2,7 @@ FROM oven/bun:1.4.5-alpine AS build
 WORKDIR /app
 COPY . .
 RUN bun install --frozen-lockfile --ignore-scripts
-RUN bun --filter @kipivo/i18n compile && bun --filter @kipivo/api build
+RUN bun --filter @kipivo/api build
 
 FROM oven/bun:1.4.5-alpine AS dependencies
 WORKDIR /app
@@ -19,7 +19,6 @@ FROM oven/bun:1.4.5-alpine AS runtime
 WORKDIR /app
 ENV NODE_ENV=production HOST=0.0.0.0 KIPIVO_STORAGE_DIR=/data
 COPY --from=dependencies /app/ /app/
-COPY --from=build /app/packages/i18n/generated /app/packages/i18n/generated
 COPY --from=build /app/apps/api/src /app/apps/api/src
 COPY --from=build /app/apps/api/dist /app/apps/api/dist
 COPY apps/api/docker-entrypoint.sh /usr/local/bin/kipivo-api-entrypoint
