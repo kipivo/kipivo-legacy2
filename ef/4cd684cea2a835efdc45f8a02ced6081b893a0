@@ -1,0 +1,21 @@
+architecture/monorepo-and-clients.md
+  s_f3e70ac1f8c9d9::t_7eaa98b4dc0ea6 8
+package.json
+  s_f3e70ac1f8c9d9::t_f2de91edcf5c98 35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "ef4cd684cea2a835efdc45f8a02ced6081b893a0",
+  "prompts": {},
+  "sessions": {
+    "s_f3e70ac1f8c9d9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2602a-6365-7081-8448-b8358e7b8d5a",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
