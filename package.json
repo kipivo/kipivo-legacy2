@@ -32,7 +32,7 @@
       "@tauri-apps/plugin-http": "2.9.0",
       "@voidmix/intl": "0.2.0",
       "@voidmix/themes": "0.1.2",
-      "@voidmix/ui": "0.1.1",
+      "@voidmix/ui": "0.1.2",
       "better-auth": "1.7.28",
       "class-variance-authority": "0.7.1",
       "cron-parser": "5.4.0",

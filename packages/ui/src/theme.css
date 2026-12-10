@@ -1,6 +1,4 @@
 @import "@voidmix/ui/theme.css";
-@import "@voidmix/ui/source.css";
 @import "@kipivo/tokens/tokens.css";
-@import "@voidmix/ui/palettes.css";
 
 @source "./";
