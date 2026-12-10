@@ -3,6 +3,7 @@ import { basename } from "node:path";
 import tailwind from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import react from "@vitejs/plugin-react";
+import { voidmix } from "@voidmix/ui/vite";
 import { nitro } from "nitro/vite";
 import { defineConfig, type Plugin } from "vite";
 import { readWebApiTarget } from "./src/env";
@@ -24,6 +25,7 @@ const movedServerFnModules = new Set([
 
 export default defineConfig(({ command }) => ({
   plugins: [
+    voidmix(),
     tailwind(),
     tanstackStart({
       serverFns: {

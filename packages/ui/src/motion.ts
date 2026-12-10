@@ -1,4 +1,5 @@
-import { domAnimation, LazyMotion, MotionConfig } from "motion/react";
+import { MotionRoot as BaseMotionRoot } from "@voidmix/ui";
+import { domAnimation, LazyMotion } from "motion/react";
 import { createElement, type ReactNode } from "react";
 
 export { AnimatePresence, useReducedMotion } from "motion/react";
@@ -10,7 +11,7 @@ export const snappySpring = { type: "spring", visualDuration: 0.18, bounce: 0 } 
 export function MotionRoot({ children }: { children: ReactNode }) {
   return createElement(
     LazyMotion,
-    { features: domAnimation, strict: true },
-    createElement(MotionConfig, { reducedMotion: "user" }, children),
+    { features: domAnimation },
+    createElement(BaseMotionRoot, null, children),
   );
 }

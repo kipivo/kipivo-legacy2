@@ -1,5 +1,6 @@
 /* An explicit light scope also resets embedded previews within a dark host. */
 :root,
+.light:not([data-theme="dark"]),
 [data-theme="light"] {
   color-scheme: light;
   --background: #faf9f7;
@@ -47,6 +48,7 @@
   --warning-soft: #fdf1d6;
 }
 
+.dark:not([data-theme="light"]),
 [data-theme="dark"] {
   color-scheme: dark;
   --background: #0e0d0d;
@@ -94,7 +96,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root:not(.light):not([data-theme="light"]) {
     color-scheme: dark;
     --background: #0e0d0d;
     --foreground: #f6f0eb;
@@ -141,6 +143,6 @@
   }
 }
 
-:root:not([data-theme-preference]) {
+:root:not(.light):not(.dark):not([data-theme]):not([data-theme-preference]) {
   color-scheme: light dark;
 }

@@ -26,24 +26,26 @@ test("tokens.css matches the TypeScript palette across light, dark, and prefers-
   );
   const expected = `/* An explicit light scope also resets embedded previews within a dark host. */
 :root,
+.light:not([data-theme="dark"]),
 [data-theme="light"] {
   color-scheme: light;
 ${renderVariables(palette.light, "  ", true)}
 }
 
+.dark:not([data-theme="light"]),
 [data-theme="dark"] {
   color-scheme: dark;
 ${renderVariables(palette.dark, "  ", false)}
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
+  :root:not(.light):not([data-theme="light"]) {
     color-scheme: dark;
 ${renderVariables(palette.dark, "    ", false)}
   }
 }
 
-:root:not([data-theme-preference]) {
+:root:not(.light):not(.dark):not([data-theme]):not([data-theme-preference]) {
   color-scheme: light dark;
 }
 `;

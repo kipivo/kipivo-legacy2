@@ -32,6 +32,7 @@
     "@types/react": "catalog:dev",
     "@types/react-dom": "catalog:dev",
     "@vitejs/plugin-react": "catalog:dev",
+    "@voidmix/ui": "catalog:",
     "nitro": "catalog:dev",
     "tailwindcss": "catalog:dev",
     "typescript": "catalog:dev",

@@ -18,11 +18,9 @@
     "@hugeicons/react": "catalog:",
     "@kipivo/icons": "workspace:*",
     "@kipivo/tokens": "workspace:*",
+    "@voidmix/ui": "catalog:",
     "class-variance-authority": "catalog:",
-    "clsx": "catalog:",
-    "motion": "catalog:",
-    "tailwind-merge": "catalog:",
-    "tw-animate-css": "catalog:"
+    "motion": "catalog:"
   },
   "devDependencies": {
     "@types/react": "catalog:dev",

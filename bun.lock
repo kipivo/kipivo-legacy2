@@ -72,6 +72,7 @@
         "@types/react": "catalog:dev",
         "@types/react-dom": "catalog:dev",
         "@vitejs/plugin-react": "catalog:dev",
+        "@voidmix/ui": "catalog:",
         "parse5": "catalog:dev",
         "tailwindcss": "catalog:dev",
         "typescript": "catalog:dev",
@@ -157,6 +158,7 @@
         "@types/react": "catalog:dev",
         "@types/react-dom": "catalog:dev",
         "@vitejs/plugin-react": "catalog:dev",
+        "@voidmix/ui": "catalog:",
         "nitro": "catalog:dev",
         "tailwindcss": "catalog:dev",
         "typescript": "catalog:dev",
@@ -375,11 +377,9 @@
         "@hugeicons/react": "catalog:",
         "@kipivo/icons": "workspace:*",
         "@kipivo/tokens": "workspace:*",
+        "@voidmix/ui": "catalog:",
         "class-variance-authority": "catalog:",
-        "clsx": "catalog:",
         "motion": "catalog:",
-        "tailwind-merge": "catalog:",
-        "tw-animate-css": "catalog:",
       },
       "devDependencies": {
         "@types/react": "catalog:dev",
@@ -420,9 +420,9 @@
     "@tauri-apps/plugin-http": "2.9.0",
     "@voidmix/intl": "0.2.0",
     "@voidmix/themes": "0.1.2",
+    "@voidmix/ui": "0.1.1",
     "better-auth": "1.7.28",
     "class-variance-authority": "0.7.1",
-    "clsx": "2.1.1",
     "cron-parser": "5.4.0",
     "drizzle-orm": "1.0.0-rc.6",
     "evlog": "2.37.2",
@@ -437,8 +437,6 @@
     "react-dom": "19.3.0",
     "react-markdown": "10.1.0",
     "remark-gfm": "4.0.1",
-    "tailwind-merge": "3.7.1",
-    "tw-animate-css": "1.4.0",
     "yaml": "2.9.1",
     "zod": "4.6.7",
     "zustand": "5.1.0",
@@ -511,6 +509,8 @@
   },
   "packages": {
     "2g": ["2g@1.0.1", "", { "peerDependencies": { "typescript": ">=5.8.0" }, "optionalPeers": ["typescript"], "bin": { "2g": "bin/cli.js" } }, "sha512-+uViadKOS/wwR4pFu5g8TPn3QHpKqoX19JHCnp8k/3cLpImdcXozwvZA6Q/5PeW3AcU8neL8faaMidBcv7o8CA=="],
+
+    "@animate-ui/react": ["@animate-ui/react@2.4.6", "", { "peerDependencies": { "@base-ui/react": "^1.8.0", "@floating-ui/react": "^0.27.20", "@shadcn/react": "^0.3.1", "embla-carousel": "^8.6.0", "embla-carousel-react": "^8.6.0", "input-otp": "^1.5.0", "motion": "^14.0.0", "radix-ui": "^1.6.0", "react": "^19.0.0", "react-aria-components": "^1.21.0", "react-dom": "^19.0.0", "shiki": "^4.5.0" }, "optionalPeers": ["@base-ui/react", "@floating-ui/react", "@shadcn/react", "embla-carousel", "embla-carousel-react", "input-otp", "radix-ui", "react-aria-components", "shiki"] }, "sha512-l+1cdJz+4XHScBXAsIwhU0O4S82OQob5Bo1i6WejaQD2MqWnwSvShBHczKNypuz+yc+/vfNAJk/MlASZax188g=="],
 
     "@anthropic-ai/sdk": ["@anthropic-ai/sdk@0.129.0", "", { "dependencies": { "json-schema-to-ts": "^3.1.1", "standardwebhooks": "^1.0.0" }, "peerDependencies": { "zod": "^3.25.0 || ^4.0.0" }, "optionalPeers": ["zod"], "bin": { "anthropic-ai-sdk": "bin/cli" } }, "sha512-MH7LB20kNpGLUpPTe2OG5XvL/KhX8HUO9XyBaFjgFk6TLS4Xjt0VPIuMKywe7POKKPslX+QxSlVok9e+8kG5Nw=="],
 
@@ -1588,6 +1588,8 @@
 
     "@voidmix/themes": ["@voidmix/themes@0.1.2", "", { "peerDependencies": { "@tanstack/react-router": "^1.0.0", "react": ">=18.0.0", "react-dom": ">=18.0.0" }, "optionalPeers": ["@tanstack/react-router", "react-dom"] }, "sha512-DODjstivhA8oynev1CvkixBtBpmsM9pbAxesf6YKpZaJbr7UiliPMZyxRcE+Pei7cvE9hl6ExID37cfOCY10+Q=="],
 
+    "@voidmix/ui": ["@voidmix/ui@0.1.1", "", { "dependencies": { "@animate-ui/react": "2.4.6", "@base-ui/react": "1.9.0", "@hugeicons/core-free-icons": "4.4.0", "@hugeicons/react": "1.1.10", "@voidmix/themes": "^0.1.2", "base-cmdk": "^1.0.0", "class-variance-authority": "0.7.1", "clsx": "2.1.1", "motion": "14.14.0", "tailwind-merge": "3.7.1", "tw-animate-css": "1.4.0" }, "peerDependencies": { "react": "^19.0.0", "react-dom": "^19.0.0", "tailwindcss": "^4.0.0", "vite": ">=6.0.0" }, "optionalPeers": ["vite"] }, "sha512-ADQVeNPfmZhCnV/N0+72giZIbOWYwjs/fGkZQtYyfV//kJ27HphrjcsZ6Q7avs+Wv6mfN4wJ3DekBwls7ESB5w=="],
+
     "@xmldom/xmldom": ["@xmldom/xmldom@0.8.15", "", {}, "sha512-/5NV/vDALVFDXgLmfsy9TRCBlKwO2LNBFzpzvb9iIj+jR+eSc6DLYYvVOdivT/jm7MtU6TebYuRmzEOI7w40UA=="],
 
     "@yuku-core/binding-android-arm64": ["@yuku-core/binding-android-arm64@0.19.0", "", { "os": "android", "cpu": "arm64" }, "sha512-wdL2XmTiZixAOaHk9Z0JJZ8u9Qm8d333Zjpc6gaxXFX+UR5BlsfxZ7a2+2Rm71pamppsPYGUGFq2oVLbh6DISw=="],
@@ -1677,6 +1679,8 @@
     "bail": ["bail@2.0.2", "", {}, "sha512-0xO6mYd7JB2YesxDKplafRpsiOzPt9V02ddPCLbY1xYGPOX24NTyN50qnUxgCPcSoYMhKpAuBTjQoRZCAkUDRw=="],
 
     "balanced-match": ["balanced-match@4.0.4", "", {}, "sha512-BLrgEcRTwX2o6gGxGOCNyMvGSp35YofuYzw9h1IMTRmKqttAZZVU67bdb9Pr2vUHA8+j3i2tJfjO6C6+4myGTA=="],
+
+    "base-cmdk": ["base-cmdk@1.0.0", "", { "dependencies": { "@base-ui/react": "^1.9.0", "@base-ui/utils": "^0.5.0" }, "peerDependencies": { "react": "^19.0.0", "react-dom": "^19.0.0" } }, "sha512-d+PMqG3euPqxuN6Ij6Nfdjkmu2Q+f37nrfz7x6hXEY33oqHW9zQt5uzuUzMG5cLMKsZ5MrwO7L4FwYk+LiGbWA=="],
 
     "base64-js": ["base64-js@1.5.1", "", {}, "sha512-AKpaYlHn8t4SVbOHCy+b5+KKgvR4vrsD8vbvrbiQJps7fKDTkjkDry6ji0rUJjC0kzbNePLwzxq8iypo41qeWA=="],
 
