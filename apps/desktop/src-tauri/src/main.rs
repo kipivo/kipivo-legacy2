@@ -199,8 +199,7 @@ fn main() -> anyhow::Result<()> {
                 let _ = window.set_icon(channel_icon.clone());
             }
             TrayIconBuilder::new()
-                .icon(channel_icon)
-                .icon_as_template(true)
+                .icon_templated(channel_icon)
                 .tooltip(channel_tooltip(channel))
                 .menu(&menu)
                 .on_menu_event(|app, event| match event.id().as_ref() {
