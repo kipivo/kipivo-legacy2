@@ -107,6 +107,7 @@ impl Daemon {
         Ok(Self {
             home,
             labels: Vec::new(),
+            max_concurrency: 1,
             log,
             runs,
             executors,

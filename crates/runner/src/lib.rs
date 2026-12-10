@@ -9,6 +9,7 @@ mod binding;
 mod daemon;
 #[cfg(unix)]
 mod directory;
+pub mod evolution;
 #[cfg(unix)]
 mod executor;
 #[cfg(unix)]
@@ -37,7 +38,9 @@ pub use binding::{
     link_repository, link_target, unlink_repositories,
 };
 #[cfg(unix)]
-pub use daemon::{run_daemon, run_daemon_with_labels};
+pub use daemon::{
+    MAX_RUNNER_CONCURRENCY, run_daemon, run_daemon_with_labels, run_daemon_with_options,
+};
 #[cfg(unix)]
 pub use directory::{DirectoryTarget, inspect_directory};
 #[cfg(unix)]

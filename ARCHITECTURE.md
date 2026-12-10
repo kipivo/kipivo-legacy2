@@ -64,6 +64,15 @@ Mobile keeps the review workflow in React Native. A full-screen, read-only Expo 
 
 The public landing page `/` guides visitors to sign in or sign up via header and footer links. Browser authentication lives in the pathless `src/routes/(auth)/` route group (`/sign-in`, `/sign-up`, `/forgot-password`, `/reset-password`, `/two-factor`, `/desktop-sign-in`, `/mobile-sign-in`, `/oauth/consent`). Signed-in visitors can still access `/` and navigate into the console via links.
 
+## Bare-Metal Factory & Self-Evolution Loop
+
+To support high-concurrency bare-metal hosts (for example, 64-core / 128GB machines paired with a thin public cloud gateway) and autonomous Codex self-evolution:
+
+- **Configurable Runner Concurrency**: `kipivod` accepts `--max-concurrency 1..=64` (`KIPIVO_MAX_CONCURRENCY`), advertising available slots in `runner.hello` so `apps/api` dispatches parallel worktree runs up to host capacity.
+- **Immutable Kernel vs. Mutable Evolution Layer**: `SOUL.md` declares protected kernel paths (`crates/runner/`, `.kipivo.toml`, `SOUL.md`, `packages/db/src/schema/`, etc.) that require **L3 human approval**. Durable lessons live in `MEMORY.md` / `EVOLUTION_LOG.md` (**L1**), and self-contained feature modules live in `capabilities/<name>/` (**L2**).
+- **Best-of-N Evolution & Watchdog Rollback**: `crates/runner` provides kernel path classification, deterministic Best-of-N candidate scoring, and a Canary Watchdog that verifies health probes after restart and automatically rolls back to the Last-Known-Good commit on failure.
+- **Deployment Topology**: `infra/factory/` packages the bare-metal execution host (PostgreSQL, Redis, `apps/api`, `apps/web`, and high-concurrency `kipivod`), while `infra/gateway/` provides a thin public cloud Caddy reverse proxy over a private WireGuard/Tailscale tunnel.
+
 ## Architecture Guides
 
 `architecture/` contains internal repository architecture docs. Public product documentation is published by the standalone Fumadocs site in `docs/`.
@@ -79,3 +88,4 @@ The public landing page `/` guides visitors to sign in or sign up via header and
 | [Integrations](architecture/integrations.md)                                  | Webhooks, Issue sync, Prompt Links, MCP, and Skill imports.                                   |
 | [Cloud Sandbox and Billing](architecture/sandbox-and-billing.md)              | Persistent Computers, browser takeover, hosted plans & Credits, model credentials, & budgets. |
 | [Deployment and Operations](architecture/deployment-and-operations.md)        | Self-hosting, client releases, health checks, usage, ops audit, and observability.            |
+| [Orca-Inspired Evolution Blueprint](architecture/orca-evolution-blueprint.md) | 64-core factory, E2EE Relay pairing, split-pane PTY cockpit, and Codex self-evolution loop.   |

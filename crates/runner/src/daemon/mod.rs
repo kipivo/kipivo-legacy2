@@ -28,6 +28,7 @@ use crate::{
 use store::Record;
 
 const IO_TIMEOUT: Duration = Duration::from_secs(10);
+pub const MAX_RUNNER_CONCURRENCY: u32 = 64;
 
 struct Worker {
     cancel: CancellationToken,
@@ -45,6 +46,7 @@ struct Run {
 struct Daemon {
     home: Home,
     labels: Vec<String>,
+    max_concurrency: u32,
     log: Arc<Logger>,
     runs: BTreeMap<String, Run>,
     executors: Vec<Arc<dyn AgentExecutor>>,
@@ -55,14 +57,27 @@ struct Daemon {
 }
 
 pub async fn run_daemon(home: Home, executor: Option<String>) -> Result<()> {
-    run_daemon_with_labels(home, executor, Vec::new()).await
+    run_daemon_with_options(home, executor, Vec::new(), 1).await
 }
 
 pub async fn run_daemon_with_labels(
     home: Home,
     executor: Option<String>,
-    mut labels: Vec<String>,
+    labels: Vec<String>,
 ) -> Result<()> {
+    run_daemon_with_options(home, executor, labels, 1).await
+}
+
+pub async fn run_daemon_with_options(
+    home: Home,
+    executor: Option<String>,
+    mut labels: Vec<String>,
+    max_concurrency: u32,
+) -> Result<()> {
+    anyhow::ensure!(
+        (1..=MAX_RUNNER_CONCURRENCY).contains(&max_concurrency),
+        "max_concurrency must be between 1 and {MAX_RUNNER_CONCURRENCY}"
+    );
     if labels.is_empty() {
         labels = home.labels()?;
     }
@@ -146,6 +161,7 @@ pub async fn run_daemon_with_labels(
         Daemon::load(home, executors, log.clone()),
     )?;
     daemon.labels = labels;
+    daemon.max_concurrency = max_concurrency;
     daemon.attachments = Some(startup(
         &log,
         "Could not initialize attachment transport",

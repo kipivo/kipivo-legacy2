@@ -5,6 +5,7 @@ mod backup;
 mod bots;
 mod diff;
 mod doctor;
+mod evolve;
 mod local;
 mod logs;
 mod output;
@@ -134,6 +135,14 @@ enum Command {
         /// Override local runner routing labels (repeat to set more than one).
         #[arg(long = "label")]
         labels: Vec<String>,
+        /// Maximum concurrent worktree runs (1..=64) advertised to the control plane.
+        #[arg(long, env = "KIPIVO_MAX_CONCURRENCY", default_value_t = 1)]
+        max_concurrency: u32,
+    },
+    /// Self-evolution guardrails: classify diffs, rank Best-of-N variants, and run Watchdog checks.
+    Evolve {
+        #[command(subcommand)]
+        action: evolve::EvolveAction,
     },
     /// Export a workspace through browser authorization.
     Backup {
@@ -328,9 +337,14 @@ async fn main() -> Result<()> {
         Command::Runs { action } => action.run(&control()?, &home).await?,
         Command::Approvals { action } => action.run(&control()?, &home).await?,
         Command::Bots { action } => action.run(&control()?, &home).await?,
-        Command::Daemon { executor, labels } => {
-            kipivo_runner::run_daemon_with_labels(home, executor, labels).await?
+        Command::Daemon {
+            executor,
+            labels,
+            max_concurrency,
+        } => {
+            kipivo_runner::run_daemon_with_options(home, executor, labels, max_concurrency).await?
         }
+        Command::Evolve { action } => action.run(output).await?,
         Command::Backup {
             action:
                 BackupAction::Export {

@@ -1,0 +1,17 @@
+[Unit]
+Description=Kipivo High-Concurrency Bare-Metal Runner (kipivod)
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=kipivo
+Environment=KIPIVO_MAX_CONCURRENCY=16
+Environment=KIPIVO_API_URL=http://127.0.0.1:3000
+ExecStart=/usr/local/bin/kipivo daemon --max-concurrency 16 --label bare-metal --label 64core
+Restart=always
+RestartSec=3
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

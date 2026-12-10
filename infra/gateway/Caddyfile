@@ -1,0 +1,28 @@
+# Thin Cloud Gateway Caddyfile
+# Terminates public HTTPS and forwards over private WireGuard/Tailscale tunnel
+# to the 64-core bare-metal factory host.
+#
+# Required env:
+#   KIPIVO_DOMAIN=kipivo.example.com
+#   FACTORY_TUNNEL_HOST=100.x.y.z
+
+{$KIPIVO_DOMAIN} {
+  encode zstd gzip
+
+  # Block internal Prometheus metrics at the public edge
+  @metrics path /metrics
+  respond @metrics 404
+
+  # Runner WebSocket & API/SSE traffic -> bare-metal API (:3000)
+  @api path /api/* /ws/* /healthz /readyz
+  handle @api {
+    reverse_proxy {$FACTORY_TUNNEL_HOST}:3000 {
+      flush_interval -1
+    }
+  }
+
+  # Web Console & Mobile PWA -> bare-metal Web (:3001)
+  handle {
+    reverse_proxy {$FACTORY_TUNNEL_HOST}:3001
+  }
+}

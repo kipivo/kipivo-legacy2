@@ -75,7 +75,7 @@ impl Daemon {
                     .iter()
                     .map(|executor| executor.name().into())
                     .collect(),
-                max_concurrency: 1,
+                max_concurrency: self.max_concurrency,
                 labels: (!self.labels.is_empty()).then(|| self.labels.clone()),
                 cleanup_push: Some(true),
                 approval_requests: Some(true),

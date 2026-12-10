@@ -1,0 +1,101 @@
+# Bare-Metal 64-Core / 128GB Factory Stack
+# Runs PostgreSQL (high-memory tuned), Redis, Control Plane API, and Web Console
+# bound to loopback / private WireGuard interface for the thin cloud gateway.
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-kipivo}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:-kipivo}
+    command:
+      - postgres
+      - -c
+      - shared_buffers=4GB
+      - -c
+      - effective_cache_size=32GB
+      - -c
+      - work_mem=64MB
+      - -c
+      - maintenance_work_mem=1GB
+      - -c
+      - max_connections=300
+    volumes:
+      - factory_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-kipivo} -d ${POSTGRES_DB:-kipivo}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command:
+      [
+        "redis-server",
+        "--appendonly",
+        "yes",
+        "--maxmemory",
+        "2gb",
+        "--maxmemory-policy",
+        "noeviction",
+      ]
+    volumes:
+      - factory_redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build:
+      context: ../..
+      dockerfile: apps/api/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgres://${POSTGRES_USER:-kipivo}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-kipivo}
+      REDIS_URL: redis://redis:6379
+      KIPIVO_PUBLIC_URL: ${KIPIVO_PUBLIC_URL:?set KIPIVO_PUBLIC_URL}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?set BETTER_AUTH_SECRET}
+      KIPIVO_ENCRYPTION_KEY: ${KIPIVO_ENCRYPTION_KEY:?set KIPIVO_ENCRYPTION_KEY}
+    ports:
+      - "${FACTORY_BIND_IP:-127.0.0.1}:3000:3000"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/healthz"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+
+  web:
+    build:
+      context: ../..
+      dockerfile: apps/web/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      KIPIVO_PUBLIC_URL: ${KIPIVO_PUBLIC_URL:?set KIPIVO_PUBLIC_URL}
+      KIPIVO_WEB_API_TARGET: http://api:3000
+    ports:
+      - "${FACTORY_BIND_IP:-127.0.0.1}:3001:3001"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3001/healthz"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+
+volumes:
+  factory_pg:
+  factory_redis:
