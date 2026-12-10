@@ -1,0 +1,19 @@
+bun.lock
+  s_f3e70ac1f8c9d9::t_6abaa2b507ec1b 423,1591
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "23e26b018cdc36acad0f90c94d0e989d83c23f3d",
+  "prompts": {},
+  "sessions": {
+    "s_f3e70ac1f8c9d9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2602a-6365-7081-8448-b8358e7b8d5a",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Zack <heyloyep@gmail.com>"
+    }
+  }
+}
