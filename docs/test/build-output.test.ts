@@ -60,12 +60,16 @@ describe("docs static build output", () => {
       type: string;
       i18n?: boolean;
       internalDocumentIDStore?: { internalIdToId?: string[] };
+      docs?: { docs?: Record<string, { url?: string; locale?: string }> };
     };
     assert.equal(searchIndex.type, "advanced");
     assert.equal(searchIndex.i18n, true);
     const ids = searchIndex.internalDocumentIDStore?.internalIdToId ?? [];
-    assert.ok(ids.some((id) => id.startsWith("/en/quickstart")));
-    assert.ok(ids.some((id) => id.startsWith("/zh/quickstart")));
+    assert.ok(ids.some((id) => id.startsWith("en:/en/quickstart")));
+    assert.ok(ids.some((id) => id.startsWith("zh:/zh/quickstart")));
+    const indexedDocs = Object.values(searchIndex.docs?.docs ?? {});
+    assert.ok(indexedDocs.some((doc) => doc.locale === "en" && doc.url === "/en/quickstart"));
+    assert.ok(indexedDocs.some((doc) => doc.locale === "zh" && doc.url === "/zh/quickstart"));
   });
 
   test("prerenders localized HTML with canonical and hreflang metadata for every doc page", () => {
